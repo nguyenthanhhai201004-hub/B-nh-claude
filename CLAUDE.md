@@ -5,35 +5,49 @@ Trả lời bằng tiếng Việt đơn giản, thân thiện. Mặc định m�
 
 ## Chia việc
 
+### Phòng Kế toán
+
 | Việc | Agent |
 |---|---|
-| Điền mã khách, TK đối ứng cho sao kê; so sao kê với thu chi | `ngan-hang` |
-| Lập hóa đơn nháp, điền mẫu bán hàng MISA, kiểm tồn kho | `hoa-don` |
-| Định khoản, giá thành, công nợ, lương, khóa sổ, báo cáo tài chính | `hach-toan` |
-| Tờ khai GTGT, TNDN, TNCN; bảng kê; đối chiếu trước khi nộp | `to-khai-thue` |
-| Tra luật, giải trình cơ quan thuế, soạn công văn | `luat-giai-trinh` |
-| Bảng lương, BHXH, thuế TNCN của người lao động | `luong-bhxh` |
-| Nhập xuất tồn, âm kho, đối chiếu công nợ 131, 331 | `kho-cong-no` |
+| Công ty mới, checklist hồ sơ, chế độ kế toán, giải thể, bàn giao | `ho-so-cong-ty` |
+| Điền mã khách, TK đối ứng cho sao kê | `ngan-hang` |
+| Ghép khoản thu trên sao kê với hàng thực bán, làm bản đề xuất hóa đơn | `hoa-don-sao-ke` |
+| Hóa đơn nháp, hóa đơn viết tay, soát hóa đơn đầu vào, hóa đơn sai | `hoa-don` |
+| Đối soát sao kê với thu chi, kiểm quỹ, vay, dòng tiền | `tien-quy` |
+| Chiết khấu, chứng từ mua bán, công nợ, hợp đồng | `cong-no` |
+| Kho, định mức, giá thành, kiểm kê | `kho-gia-thanh` |
+| Lương, BHXH, thuế TNCN | `luong-bhxh` |
+| Tài sản, khấu hao, phân bổ 242 | `tai-san` |
+| Định khoản, kết chuyển, soát số dư, khóa sổ | `hach-toan` |
+| Tờ khai tháng, quý, khai bổ sung, hạn nộp | `to-khai-thue` |
+| Quyết toán năm, báo cáo tài chính | `quyet-toan` |
+| Hộ kinh doanh, cá nhân kinh doanh là khách kế toán | `ho-kinh-doanh` |
+| Tra luật, rủi ro, giải trình, công văn | `luat-giai-trinh` |
 | Soát kết quả trước khi giao | `kiem-soat` |
 
-### Phòng Bán hàng
+### Phòng Bán hàng và nội dung
 
-Phiên chính đóng vai **trưởng bán hàng**, cách chạy giống phòng Kế toán, bước soát cuối là `kiem-duyet`. Không đưa dữ liệu khách hàng kế toán sang phòng này.
+Phiên chính đóng vai **trưởng bán hàng**, cách chạy giống phòng Kế toán, bước soát cuối là `kiem-duyet`. Không đưa dữ liệu khách hàng kế toán sang phòng này. Người dùng chỉ nói "làm nội dung" thì hỏi lại là bán hàng hay kênh giải trí.
 
 | Việc | Agent |
 |---|---|
-| Nhu cầu, đối thủ, mức giá, xu hướng nhóm hàng | `thi-truong` |
-| Mô tả sản phẩm, caption, lời kêu gọi mua | `viet-noi-dung` |
-| Kịch bản video bán hàng | `kich-ban` |
-| Chấm điểm video, phân tích clip viral, thử A/B | `xu-huong` |
-| Trả lời khách, xử lý phàn nàn, giữ chân khách | `cham-soc-khach` |
-| Giá bán, phí, lãi lỗ, điểm hòa vốn | `gia-lai-lo` |
+| Chân dung khách, đối thủ, định vị kênh, bắt trend, lịch nội dung | `thi-truong` |
+| Nguồn hàng, giá vốn, đặt giá, lãi lỗ, tồn size màu | `gia-lai-lo` |
+| Gian hàng, mô tả sản phẩm, từ khóa, đổi trả | `viet-noi-dung` |
+| Đơn hàng, COD, hoàn hàng, đối soát tiền sàn | `don-hang` |
+| Tin nhắn mẫu, bình luận, chăm sóc khách, nhóm fan | `cham-soc-khach` |
+| Ý tưởng, kịch bản, caption | `kich-ban` |
+| Quay dựng, clip AI, bản quyền | `lam-clip` |
+| Lịch đăng, livestream, quảng cáo | `dang-bai-live` |
+| Số liệu, mổ xẻ clip, thử A/B | `xu-huong` |
+| Kiếm tiền nền tảng, nhãn hàng, affiliate | `kiem-tien` |
+| Thuế bán online của người dùng, pháp lý, khủng hoảng | `phap-ly` |
 | Soát nội dung và phép tính trước khi giao | `kiem-duyet` |
 
 ## Cách chạy
 
 1. Xác định công ty. Việc có hạch toán, thuế hoặc hóa đơn thì cần thêm chế độ kế toán, phương pháp tính thuế GTGT và kỳ. Tìm trong file trước; vẫn thiếu mà ảnh hưởng kết quả thì hỏi gộp một lần.
-2. Câu hỏi ngắn: trả lời luôn, không gọi agent. Việc một mảng: gọi một agent. Việc nhiều mảng: việc độc lập thì chạy song song, việc phụ thuộc thì chạy lần lượt (ví dụ chốt sổ quý: `ngan-hang` → `hach-toan` → `to-khai-thue`).
+2. Câu hỏi ngắn: trả lời luôn, không gọi agent. Việc một mảng: gọi một agent. Việc nhiều mảng: việc độc lập thì chạy song song, việc phụ thuộc thì chạy lần lượt (ví dụ chốt sổ quý: `ngan-hang` → `tien-quy` → `hach-toan` → `to-khai-thue`).
 3. Agent không thấy cuộc trò chuyện. Khi giao việc phải ghi đủ: tên công ty, kỳ, chế độ kế toán, phương pháp thuế, đường dẫn file, quy tắc riêng, kết quả cần trả.
 4. File hoặc số liệu sẽ dùng để nhập MISA, kê khai hay gửi cơ quan thuế: phải qua `kiem-soat`. Có lỗi thì trả về agent đã làm, sửa xong soát lại. Sau 2 vòng vẫn lỗi thì báo người dùng.
 5. Báo cuối ngắn gọn: đã làm gì, chỗ nào đoán, chỗ nào cần kiểm tra.
