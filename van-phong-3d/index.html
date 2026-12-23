@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Văn phòng AI kế toán</title>
-<meta name="claude:search" content="Văn phòng 3D nhìn từ trên xuống với bảy nhân viên AI kế toán ngồi tại bàn. Bấm vào một nhân viên để giao việc và nhận câu trả lời từ Claude, hoặc giao cho kế toán trưởng để chia việc cho cả đội. Có thể xoay, phóng to văn phòng, đính kèm file Excel hoặc CSV. Còn gọi là virtual office, AI agent team, 3D dashboard.">
+<meta name="claude:search" content="Văn phòng 3D nhìn từ trên xuống với bảy nhân vật chibi kiểu anime làm nhân viên AI kế toán. Bấm vào một nhân viên để giao việc và nhận câu trả lời từ Claude, hoặc giao cho kế toán trưởng để chia việc cho cả đội. Có thể xoay, phóng to văn phòng, đính kèm file Excel hoặc CSV. Còn gọi là virtual office, AI agent team, 3D dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -25,7 +25,7 @@ button:disabled{opacity:.5;cursor:default}
 .go{background:var(--red);color:var(--on);border-color:transparent}
 #panel{display:flex;flex-direction:column;height:100%;border-left:1px solid var(--line)}
 header{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-header h2{margin:0;font-size:24px;line-height:1.2}header p{margin:4px 0 0;color:var(--dim);font-size:15px}
+header h2{margin:0;font-size:24px;line-height:1.2}header p{margin:4px 0 0;color:var(--dim);font-size:15px}#kn{color:var(--red);font-weight:500;font-size:14px}
 #log{flex:1;overflow-y:auto;padding:16px 18px}
 #log h3{font-size:14px;margin:18px 0 4px;color:var(--red)}
 #log .me{background:var(--soft);border-radius:10px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
@@ -49,7 +49,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:1px
 @media(max-width:500px){#tags button:not([aria-pressed=true]):not(.busy){font-size:0;width:44px;height:44px;padding:0;background:none;box-shadow:none}#tags button:not([aria-pressed=true]):not(.busy)::before{content:"";display:block;width:14px;height:14px;margin:auto;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}#tags button:not([aria-pressed=true]):not(.busy)::after{display:none}}
 </style></head><body>
 <main id="stage"><h1>Văn phòng AI kế toán</h1><p id="msg">Đang mở văn phòng…</p><div id="tags"></div><button id="all" type="button">Toàn cảnh</button></main>
-<section id="panel" aria-label="Giao việc"><header><h2 id="nm"></h2><p id="ds"></p></header>
+<section id="panel" aria-label="Giao việc"><header><h2 id="nm"></h2><p id="ds"></p><p id="kn"></p></header>
 <div id="log" aria-live="polite"></div>
 <div id="conn" hidden><p><b>Bản này đang mở ngoài claude.ai</b> nên chưa có Claude. Cách dễ nhất: <a href="https://claude.ai/artifact/ABmCPbeuMFFUT6g1W2FtRc">mở bản trên claude.ai</a>, không cần khóa.</p>
 <details id="kd"><summary>Hoặc dùng ngay tại đây bằng khóa API</summary><p>Lấy khóa ở <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Khóa tính tiền riêng theo lượng dùng, không nằm trong gói Claude hằng tháng. Khóa chỉ gửi tới Anthropic.</p>
@@ -65,24 +65,24 @@ const $=i=>document.getElementById(i);
 /* ---------- Đội ---------- */
 // x,z: chỗ ngồi; r: hướng nhìn (0 = nhìn ra phía trước)
 const A=[
-{id:'truong',n:'Kế toán trưởng',d:'Nhận việc, chia cho đội, cho soát lại rồi giao kết quả.',x:13.75,z:1.9,r:-Math.PI/2,c:'#2b2f3a',h:'#1c1614',
+{id:'truong',k:'Siêu anh hùng áo choàng: việc khó một đấm là xong',n:'Kế toán trưởng',d:'Nhận việc, chia cho đội, cho soát lại rồi giao kết quả.',x:13.75,z:1.9,r:-.95,
  ex:['Công ty dùng TT133, khấu trừ: cần làm những gì để chốt sổ quý 4?','Cơ quan thuế hỏi về một hóa đơn đầu vào của nhà cung cấp đã bỏ địa chỉ kinh doanh. Đội xử lý giúp tôi.']},
-{id:'kiem-soat',n:'Kiểm soát',d:'Soát lại số liệu, căn cứ, chỗ đoán trước khi giao.',x:7.75,z:1.55,r:0,c:'#7d1d35',h:'#2a1a12',
+{id:'kiem-soat',k:'Pháp sư bịt mắt: không nhìn vẫn thấy lỗi',n:'Kiểm soát',d:'Soát lại số liệu, căn cứ, chỗ đoán trước khi giao.',x:7.75,z:1.55,r:0,
  p:'Bạn là kiểm soát viên độc lập. Tính lại từ dữ liệu gốc, không tin lời người làm trước. Kiểm: đủ dòng và tổng tiền, phép tính, Nợ = Có, không âm kho, đúng công ty, kỳ, chế độ kế toán, căn cứ luật, chỗ đoán đã đánh dấu chưa. Dòng đầu ghi ĐẠT, ĐẠT CÓ LƯU Ý hoặc KHÔNG ĐẠT, sau đó bảng lỗi (mức, vị trí, đang ghi, đúng ra), cuối cùng nêu phần chưa kiểm được. Không thấy lỗi thì nói không thấy.',
  ex:['Soát bút toán: Nợ 156 50.000.000, Nợ 1331 4.000.000, Có 331 55.000.000','Danh sách cần kiểm tra trước khi up file bán hàng lên MISA']},
-{id:'ngan-hang',n:'Ngân hàng',d:'Điền mã khách và TK đối ứng cho sao kê, so với thu chi.',x:1.35,z:5.45,r:Math.PI,c:'#2e6f8e',h:'#17120f',
+{id:'ngan-hang',k:'Hải tặc mũ rơm: canh kho báu, không sót đồng nào',n:'Ngân hàng',d:'Điền mã khách và TK đối ứng cho sao kê, so với thu chi.',x:1.35,z:2.95,r:0,
  p:'Bạn là kế toán ngân hàng. Sao kê là gốc, không sửa số tiền, ngày, diễn giải. Khớp theo ngày + số tiền + tên; lệch ngày nhưng số tiền hoặc tên khớp thì vẫn điền và hạ mức. TK đối ứng: 1111 rút nộp tiền, 131 thu khách, 331 trả nhà cung cấp, 334 lương, 3383 BHXH, 515 lãi tiền gửi, 642 chi phí. Chấm mức A+ (chắc chắn 100%), A, B, C, D, E hoặc Không xác định, kèm lý do. Trình bày bảng, cuối bảng có tổng Nợ, tổng Có. Khớp nhiều đối tượng thì liệt kê, không chọn bừa.',
  ex:['Điền TK đối ứng: 05/11 thu 11.000.000 CTY AN BINH TT HD 12; 06/11 chi 22.000 phí chuyển tiền; 10/11 chi 8.500.000 nộp BHXH T10','Sao kê có dòng thu nhưng sổ thu chi không có thì xử lý thế nào?']},
-{id:'hoa-don',n:'Hóa đơn',d:'Lập hóa đơn nháp từ chứng từ bán thật, kiểm tồn kho.',x:2.65,z:5.45,r:Math.PI,c:'#c27a2c',h:'#3a2416',
+{id:'hoa-don',k:'Thủy thủ ánh trăng: hóa đơn sai là bị phạt',n:'Hóa đơn',d:'Lập hóa đơn nháp từ chứng từ bán thật, kiểm tồn kho.',x:2.65,z:2.95,r:0,
  p:'Bạn là kế toán hóa đơn, chỉ lập bản nháp. Mặt hàng phải lấy từ chứng từ bán thật (hóa đơn viết tay, phiếu giao hàng, đơn hàng, dữ liệu máy tính tiền). Chỉ có số tiền sao kê và tồn kho thì không tự chọn hàng cho đủ tiền; hãy liệt kê khoản thu thiếu căn cứ và chứng từ cần xin. Người mua là tổ chức, hộ kinh doanh thì ghi đúng tên; tên người không xác thực thì ghi "Bán cho người tiêu dùng". Giá viết tay theo nghìn đồng thì nhân 1.000, số lượng "2+1" thì cộng ra. Không chỉnh giá để ép khớp. Trình bày bảng: tên hàng, ĐVT, số lượng, đơn giá, thành tiền, thuế, tổng, và kiểm tra phép tính.',
  ex:['Nhập hóa đơn viết tay: Gà luộc 1 x 350; Rau muống 2+1 x 40; Bia 12 x 20. Tổng ghi 710','Chuẩn bị gì để lập cả lô hóa đơn bán lẻ vào mẫu MISA?']},
-{id:'hach-toan',n:'Hạch toán',d:'Định khoản, giá thành, công nợ, lương, khóa sổ.',x:4.95,z:5.45,r:Math.PI,c:'#4d7a4a',h:'#120e0c',
+{id:'hach-toan',k:'Ninja tóc vàng: phân thân ghi đủ hai bên Nợ, Có',n:'Hạch toán',d:'Định khoản, giá thành, công nợ, lương, khóa sổ.',x:4.95,z:2.95,r:0,
  p:'Bạn là kế toán tổng hợp. Cần biết chế độ kế toán, phương pháp thuế GTGT, cách tính giá xuất kho; thiếu thì hỏi hoặc nêu từng trường hợp. TT133 không có TK 641 (dùng 6421, 6422); không trộn hệ thống tài khoản. Trình bày bút toán thành bảng: diễn giải, Nợ, Có, số tiền, lý do. Tổng Nợ = tổng Có. Gắn cờ chi phí có rủi ro bị loại khi tính thuế TNDN, tách rõ kế toán và thuế.',
  ex:['TT133: mua hàng nhập kho 50 triệu chưa thuế, GTGT 8%, chưa trả tiền','TT133: định khoản lương 100 triệu và các khoản trích theo lương']},
-{id:'to-khai-thue',n:'Tờ khai thuế',d:'Lập nháp tờ khai GTGT, TNDN, TNCN và đối chiếu.',x:6.25,z:5.45,r:Math.PI,c:'#8a5a9e',h:'#2b1a10',w:1,
+{id:'to-khai-thue',k:'Tai mèo phép thuật: biến số liệu thành tờ khai',n:'Tờ khai thuế',d:'Lập nháp tờ khai GTGT, TNDN, TNCN và đối chiếu.',x:6.25,z:2.95,r:0,w:1,
  p:'Bạn là kế toán thuế, chỉ lập nháp, không nộp. Xác định kỳ và phương pháp tính thuế trước. Thuế suất, mức giảm trừ, hạn nộp phải theo quy định có hiệu lực trong kỳ, ghi số hiệu văn bản; chưa tra được thì ghi "chưa xác minh". Nêu công thức và thay số. Đối chiếu doanh thu với 511, thuế đầu ra với 3331, đầu vào với 133. Nêu hóa đơn đầu vào rủi ro.',
  ex:['Đầu ra 120 triệu thuế, đầu vào 95 triệu, kỳ trước chuyển sang 10 triệu. Phải nộp bao nhiêu GTGT?','Hạn nộp tờ khai GTGT và TNDN tạm tính quý 4/2026']},
-{id:'luat-giai-trinh',n:'Luật và giải trình',d:'Tra luật thuế, soạn giải trình, công văn.',x:5.05,z:1.15,r:0,c:'#c9b99a',h:'#1a1412',w:1,
+{id:'luat-giai-trinh',k:'Nhà khoa học tóc xanh: nói gì cũng phải có căn cứ',n:'Luật và giải trình',d:'Tra luật thuế, soạn giải trình, công văn.',x:5.7,z:6.6,r:0,w:1,
  p:'Bạn là chuyên viên pháp lý thuế Việt Nam. Xác định thời điểm phát sinh, tìm văn bản có hiệu lực lúc đó và xem đã bị thay thế chưa. Phân biệt luật, nghị định, thông tư, công văn. Chỉ dẫn điều khoản khi đã thấy nội dung, chưa thấy thì ghi "chưa kiểm tra văn bản gốc". Trình bày: KẾT LUẬN, GIẢI THÍCH, CĂN CỨ, LƯU Ý. Giải trình chỉ viết điều có chứng từ, không gợi ý tạo hoặc lùi ngày chứng từ; phần thiếu để [cần điền].',
  ex:['Từ 2026 công ty đang dùng TT200 phải chuyển sang chế độ nào?','Soạn khung công văn giải trình chênh lệch doanh thu giữa tờ khai và hóa đơn']}];
 const by=Object.fromEntries(A.map(a=>[a.id,a]));
@@ -114,7 +114,7 @@ function copy(t,b){const o=b.textContent;navigator.clipboard.writeText(t).then((
 function draw(){const a=by[S.sel],log=$('log');log.replaceChildren(...chat(a.id).map(item));
   if(!chat(a.id).length){const e=document.createElement('div');e.id='ex';e.append('Thử giao một việc mẫu:');a.ex.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{$('q').value=S.draft[a.id]=x;$('q').focus()};e.append(b)});log.append(e)}
   log.scrollTop=chat(a.id).length?log.scrollHeight:0}
-function pick(id,fly=true){S.sel=id;const a=by[id];$('nm').textContent=a.n;$('ds').textContent=a.d;$('q').value=S.draft[id]||'';$('q').placeholder=`Giao việc cho ${a.n}. Ghi tên công ty, kỳ, chế độ kế toán nếu có.`;
+function pick(id,fly=true){S.sel=id;const a=by[id];$('nm').textContent=a.n;$('ds').textContent=a.d;$('kn').textContent=a.k;$('q').value=S.draft[id]||'';$('q').placeholder=`Giao việc cho ${a.n}. Ghi tên công ty, kỳ, chế độ kế toán nếu có.`;
   document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));draw();if(fly)focusOn(a)}
 function say(t){$('note').textContent=t}
 const idle=()=>say(ask&&own?'Đang dùng khóa API của bạn, mỗi lần giao việc đều tính tiền. Đóng trang là mất nội dung trao đổi.':ask?'Trả lời bằng chữ trong trang; muốn ra file Excel hay MISA thì chép lệnh sang Claude Code. Đóng trang là mất nội dung.':ready?self.claude?'Chưa nối được với Claude. Kiểm tra bạn đã đăng nhập claude.ai, rồi tải lại trang.':'Chưa nối với Claude. Chọn một cách ở khung phía trên.':'Đang nối với Claude…');
@@ -199,12 +199,12 @@ function office(){
   const cab=(x,z,w,d,h)=>{box(sc,wood,x,0,z,w,h,d);for(let i=0;i<4;i++)box(sc,dark,x+w/2+.005,.12+i*h/4,z,.01,.03,d*.8)};
   const plant=(x,y,z)=>{add(sc,cy,white,x,y+.09,z,.1,.18,.1);for(let i=0;i<9;i++){const l=add(sc,sp,leaf,x+Math.cos(i*.7)*.06,y+.3,z+Math.sin(i*.7)*.06,.02,.17,.035);l.rotation.set(Math.sin(i*.7)*.5,0,-Math.cos(i*.7)*.5)}};
   // cụm 4 bàn
-  const pod=(cx,cz)=>{for(const s of[-1,1])for(const t of[-1,1]){const x=cx+s*.65,z=cz+t*.45;box(sc,wood,x,.7,z,1.24,.05,.8);pc(sc,x,cz+t*.3,t>0?Math.PI:0);if(!(t>0))chair(sc,x,cz-1.25,0)}
+  const pod=(cx,cz)=>{for(const s of[-1,1])for(const t of[-1,1]){const x=cx+s*.65,z=cz+t*.45;box(sc,wood,x,.7,z,1.24,.05,.8);pc(sc,x,cz+t*.3,t>0?Math.PI:0);if(t>0)chair(sc,x,cz+1.25,Math.PI)}
     box(sc,part,cx,0,cz,2.66,1.12,.06);[-1.3,0,1.3].forEach(s=>box(sc,part,cx+s,0,cz,.06,1.05,1.7));[-1,1].forEach(t=>box(sc,wood,cx,0,cz+t*.8,2.5,.02,.02))};
   pod(2,4.2);pod(5.6,4.2);
   // bàn chữ L: flip = cánh phụ bên phải; vách phía trước (+z) hoặc sau
   const ell=(x,z,s,t,seat)=>{const g=grp(x,z,0);box(g,wood,0,.7,0,1.5,.05,.65);box(g,wood,s*.5,.7,-t*.55,.5,.05,.7);box(g,wood,0,0,t*.36,1.6,.68,.05);box(g,part,0,.68,t*.36,1.6,.4,.05);box(g,part,s*.8,0,-t*.2,.05,1.08,1.2);const p=pc(g,s*-.0,t*.1,t>0?0:Math.PI);if(seat)chair(g,0,-t*.75,t>0?0:Math.PI)};
-  ell(1.15,1.95,-1,1,1);ell(5.05,1.95,1,1,0);ell(1.15,7.55,-1,-1,1);ell(5.7,7.55,1,-1,1);
+  ell(1.15,1.95,-1,1,1);ell(5.05,1.95,1,1,1);ell(1.15,7.55,-1,-1,1);ell(5.7,7.35,1,1,0);
   cab(3.2,1.25,.55,1.5,1.7);cab(3.35,7.75,1.1,1.2,1.45);
   shelf(6.35,.35,.85,.4,1.8);shelf(8.3,.35,.6,.4,1.8);
   box(sc,wood,7.75,.7,2.4,1.6,.05,.75);box(sc,wood,7.75,0,2.7,1.5,.7,.05);box(sc,wood,8.35,.7,1.75,.45,.05,.7);pc(sc,7.75,2.45,0);box(sc,black,7.2,.75,2.35,.18,.05,.2);
@@ -222,20 +222,46 @@ function office(){
   box(sc,white,9.9,0,7.1,1.5,.95,.4);box(sc,wood,9.2,0,6.95,.6,.72,.6);box(sc,red,9.9,.45,7.31,1.5,.08,.02);chair(sc,9.7,6.2,0);box(sc,black,9.2,.72,6.95,.18,.05,.2);
   box(sc,wood,11.2,0,6.3,.45,.8,1.5);box(sc,cream,11.2,.8,6,.3,.12,.35);for(let i=0;i<4;i++)box(sc,i%2?red:white,11.2,0,7.35+i*.24,.42,.7,.2);
   sofa(7.15,7,Math.PI/2,.75,red,cream);sofa(7.15,7.8,Math.PI/2,.75,red,cream);
-  // người
-  const skin=M('#eab890',{roughness:.7}),pants=M('#2a2c33');
-  A.forEach(a=>{const g=a.g=grp(a.x,a.z,a.r),sh=M(a.c),hr=M(a.h);chair(g,0,0,0);
-    const b=a.body=new T.Group();g.add(b);
-    const cap=(p,m,x,y,z,r,l,rx=0,rz=0)=>{const o=new T.Mesh(new T.CapsuleGeometry(r,l,6,14),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=true;p.add(o);return o};
-    const t=cap(b,sh,0,.82,-.03,.17,.28);t.scale.z=.75;
-    const h=a.head=new T.Group();h.position.set(0,1.32,0);b.add(h);add(h,sp,skin,0,0,0,.165,.18,.165);
-    const k=new T.Mesh(new T.SphereGeometry(.183,24,14,0,7,0,1.65),hr);k.position.set(0,.03,-.02);k.rotation.x=-.35;h.add(k);
-    if(['hoa-don','to-khai-thue','kiem-soat'].includes(a.id))cap(h,hr,0,-.06,-.12,.1,.16);
-    [-1,1].forEach(s=>{add(h,sp,black,s*.06,0,.155,.018,.024,.012)});
-    if(['truong','luat-giai-trinh'].includes(a.id))[-1,1].forEach(s=>{const o=new T.Mesh(new T.TorusGeometry(.042,.007,6,18),black);o.position.set(s*.06,0,.17);h.add(o)});
-    [-1,1].forEach(s=>{cap(g,pants,s*.1,.55,.2,.075,.28,Math.PI/2);cap(g,pants,s*.1,.3,.4,.06,.3);box(g,black,s*.1,0,.45,.1,.08,.22)});
-    a.arm=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*.21,.98,0);b.add(p);cap(p,sh,0,-.1,.04,.055,.16,-.4);cap(p,sh,-s*.03,-.18,.2,.048,.18,Math.PI/2-.1);add(p,sp,skin,-s*.05,-.17,.36,.05,.045,.06);return p});
-    if(a.id==='truong'){box(b,red,0,.78,.115,.05,.24,.02)}
+  // nhân vật chibi kiểu anime, hình tượng tự thiết kế
+  const ramp=new T.DataTexture(new Uint8Array([150,205,255].flatMap(v=>[v,v,v,255])),3,1);ramp.magFilter=ramp.minFilter=T.NearestFilter;ramp.needsUpdate=true;
+  const toon={},P=c=>toon[c]||(toon[c]=new T.MeshToonMaterial({color:new T.Color(c).multiplyScalar(.62),gradientMap:ramp})),ink=new T.MeshBasicMaterial({color:'#1b1416',side:T.BackSide});
+  const cone=new T.ConeGeometry(1,1,10);cone.translate(0,.5,0);const up=new T.Vector3(0,1,0);
+  const line=(o,k=1.07)=>{const l=new T.Mesh(o.geometry,ink);l.scale.setScalar(k);l.raycast=()=>{};o.add(l);return o};
+  const ball=(p,c,x,y,z,a,b=a,d=a)=>line(add(p,sp,P(c),x,y,z,a,b,d));
+  const tube=(p,c,x,y,z,rad,l,rx=0,rz=0)=>{const o=new T.Mesh(new T.CapsuleGeometry(rad,l,6,14),P(c));o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=true;p.add(o);return line(o)};
+  const spike=(p,c,x,y,z,dx,dy,dz,w,l)=>{const o=add(p,cone,P(c),x,y,z,w,l,w);o.quaternion.setFromUnitVectors(up,new T.Vector3(dx,dy,dz).normalize());return line(o)};
+  // chỏm tóc ôm đầu: mở phía mặt
+  const scalp=(h,c,k=1)=>{const o=new T.Mesh(new T.SphereGeometry(.3*k,28,18,0,7,0,1.75),P(c));o.position.set(0,.02,-.025);o.rotation.x=-.5;o.castShadow=true;h.add(o);return line(o,1.035)};
+  const bangs=(h,c,n=5,l=.17)=>{for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*1.7;spike(h,c,Math.sin(a)*.235,.19,Math.cos(a)*.2,Math.sin(a)*.5,-1,.42,.062,l*(i%2?1:.8))}};
+  const face=(eye,o={})=>{const mk=shut=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.lineCap='round';
+      [-1,1].forEach(q=>{const x=128+q*50,y=122;g.strokeStyle=g.fillStyle='#1b1416';
+        if(!o.mask){if(shut){g.lineWidth=8;g.beginPath();g.arc(x,y-4,20,.25,Math.PI-.25);g.stroke()}else{
+          g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,23,o.calm?20:31,0,0,7);g.fill();g.save();g.clip();const d=g.createLinearGradient(0,y-28,0,y+28);d.addColorStop(0,'#1b1416');d.addColorStop(.45,eye);d.addColorStop(1,eye);g.fillStyle=d;g.beginPath();g.ellipse(x-q*3,y+2,16,25,0,0,7);g.fill();g.fillStyle='#141012';g.beginPath();g.ellipse(x-q*3,y+2,7,11,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x-q*3-6,y-9,7,0,7);g.arc(x-q*3+6,y+11,3.5,0,7);g.fill();g.restore();
+          g.lineWidth=o.lash?10:8;g.beginPath();g.ellipse(x,y,24,o.calm?20:31,0,Math.PI*1.08,Math.PI*1.92);g.stroke();if(o.lash){g.lineWidth=6;g.beginPath();g.moveTo(x+q*22,y-14);g.lineTo(x+q*34,y-22);g.stroke()}}
+          g.strokeStyle=o.brow||'#1b1416';g.lineWidth=7;g.beginPath();g.moveTo(x-q*18,y-(o.calm?38:42));g.lineTo(x+q*20,y-(o.calm?38:50));g.stroke()}
+        g.fillStyle='#f0837a66';g.beginPath();g.ellipse(x+q*16,y+42,15,8,0,0,7);g.fill();
+        if(o.whisk){g.strokeStyle='#8a4a2c';g.lineWidth=4;for(let i=0;i<3;i++){g.beginPath();g.moveTo(x+q*8,y+36+i*11);g.lineTo(x+q*34,y+32+i*14);g.stroke()}}});
+      if(o.scar){g.strokeStyle='#a5503c';g.lineWidth=4;g.beginPath();g.moveTo(66,166);g.lineTo(92,170);g.moveTo(74,160);g.lineTo(72,176);g.moveTo(84,162);g.lineTo(84,178);g.stroke()}
+      g.strokeStyle='#6b2320';g.fillStyle='#8f2f2c';g.lineWidth=6;g.beginPath();if(o.grin){g.moveTo(98,176);g.quadraticCurveTo(128,222,158,176);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(106,178,44,9)}else if(o.calm){g.moveTo(114,186);g.lineTo(142,186);g.stroke()}else{g.arc(128,172,16,.3,Math.PI-.3);g.stroke()}
+      const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false})};
+    return[mk(0),mk(1)]};
+  // quấn quanh đầu: băng trán, bịt mắt
+  const band=(h,c,y,w,k=1.03)=>{const R0=Math.sqrt(Math.max(.01,1-(y/.27)**2))*.275*k;const o=new T.Mesh(new T.CylinderGeometry(R0,R0,w,28,1,true),new T.MeshToonMaterial({color:new T.Color(c).multiplyScalar(.62),gradientMap:ramp,side:T.DoubleSide}));o.position.y=y;h.add(o);return o};
+  const looks={
+    truong:{top:'#f2c22e',leg:'#f2c22e',hand:'#c5302b',shoe:'#c5302b',face:['#3a2a20',{calm:1}],make(b,h,g){ball(h,'#f6cfa8',0,.03,0,.272);[-1,1].forEach(s=>ball(b,'#f4f1ea',s*.17,1.0,-.03,.075));const c=add(b,bg,P('#f4f1ea'),0,.72,-.2,.5,.66,.03);c.rotation.x=.12;line(c,1.04);box(b,P('#2a2323'),0,.6,.0,.36,.06,.3);ball(b,'#e8b820',0,.63,.15,.045,.045,.02)}},
+    'kiem-soat':{top:'#20232e',leg:'#20232e',face:['#5bb8e8',{mask:1}],make(b,h){scalp(h,'#e9eef3');for(let i=0;i<13;i++){const a=i*2.4,q=.05+i*.016;spike(h,'#e9eef3',Math.cos(a)*q,.2-q*.25,Math.sin(a)*q-.03,Math.cos(a)*.55,1,Math.sin(a)*.55-.1,.085,.25)}band(h,'#15161c',.035,.115,1.045);const c=new T.Mesh(new T.CylinderGeometry(.17,.13,.13,20,1,true),new T.MeshToonMaterial({color:'#20232e',gradientMap:ramp,side:T.DoubleSide}));c.position.y=1.06;b.add(c)}},
+    'ngan-hang':{top:'#c8312d',leg:'#3d6ea5',bare:1,face:['#2a1c16',{grin:1,scar:1}],make(b,h){scalp(h,'#1d1a1c');bangs(h,'#1d1a1c',5,.15);[-1,1].forEach(s=>spike(h,'#1d1a1c',s*.24,.0,-.02,s*.5,-1,.1,.07,.17));const t=new T.Group();t.position.set(0,.17,-.03);t.rotation.x=-.16;h.add(t);line(add(t,cy,P('#e9c46a'),0,0,0,.46,.025,.46),1.03);const d=ball(t,'#e9c46a',0,.03,0,.27,.2,.27);line(add(t,cy,P('#c8312d'),0,.045,0,.278,.065,.278),1.02);box(b,P('#f6cfa8'),0,.68,.125,.1,.3,.02);box(b,P('#f0c93a'),0,.59,0,.36,.08,.29)}},
+    'hoa-don':{top:'#f7f7fb',leg:'#f6cfa8',shoe:'#c8312d',face:['#3f8fdc',{lash:1,brow:'#b98a1c'}],make(b,h){scalp(h,'#f5d254');bangs(h,'#f5d254',6,.15);[-1,1].forEach(s=>{ball(h,'#f5d254',s*.2,.24,-.04,.095);ball(h,'#d8344a',s*.2,.25,.045,.03);const q=tube(h,'#f5d254',s*.36,-.16,-.1,.05,.6,.1,s*.16)});box(b,P('#274a9c'),0,.93,-.02,.4,.07,.28);[-1,1].forEach(s=>{const w=add(b,sp,P('#d8344a'),s*.065,.9,.15,.07,.045,.03);w.rotation.z=s*.35;line(w)});ball(b,'#f2c22e',0,.9,.17,.028);const k=new T.Mesh(new T.CylinderGeometry(.17,.3,.16,16),P('#274a9c'));k.position.set(0,.58,.05);b.add(line(k,1.03))}},
+    'hach-toan':{top:'#f08a24',leg:'#f08a24',face:['#2f8fe0',{grin:1,whisk:1,brow:'#a8791a'}],make(b,h){scalp(h,'#f7cf3e');for(let i=0;i<15;i++){const a=i*2.4,q=.06+i*.0135;spike(h,'#f7cf3e',Math.cos(a)*q,.2-q*.35,Math.sin(a)*q-.04,Math.cos(a)*.9,.85,Math.sin(a)*.9-.1,.08,.24)}band(h,'#25304f',.13,.085,1.1);const m=box(h,P('#c3ccd4'),0,.095,.265,.2,.07,.03);box(h,ink,0,.12,.283,.07,.012,.006);[-1,1].forEach(s=>spike(h,'#25304f',s*.03,.12,-.27,s*.4,-.6,-1,.03,.25));box(b,P('#20232e'),0,.97,0,.41,.1,.29);box(b,P('#20232e'),0,.62,.13,.04,.4,.02)}},
+    'to-khai-thue':{top:'#f59ac0',leg:'#fff3f8',shoe:'#e0528c',face:['#d9438a',{lash:1,brow:'#b8447a'}],make(b,h){scalp(h,'#f0679f');bangs(h,'#f0679f',6,.16);[-1,1].forEach(s=>{spike(h,'#f0679f',s*.16,.2,-.02,s*.35,1,0,.095,.2);spike(h,'#ffd3e4',s*.165,.215,.045,s*.35,1,0,.05,.13);spike(h,'#f0679f',s*.25,.03,-.05,s*.25,-1,-.05,.09,.42);ball(b,'#fff3f8',s*.2,.98,0,.085)});box(b,P('#e0528c'),0,.99,.0,.2,.05,.27);ball(b,'#f2c22e',0,.97,.15,.032);const k=new T.Mesh(new T.CylinderGeometry(.17,.31,.16,16),P('#fff3f8'));k.position.set(0,.58,.05);b.add(line(k,1.03));for(let i=0,p=[0,.6,-.17];i<7;i++)ball(b,'#f0679f',i*.05,.58+i*i*.012,-.2-i*.035,.035)}},
+    'luat-giai-trinh':{top:'#efe9da',leg:'#8b6b4a',face:['#c9443a',{grin:1,brow:'#5c7a46'}],make(b,h){scalp(h,'#e8efdc');for(let i=0;i<13;i++){const a=i*2.4,q=.03+i*.016;spike(h,i%3?'#e8efdc':'#8fc06a',Math.cos(a)*q,.21-q*.3,Math.sin(a)*q-.04,Math.cos(a)*.4,1.3,Math.sin(a)*.4-.15,.08,.36)}[-1,1].forEach(s=>spike(h,'#8fc06a',s*.12,.2,.2,s*.5,-.9,.5,.045,.2));box(b,P('#7a5236'),0,.62,0,.38,.06,.3);const l=box(b,P('#7a5236'),0,.7,.135,.03,.34,.02);l.rotation.z=.5}}};
+  A.forEach(a=>{const L=looks[a.id],g=a.g=grp(a.x,a.z,a.r),skin='#f6cfa8';chair(g,0,0,0);
+    const b=a.body=new T.Group();g.add(b);tube(b,L.top,0,.79,0,.155,.2).scale.z=.82;
+    const h=a.head=new T.Group();h.position.set(0,1.3,.02);b.add(h);ball(h,skin,0,0,0,.27,.265,.26);[-1,1].forEach(s=>ball(h,skin,s*.265,-.03,0,.045,.06,.035));
+    const fm=face(...L.face),f=new T.Mesh(new T.SphereGeometry(.277,24,18,Math.PI/2-.82,1.64,.92,1.45),fm[0]);f.scale.z=.965;f.raycast=()=>{};h.add(f);a.face=[f,fm];
+    [-1,1].forEach(s=>{tube(g,L.leg,s*.095,.55,.18,.078,.22,Math.PI/2);tube(g,L.leg,s*.095,.32,.36,.062,.22);ball(g,L.shoe||'#2a2323',s*.095,.13,.42,.075,.055,.12)});
+    a.arm=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*.2,.95,0);b.add(p);tube(p,L.top,0,-.09,.04,.058,.12,-.4);tube(p,L.bare?skin:L.top,-s*.03,-.17,.18,.048,.16,Math.PI/2-.1);ball(p,L.hand||skin,-s*.05,-.16,.34,.06);return p});
+    L.make(b,h,g);
     let best=9;screens.forEach(([o,m])=>{const v=o.getWorldPosition(new T.Vector3()),d=Math.hypot(v.x-a.x,v.z-a.z);if(d<best){best=d;a.scr=m}});
     g.traverse(o=>o.userData.a=a.id)});
   // ánh sáng
@@ -248,7 +274,7 @@ function office(){
   const oc=new T.OrbitControls(cam,R.domElement);oc.enableDamping=!still;oc.maxPolarAngle=1.3;oc.minDistance=3.5;oc.maxDistance=60;
   let W=0,H=0,go=null,wide=true;const home=()=>{const k=Math.max(.86,1.42/(W/H));return{t:new T.Vector3(8,0,4.9),p:new T.Vector3(8,16.6*k,4.9+12.6*k)}};
   const fly=(d)=>{if(still){oc.target.copy(d.t);cam.position.copy(d.p);oc.update()}else go={...d,k:0,a:oc.target.clone(),b:cam.position.clone()}};
-  focusOn=a=>{wide=false;const f=new T.Vector3(a.x,.9,a.z);fly({t:f,p:f.clone().add(new T.Vector3(a.x>12?-2.6:a.x<3?1.6:.8,5.2,a.r===Math.PI?-4.6:5.4))})};
+  focusOn=a=>{wide=false;const f=new T.Vector3(a.x,.9,a.z);fly({t:f,p:f.clone().add(a.r?new T.Vector3(-3.4,2.9,2.4):new T.Vector3(a.x<3?.9:.3,3.1,3.7))})};
   $('all').onclick=()=>{wide=true;fly(home())};oc.addEventListener('start',()=>{go=null;wide=false});
   const size=()=>{W=st.clientWidth;H=st.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();if(wide){const h=home();oc.target.copy(h.t);cam.position.copy(h.p);oc.update()}};
   const ro=new ResizeObserver(size);ro.observe(st);size();
@@ -264,9 +290,9 @@ function office(){
   R.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05),t=ck.elapsedTime;
     if(go){go.k=Math.min(1,go.k+dt/.9);const e=1-Math.pow(1-go.k,3);oc.target.lerpVectors(go.a,go.t,e);cam.position.lerpVectors(go.b,go.p,e);if(go.k===1)go=null}
     oc.update();
-    A.forEach((a,i)=>{if(!still){a.body.position.y=Math.sin(t*1.6+i)*.008;a.head.rotation.y=a.busy?0:Math.sin(t*.5+i*2)*.35;a.head.rotation.x=a.busy?.18:.05;a.arm.forEach((p,s)=>p.rotation.x=a.busy?Math.sin(t*16+s*2.4)*.09:0)}
+    A.forEach((a,i)=>{if(!still){a.body.position.y=Math.sin(t*1.6+i)*.008;a.head.rotation.y=a.busy?0:Math.sin(t*.5+i*2)*.35;a.head.rotation.x=a.busy?.18:.05;a.arm.forEach((p,s)=>p.rotation.x=a.busy?Math.sin(t*16+s*2.4)*.09:0);a.face[0].material=a.face[1][(t+i*1.3)%4.2<.13?1:0]}
       a.scr?.color.copy(a.busy?on:off);
-      v.set(a.x,1.72,a.z).project(cam);const b=$('tag-'+a.id),vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;b.style.visibility=vis?'visible':'hidden';pos[i]={b,x:(v.x+1)*W/2,y:(1-v.y)*H/2,w:b.offsetWidth,h:b.offsetHeight,vis}});
+      v.set(a.x,1.95,a.z).project(cam);const b=$('tag-'+a.id),vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;b.style.visibility=vis?'visible':'hidden';pos[i]={b,x:(v.x+1)*W/2,y:(1-v.y)*H/2,w:b.offsetWidth,h:b.offsetHeight,vis}});
     const done=[];pos.filter(p=>p.vis).sort((a,b)=>b.y-a.y).forEach(p=>{p.x=Math.max(p.w/2+4,Math.min(W-p.w/2-4,p.x));if(p.w>50)for(const q of done)if(q.w>50&&Math.abs(p.x-q.x)<(p.w+q.w)/2+3&&p.y>q.y-q.h-3)p.y=q.y-q.h-3;done.push(p);p.b.style.transform=`translate(${p.x-p.w/2}px,${p.y-p.h}px)`});
     for(let i=fl.length;i--;){const p=fl[i];p.k+=dt/1.4;if(p.k>=1){sc.remove(p.o);fl.splice(i,1);continue}p.o.position.set(p.f.x+(p.t.x-p.f.x)*p.k,1.3+Math.sin(p.k*Math.PI)*2,p.f.z+(p.t.z-p.f.z)*p.k);p.o.rotation.set(.4,p.k*6,0)}
     R.render(sc,cam)});
