@@ -45,7 +45,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:1px
 #conn input[type=password]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 #conn .ck{border:0;padding:0;gap:8px;font-weight:400}#conn .ck input{width:20px;height:20px}
 [hidden]{display:none!important}
-@media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:42% minmax(0,1fr)}#panel{border:0}#stage h1{font-size:17px;left:14px;top:10px}#all{left:10px;bottom:10px;min-height:44px}#tags button{padding:2px 8px}header{padding:10px 16px 8px}header h2{font-size:20px}textarea{height:64px}}
+@media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:42% minmax(0,1fr)}#panel{border:0}#stage h1{font-size:17px;left:14px;top:10px}#all{left:10px;bottom:10px;min-height:44px}#tags button{padding:2px 8px}header{padding:10px 16px 8px}header h2{font-size:20px}textarea{height:64px}#conn{max-height:32%}}
 @media(max-width:500px){#tags button:not([aria-pressed=true]):not(.busy){font-size:0;width:44px;height:44px;padding:0;background:none;box-shadow:none}#tags button:not([aria-pressed=true]):not(.busy)::before{content:"";display:block;width:14px;height:14px;margin:auto;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}#tags button:not([aria-pressed=true]):not(.busy)::after{display:none}}
 </style></head><body>
 <main id="stage"><h1>Văn phòng AI kế toán</h1><p id="msg">Đang mở văn phòng…</p><div id="tags"></div><button id="all" type="button">Toàn cảnh</button></main>
