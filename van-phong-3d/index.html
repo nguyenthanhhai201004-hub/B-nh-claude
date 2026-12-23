@@ -40,6 +40,10 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:1px
 .row label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;position:relative}
 #f{position:absolute;inset:0;opacity:0;width:100%}#go{margin-left:auto}
 #note{font-size:13px;color:var(--dim);margin:8px 0 0}
+#conn{border-top:1px solid var(--line);background:var(--soft);padding:14px 18px;font-size:15px;overflow-y:auto;flex:none;max-height:60%}
+#conn p{margin:0 0 8px}#conn a{color:var(--red);font-weight:600}#conn summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#conn input[type=password]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+#conn .ck{border:0;padding:0;gap:8px;font-weight:400}#conn .ck input{width:20px;height:20px}
 [hidden]{display:none!important}
 @media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:42% minmax(0,1fr)}#panel{border:0}#stage h1{font-size:17px;left:14px;top:10px}#all{left:10px;bottom:10px;min-height:44px}#tags button{padding:2px 8px}header{padding:10px 16px 8px}header h2{font-size:20px}textarea{height:64px}}
 @media(max-width:500px){#tags button:not([aria-pressed=true]):not(.busy){font-size:0;width:44px;height:44px;padding:0;background:none;box-shadow:none}#tags button:not([aria-pressed=true]):not(.busy)::before{content:"";display:block;width:14px;height:14px;margin:auto;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}#tags button:not([aria-pressed=true]):not(.busy)::after{display:none}}
@@ -47,9 +51,13 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:1px
 <main id="stage"><h1>Văn phòng AI kế toán</h1><p id="msg">Đang mở văn phòng…</p><div id="tags"></div><button id="all" type="button">Toàn cảnh</button></main>
 <section id="panel" aria-label="Giao việc"><header><h2 id="nm"></h2><p id="ds"></p></header>
 <div id="log" aria-live="polite"></div>
+<div id="conn" hidden><p><b>Bản này đang mở ngoài claude.ai</b> nên chưa có Claude. Cách dễ nhất: <a href="https://claude.ai/artifact/ABmCPbeuMFFUT6g1W2FtRc">mở bản trên claude.ai</a>, không cần khóa.</p>
+<details id="kd"><summary>Hoặc dùng ngay tại đây bằng khóa API</summary><p>Lấy khóa ở <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Khóa tính tiền riêng theo lượng dùng, không nằm trong gói Claude hằng tháng. Khóa chỉ gửi tới Anthropic.</p>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="Khóa API Claude">
+<div class="row"><label class="ck"><input id="keep" type="checkbox">Nhớ trên máy này</label><button type="button" class="go" id="ok">Kết nối</button></div></details></div>
 <form id="fm"><textarea id="q" aria-label="Nội dung công việc"></textarea>
 <div class="row"><label>Đính kèm<input id="f" type="file" accept=".xlsx,.xls,.csv,.txt"></label><button type="button" id="cp">Chép lệnh</button><button class="go" id="go">Giao việc</button></div>
-<p id="note" role="status"></p></form></section>
+<p id="note" role="status"></p><button type="button" class="cp" id="off" hidden>Ngắt và xóa khóa</button></form></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>{
@@ -81,7 +89,7 @@ const by=Object.fromEntries(A.map(a=>[a.id,a]));
 const now=new Date(),day=[now.getDate(),now.getMonth()+1,now.getFullYear()].join('/');
 const base=`Quy tắc chung: trả lời bằng tiếng Việt đơn giản, thân thiện, ngắn gọn, đi thẳng vào kết quả. Hôm nay ${day}. Không bịa số liệu, điều luật, nguồn, mã hàng, mã khách; chỗ đoán ghi rõ "(đoán)". Mỗi lần chỉ một công ty. Kiểm tra lại phép tính trước khi trả lời. Hóa đơn phải phản ánh giao dịch thật. Mốc pháp lý cần kiểm tra lại văn bản gốc: TT 99/2025 thay TT 200/2014 cho năm tài chính từ 01/01/2026, doanh nghiệp nhỏ và vừa vẫn được dùng TT 133/2016; NĐ 254/2026 thay NĐ 123/2020 và NĐ 70/2025 từ 01/07/2026. Áp dụng luật theo kỳ phát sinh. Nếu tìm trên web thì không đưa tên công ty, mã số thuế, số tiền của khách vào từ khóa. Bạn chỉ trả lời bằng chữ, không tạo được file.`;
 /* ---------- Trạng thái ---------- */
-let S={sel:'truong',chat:{},draft:{}},file=null,ctl=null,ask=null,web=false,ready=false;
+let S={sel:'truong',chat:{},draft:{}},file=null,ctl=null,ask=null,web=false,ready=false,own=false;
 const chat=id=>S.chat[id]||(S.chat[id]=[]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function md(t){
@@ -109,7 +117,7 @@ function draw(){const a=by[S.sel],log=$('log');log.replaceChildren(...chat(a.id)
 function pick(id,fly=true){S.sel=id;const a=by[id];$('nm').textContent=a.n;$('ds').textContent=a.d;$('q').value=S.draft[id]||'';$('q').placeholder=`Giao việc cho ${a.n}. Ghi tên công ty, kỳ, chế độ kế toán nếu có.`;
   document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));draw();if(fly)focusOn(a)}
 function say(t){$('note').textContent=t}
-const idle=()=>say(ask?'Trả lời bằng chữ trong trang; muốn ra file Excel hay MISA thì chép lệnh sang Claude Code. Đóng trang là mất nội dung.':ready?'Trang này chưa gọi được Claude. Bấm "Chép lệnh" rồi dán vào Claude Code.':'Đang nối với Claude…');
+const idle=()=>say(ask&&own?'Đang dùng khóa API của bạn, mỗi lần giao việc đều tính tiền. Đóng trang là mất nội dung trao đổi.':ask?'Trả lời bằng chữ trong trang; muốn ra file Excel hay MISA thì chép lệnh sang Claude Code. Đóng trang là mất nội dung.':ready?self.claude?'Chưa nối được với Claude. Kiểm tra bạn đã đăng nhập claude.ai, rồi tải lại trang.':'Chưa nối với Claude. Chọn một cách ở khung phía trên.':'Đang nối với Claude…');
 const busy=(id,b)=>{by[id].busy=b;$('tag-'+id)?.classList.toggle('busy',b)};
 /* ---------- Giao việc ---------- */
 async function run(id,task,home,ctx=''){ // home: khung chat hiện kết quả
@@ -121,7 +129,7 @@ async function run(id,task,home,ctx=''){ // home: khung chat hiện kết quả
     m.t=r.text+(r.truncated?'\n\n**Câu trả lời bị cắt vì quá dài.** Hãy chia nhỏ việc.':'');m.src=r.sources;m.done=1;return m.t}
   catch(e){m.t=(e.text||'')+'\n\n**Chưa xong.** '+why(e);throw e}
   finally{busy(id,false);if(S.sel===home)draw()}}
-const why=e=>e?.name==='AbortError'||ctl?.signal.aborted?'Bạn đã dừng việc này.':e?.code==='rate_limited'?'Đã chạm giới hạn sử dụng, chờ một lúc rồi giao lại.':e?.code==='not_granted'?'Trang chưa được phép gọi Claude.':'Claude chưa trả lời được, hãy giao lại.';
+const why=e=>ctl?.signal.aborted?'Bạn đã dừng việc này.':e?.vi?e.vi:e?.code==='rate_limited'?'Đã chạm giới hạn sử dụng, chờ một lúc rồi giao lại.':e?.code==='not_granted'?'Trang chưa được phép gọi Claude.':'Claude chưa trả lời được, hãy giao lại.';
 async function team(task){
   busy('truong',true);const m={by:'Kế toán trưởng',t:'Đang chia việc…'};chat('truong').push(m);draw();let plan;
   const before=chat('truong').slice(0,-2).filter(x=>x.me||x.done).slice(-6).map(x=>(x.me?'Người dùng: ':x.by+': ')+(x.me||x.t).slice(0,3000)).join('\n\n');
@@ -133,7 +141,7 @@ async function team(task){
   for(const b of st){paper(prev,b.id);const r=await run(b.id,`${b.viec}\n\nYêu cầu gốc của người dùng:\n${task}`,'truong',out);out+=`\n[${by[b.id].n}]\n${r}\n`;prev=b.id}
   if(st.length){paper(prev,'kiem-soat');await run('kiem-soat',`Soát kết quả của đồng nghiệp cho yêu cầu sau:\n${task}`,'truong',out);paper('kiem-soat','truong')}}
 function text(){const t=$('q').value.trim();return t&&file?`${t}\n\nFile ${file.n}:\n${file.t}`:t}
-$('fm').onsubmit=async e=>{e.preventDefault();if(ctl){ctl.abort();return}const t=text();if(!t){say('Bạn ghi việc cần làm trước nhé.');$('q').focus();return}if(!ask){idle();return}
+$('fm').onsubmit=async e=>{e.preventDefault();if(ctl){ctl.abort();return}const t=text();if(!t){say('Bạn ghi việc cần làm trước nhé.');$('q').focus();return}if(!ask){idle();if(!$('conn').hidden){$('kd').open=true;$('key').focus()}return}
   const id=S.sel;ctl=new AbortController();chat(id).push({me:$('q').value.trim()+(file?`\n(Kèm file ${file.n})`:'')});$('q').value=S.draft[id]='';file=null;$('f').value='';$('go').textContent='Dừng';idle();
   try{id==='truong'?await team(t):await run(id,t,id)}catch(e){console.warn(e?.code||e?.message)}finally{ctl=null;$('go').textContent='Giao việc'}};
 $('q').oninput=e=>S.draft[S.sel]=e.target.value;
@@ -268,5 +276,28 @@ try{office()}catch(e){console.error(e);$('all').hidden=true;$('msg').textContent
 const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{if(d?.sel&&by[d.sel])S={sel:d.sel,chat:d.chat||{},draft:d.draft||{}};for(const c of Object.values(S.chat))c.forEach(m=>{if(!m.me&&!m.done)m.t+='\n\n**Chưa xong** vì trang đã tải lại.'});pick(S.sel,false);idle()};
 hot?.ready?hot.ready(start):start(hot?.data);
-(async()=>{try{ask=await self.claude?.use?.('sample')||null;if(ask)web=!!(await ask.limits?.())?.webSearch}catch(e){}ready=true;if(!ctl&&!file)idle()})();
+/* Ngoài claude.ai: gọi Claude bằng khóa của người dùng. Không bao giờ ghi khóa vào mã nguồn. */
+const store=(k,v)=>{try{if(v===undefined)return self[k].getItem('vp3d-key');v?self[k].setItem('vp3d-key',v):self[k].removeItem('vp3d-key')}catch(e){}};
+const sdk=()=>self.Anthropic?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='anthropic-sdk.js';s.onload=ok;s.onerror=()=>no(Object.assign(new Error('sdk'),{vi:'Thiếu file anthropic-sdk.js. File này phải nằm cùng thư mục với index.html.'}));document.head.append(s)});
+const vi=e=>{const A=self.Anthropic;return e instanceof A.AuthenticationError?'Khóa API không đúng hoặc đã bị xóa.':e instanceof A.PermissionDeniedError?'Khóa API này không có quyền dùng Claude.':e instanceof A.RateLimitError?'Đã chạm giới hạn sử dụng, chờ một lúc rồi giao lại.':e instanceof A.BadRequestError?(/credit/i.test(e.message)?'Tài khoản API hết tiền, cần nạp thêm ở platform.claude.com.':'Claude không nhận yêu cầu này: '+e.message):e instanceof A.APIConnectionError?'Không kết nối được tới Anthropic. Kiểm tra mạng.':e instanceof A.APIError?'Claude đang bận, hãy giao lại sau ít phút.':''};
+const PLAN={type:'object',additionalProperties:false,required:['loi','buoc'],properties:{loi:{type:'string'},buoc:{type:'array',items:{type:'object',additionalProperties:false,required:['id','viec'],properties:{id:{type:'string',enum:A.filter(a=>a.p&&a.id!=='kiem-soat').map(a=>a.id)},viec:{type:'string'}}}}}};
+function direct(key){
+  const c=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+  const call=async(prompt,o={},json)=>{const ms=[{role:'user',content:prompt}],src=new Map();let text='',m;
+    try{for(let i=0;i<4;i++){
+        const st=c.beta.messages.stream({model:'claude-opus-5-6',max_tokens:64000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',output_config:{effort:'medium',...(json?{format:{type:'json_schema',schema:PLAN}}:{})},...(o.webSearch?{tools:[{type:'web_search_20260318',name:'web_search',max_uses:6}]}:{}),messages:ms},{signal:o.signal});
+        st.on('text',d=>{text+=d;o.onText?.({text,delta:d})});m=await st.finalMessage();
+        for(const b of m.content)if(b.type==='text')for(const q of b.citations||[])if(q.url)src.set(q.url,{url:q.url,title:q.title});
+        if(m.stop_reason!=='pause_turn')break;ms.push({role:'assistant',content:m.content})}}
+    catch(e){if(!e.vi)e.vi=vi(e);e.text=text;throw e}
+    if(m.stop_reason==='refusal'||m.stop_reason==='schema_enforcement_failed')throw Object.assign(new Error(m.stop_reason),{text,vi:m.stop_reason==='refusal'?'Claude từ chối yêu cầu này. Hãy ghi lại rõ hơn mục đích công việc.':'Claude trả lời sai định dạng, hãy giao lại.'});
+    return{text,truncated:m.stop_reason==='max_tokens'||m.stop_reason==='pause_turn',sources:[...src.values()]}};
+  const f=(p,o)=>call(p,o);f.json=async(p,o)=>JSON.parse((await call(p,o,true)).text);return f}
+async function join(key,keep){await sdk();try{await new Anthropic({apiKey:key,dangerouslyAllowBrowser:true}).models.retrieve('claude-opus-5-6')}catch(e){throw Object.assign(e,{vi:vi(e)})}
+  store('sessionStorage',keep?null:key);store('localStorage',keep?key:null);ask=direct(key);own=web=true;$('conn').hidden=true;$('off').hidden=false;$('key').value=''}
+$('ok').onclick=async()=>{const k=$('key').value.trim();if(!k){$('key').focus();return}$('ok').disabled=true;say('Đang kiểm tra khóa…');try{await join(k,$('keep').checked);idle()}catch(e){say(e.vi||'Chưa nối được, hãy thử lại.')}$('ok').disabled=false};
+$('key').onkeydown=e=>{if(e.key==='Enter')$('ok').click()};
+$('off').onclick=()=>{ctl?.abort();store('sessionStorage',null);store('localStorage',null);ask=null;own=web=false;$('off').hidden=true;$('conn').hidden=false;idle()};
+(async()=>{if(!self.claude){const l=store('localStorage'),k=l||store('sessionStorage');$('conn').hidden=false;ready=true;if(k){say('Đang nối với Claude…');try{await join(k,!!l)}catch(e){say(e.vi||'Chưa nối được, hãy thử lại.');return}}idle();return}
+  try{ask=await self.claude?.use?.('sample')||null;if(ask)web=!!(await ask.limits?.())?.webSearch}catch(e){}ready=true;if(!ctl&&!file)idle()})();
 }</script></body></html>
