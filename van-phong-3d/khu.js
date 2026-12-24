@@ -1,5 +1,5 @@
 /* Khu nhà ở, trung tâm mua sắm, công viên. Toạ độ khai báo trước để cỏ cây tránh ra. */
-const KHU={nha:i=>[-69+(i%8)*5.1,[-12.5,-4,8,16.5][Math.floor(i/8)]],mall:[32,-9,62,19],san:[-26,32,-4,45],choi:[3,32,27,45]};
+const KHU={nha:i=>[-69+(i%8)*5.1,[-12.5,-4,8,16.5][Math.floor(i/8)]],mall:[32,-9,62,19],san:[-26,32,-4,45],choi:[3,32,27,45],vo:[39,29,55,41],voY:.3};
 KHU.fl=[...A.map((a,i)=>{const[x,z]=KHU.nha(i);return[x-2.1,z-2.1,x+2.1,z+2.1]}),[KHU.mall[0]-.25,KHU.mall[1]-.25,KHU.mall[2]+.25,KHU.mall[3]+.25]];
 const xayKhu=C=>{const{T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,pull,wall,win,shelf,pot,sofa,bench,floor,plank,tile,sign,base,rug,block,anim,tree,books,SH,DH,X,mat,lit,wd,wd2,wl,rnd,spots}=C;
 /* ================= KHU NHÀ ================= */
@@ -60,5 +60,16 @@ const HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5',
  {const x=24.6,z=42,R0=3.4,g=new T.Group(),q=new Bag();for(const s of[-.45,.45]){q.add(new T.TorusGeometry(R0,.06,6,44),'#e0596a',0,0,s);for(let i=0;i<8;i++)q.add(U.cyl,'#f6efe2',0,0,s,.03,R0,.03,0,0,i*.785)}q.add(U.cyl,'#8a8f94',0,0,-.55,.14,1.1,.14,Math.PI/2);g.add(q.mesh(mat));g.position.set(x,R0+.7,z);sc.add(g);const cb=[];for(let i=0;i<8;i++){const c=new Bag();c.pil(HC[i],0,-.62,0,.95,.5,.8);c.box('#fff6ea',0,-.1,0,1,.06,.86);[-.42,.42].forEach(s=>c.cyl('#8a8f94',s,-.5,0,.02,.44));const o=c.mesh(mat);sc.add(o);cb.push(o)}[-.7,.7].forEach(s=>{land.add(U.cyl,'#6d86b8',x-1.5,-.1,z+s,.09,4.5,.09,0,0,-.34);land.add(U.cyl,'#6d86b8',x+1.5,-.1,z+s,.09,4.5,.09,0,0,.34)});block(x,z,3.8,2);[0,1,2].forEach(i=>seat({t:'quay',k:'dung',x:x-1+i,z:z+1.7,r:Math.PI,i}));C.quay={v:.18,a:0,x,z,R:R0,y:R0+.7};let l=0;anim.push(t=>{const d=Math.min(.06,Math.max(0,t-l));l=t;C.quay.a+=d*C.quay.v;g.rotation.z=C.quay.a;cb.forEach((o,i)=>{const a=C.quay.a+i*.785;o.position.set(x-Math.sin(a)*R0,R0+.7+Math.cos(a)*R0,z)})})}
  land.box('#c99b6a',9,-.1,42,4.2,.24,3);land.box('#f0dca8',9,.0,42,3.9,.16,2.7);seat({t:'xaycat',k:'cao',x:8.2,z:42,r:0,y:.16,ra:2.1});seat({t:'xaycat',k:'cao',x:9.9,z:42.2,r:-.4,y:.16,ra:2});land.add(U.cone,'#e8cf90',9,.15,42.7,.45,.4,.45);[[8.6,42.6],[9.4,42.6]].forEach(([x,z])=>land.cyl('#e8cf90',x,.15,z,.16,.35));solid4(C,9,42,4.2,3);
  [[2.5,33],[27.5,33.5],[2.5,44.5],[14.5,44.6]].forEach(([x,z],i)=>{tree(x,z,1.15,i%2?'anh':'tan');block(x,z,.5,.5)});bench(12,33,0);bench(4,38.6,Math.PI/2)}
+/* ================= VÕ ĐÀI ================= */
+{const[x0,z0,x1,z1]=KHU.vo,cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,y=KHU.voY;
+ land.box('#8f8778',cx,-.35,cz,w+1.5,.4,d+1.5);land.box('#b9b0a0',cx,-.1,cz,w+.7,.24,d+.7);floorV(C,tile('#f1ece0','#dcd4c2','#bdb29c'),x0,x1,z0,z1,y);block(cx,cz,w+.9,d+.9,.12);
+ const ln=(x,z,a,b,c)=>land.box(c,x,y+.004,z,a,.012,b);ln(cx,z0+.35,w-.7,.1,'#a8322f');ln(cx,z1-.35,w-.7,.1,'#a8322f');ln(x0+.35,cz,.1,d-.7,'#a8322f');ln(x1-.35,cz,.1,d-.7,'#a8322f');land.add(new T.TorusGeometry(2.2,.05,4,44),'#a8322f',cx,y+.012,cz,1,1,.2,Math.PI/2);ln(cx-2.6,cz,.12,1.2,'#d9604c');ln(cx+2.6,cz,.12,1.2,'#2f8587');
+ [[x0,z0],[x1,z0],[x0,z1],[x1,z1]].forEach(([x,z],i)=>{const c=i%2?'#2f8587':'#d9604c';land.box('#6a4a34',x,0,z,.5,1.0,.5);land.box('#c9a24a',x,1,z,.58,.08,.58);lamp.ball('#ffd98a',x,1.24,z,.17);if(i<2){land.cyl('#6a4a34',x,1,z-.5,.05,3.4);for(let k=0;k<5;k++)land.box(k%2?'#fff6ea':c,x+(i?-1:1)*.42,3.9-k*.42,z-.5,.8,.42,.03)}});
+ [-1,1].forEach(s=>land.box('#7a4a30',cx+s*2.7,-.1,z0-4.4,.28,4,.28));land.box('#a8322f',cx,3.2,z0-4.4,6.4,.95,.2);land.add(U.roof,'#3a4a5a',cx,4.15,z0-4.4,7.4,.7,1.3);sign('Võ đài đấu tập','#a8322f',cx,3.68,z0-4.28,5,.74);
+ for(let k=0;k<3;k++){const x=cx-5+k*5;b.box(wd,x,.25,z0-2.1,4,.1,.6);[-1.6,1.6].forEach(q=>b.box(wd2,x+q,-.1,z0-2.1,.12,.36,.5));block(x,z0-2.1,4,.6,.06);[-1.3,0,1.3].forEach(q=>seat({t:'covu',k:'sofa',x:x+q,z:z0-2.1,r:0,h:.36}))}
+ [[x0-1.7,1],[x1+1.7,-1]].forEach(([x,s])=>{for(let i=0;i<4;i++){const z=z0+1.4+i*2.6;seat({t:'covu',k:'dung',x,z,r:Math.atan2(cx-x,cz-z)})}});
+ land.box('#6a4a34',x1+3,-.1,z0-1.4,.14,1.9,.14);land.box('#6a4a34',x1+4.2,-.1,z0-1.4,.14,1.9,.14);land.box('#6a4a34',x1+3.6,1.75,z0-1.4,1.6,.14,.14);land.add(U.cyl,'#d8a83a',x1+3.6,1.0,z0-1.46,.42,.1,.42,Math.PI/2);block(x1+3.6,z0-1.4,1.5,.4);
+ [[31,33],[31.5,42.5],[62,43],[64.5,33]].forEach(([x,z],i)=>{tree(x,z,1.2,i%2?'tan':'anh');block(x,z,.6,.6)})}
 };
+function floorV(C,m,a,b,c,d,y){const g=new C.T.PlaneGeometry(b-a,d-c),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*(b-a)/2.4,u.getY(i)*(d-c)/2.4);const o=new C.T.Mesh(g,m);o.rotation.x=-Math.PI/2;o.position.set((a+b)/2,y,(c+d)/2);o.receiveShadow=true;C.sc.add(o)}
 function solid4(C,x,z,w,d){C.block(x,z,w,d,.05)}
