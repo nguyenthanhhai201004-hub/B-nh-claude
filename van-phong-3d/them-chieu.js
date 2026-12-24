@@ -42,4 +42,13 @@ const Z={
  titan:(c,dm,s,{c2='#ffffff',R=3.6,set=1,dur=2.2,noi}={})=>[[dur,'gam',{.04:a=>hao(a,c,1.6,c2,.03),.16:a=>{hit(a.x,a.z,c,3.4,9);shake(1.1);bung(a.x,a.fy+1,a.z,[c,c2,'#fff4d0'],2,24,5,.9);if(set)for(let i=0;i<7;i++)bolt([a.x+rr(-.4,.4),a.fy+6,a.z+rr(-.4,.4)],[a.x+rr(-.8,.8),a.fy,a.z+rr(-.8,.8)],c,.35,10,.4);if(noi)say(a,noi,1.8)},.2:a=>tr(a,{k:'quanh',r:R,dm,day:9,nay:1,ph:1})}],{l:'danh',r:3,titan:s}],
  /* Ghép thêm việc vào một khuôn: them = {mốc: fn}, ai bổ sung */
  cong:(z,them,ai)=>{const e={...z[0][2]};for(const k in them){const c=e[k],f=them[k];e[k]=c?a=>{c(a);f(a)}:f}return[[z[0][0],z[0][1],e],{...z[1],...ai}]}};
+/* Đồ nghề ghép thêm vào chiêu: Z.dang hạt dâng quanh người, Z.noTai nổ ở chỗ đối thủ, Z.hien dựng vật rồi tan, Z.song dải uốn chạy tới, Z.dan viên đạn, Z.toe lóe nòng súng */
+Object.assign(Z,{
+ dang:(mau,o,n=26,R=1.6)=>a=>{for(let i=0;i<n;i++)setT(i*.018,()=>{const q=i*2.4,r=R*(.4+.6*(i%5)/5);hat(a.x+sin(q)*r,a.fy+rr(.1,1.4),a.z+cos(q)*r,cos(q)*1.6,rr(.4,1.8),-sin(q)*1.6,mau[i%mau.length],{o,s:rr(.2,.5),d:rr(.5,.9),k:.8,q:rr(-2,2),w:rr(-3,3)})})},
+ noTai:(mau,o,n=20,v=4,s=.5,L=6)=>a=>{const q=dich(a,L);bung(q[0],q[1]+.9,q[2],mau,o,n,v,s)},
+ hien:(m,{tien=0,cao=0,ngang=0,s=1.4,k=1,theo=0,troi=0,f}={})=>a=>{const[x,z]=at(a,tien,ngang),o=obj(m);o.position.set(x,a.fy+cao,z);o.rotation.y=a.ry;add(o,s,(o,u,dt)=>{o.scale.setScalar(Math.max(.01,ra(Math.min(1,u*6))*out(u,.82)*k));if(theo){const[x,z]=at(a,tien,ngang);o.position.set(x,(theo===2?hy(a,.93):a.fy)+cao,z);o.rotation.y=a.ry}if(troi)o.position.y=a.fy+cao-troi*(1-ra(Math.min(1,u*4)));f&&f(o,u,dt,a)})},
+ song:(c,c2,{L=6,n=2,w=.16,bien=.5,d=1.1,cao=.8}={})=>a=>{for(let k=0;k<n;k++)voi(d,(u,t,s)=>{const e=Math.max(0,Math.min(L,u*L*1.9-s*2.6)),[x,z]=at(a,e+.4,sin(e*1.7+k*3.14)*bien);return[x,a.fy+cao+cos(e*1.7+k*3.14)*bien*.7,z]},(u,s)=>w*(1-s*.7)*out(u,.8),k%2?c2:c,k%2?c2:c)},
+ dan:(c,c2='#fff0c0',k=1)=>()=>obj(b=>{b.ball(c,0,0,0,.05*k,.05*k,.17*k);b.ball(c2,0,0,.09*k,.03*k,.03*k,.07*k)}),
+ toe:c=>a=>{const[x,y,z]=goc(a);no(x,y,z,c,.7,8);smoke(x,y,z,'#d8d8dc',4,.4);shake(.2)},
+ lap:(n,nhip,f)=>a=>{for(let i=0;i<n;i++)setT(i*nhip,()=>f(a,i))}});
 return{...Z,bung,dich,X}};
