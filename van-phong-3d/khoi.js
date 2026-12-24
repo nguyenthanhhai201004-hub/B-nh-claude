@@ -135,4 +135,4 @@ const build=(a,L,addProps)=>{const F=L.fem?1:0,sk=F?.9:1,g=new T.Group(),body=ne
  const HR=j(arm[1][1],0,F?-.08:-.115,.012),HL=j(arm[0][1],0,F?-.08:-.115,.012),tp=j(torso,0,.06,.1),hp=j(hip,0,0,.14),prop=addProps(part,tp,hp,HR,HL);
  const sh=new T.Mesh(new T.CircleGeometry(.33,22),new T.MeshBasicMaterial({color:'#2a2030',transparent:true,opacity:.26,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.03;sh.raycast=()=>{};g.add(sh);
  return Object.assign(a,{g,body,hip,torso,neck,head,tail,hem,cap,arm,leg,prop,scarf,sh,sk,lr:LR,sz:1.32,up:F?1.0:1.04,hk:L.hem?.72:.4,faceM,fx:null,setFace(e){if(e!==a.fx){a.fx=e;fm.material=faceM(e)}}})};
-return{LOOK,build}};
+return{LOOK,build,G:{loft,cut,grow,el,sp,TM,TF,hand,shoe,noseG,beltP,near}}};
