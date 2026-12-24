@@ -3,7 +3,7 @@
 /* Bùng khí: hào quang lửa quanh người, tia điện nếu là cấp cao */
 const khi=(Z,c,c2='#ffffff',s=1.4,dien)=>a=>{const X=Z.X;X.hao(a,c,s,c2,.03);X.ring(a.x,a.fy+.05,a.z,c,2.2,.5);X.shake(.3);if(dien)for(let i=0;i<9;i++)X.setT(i*.06,()=>{const y=a.fy+.2+X.rr(0,1.3);X.bolt([a.x+X.rr(-.3,.3),y,a.z+X.rr(-.3,.3)],[a.x+X.rr(-.9,.9),y+X.rr(-.4,.7),a.z+X.rr(-.9,.9)],dien,.12,6,.18)})},
 /* Quả cầu khí lớn dần trên tay rồi ném từ trên cao xuống */
-cauTo=(Z,c,c2,dm,{k=1,R=2.6,g=50,day=9,o=4,p='bai'}={})=>Z.cong(Z.roi((b)=>{b.ng('mid',c2,0,0,0,.55*k,.55*k,.55*k);b.ng('mid',c,0,0,0,.42*k,.42*k,.42*k)},dm,{c,R,cao:6,g,o,day,nay:1.4,dur:2.3}),{.08:a=>{const X=Z.X,o=X.obj(b=>{b.ng('mid',c,0,0,0,.5,.5,.5);b.ng('mid',c2,0,0,0,.38,.38,.38)});X.add(o,.75,(o,u)=>{o.position.set(a.x,a.fy+2.1+u*1.6*k,a.z);o.scale.setScalar(Math.max(.05,u*1.7*k))})},.1:khi(Z,c,c2,1.2)}),
+cauTo=(Z,c,c2,dm,{k=1,R=2.6,g=50,day=9,o=4,p='bai'}={})=>Z.cong(Z.roi(null,dm,{c,R,k:1.35*k,cao:6,g,o,day,nay:1.4,dur:2.3}),{.08:a=>{const X=Z.X,o=X.cau(c,.5,'#ffffff');X.add(o,.75,(o,u)=>{o.position.set(a.x,a.fy+2.1+u*1.6*k,a.z);o.scale.setScalar(Math.max(.05,u*1.7*k))})},.1:khi(Z,c,c2,1.2)}),
 /* Đĩa khí cắt */
 dia=(c,k=1)=>b=>{b.ng('mid',c,0,0,0,.5*k,.022,.5*k);b.ng('mid','#ffffff',0,0,0,.36*k,.03,.36*k)},
 /* Vuốt, móng, bóng thần: hình gọi thêm */

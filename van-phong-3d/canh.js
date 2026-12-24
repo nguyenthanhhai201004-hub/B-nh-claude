@@ -10,6 +10,8 @@ const blobG=(seed,k=.16,d=3)=>{const g=new T.IcosahedronGeometry(1,d),p=g.attrib
 const U={box:base(new T.BoxGeometry(1,1,1)),cyl:base(new T.CylinderGeometry(1,1,1,22)),cone:base(new T.ConeGeometry(1,1,18)),ball:new T.SphereGeometry(1,22,16),
   pil:(()=>{const g=new T.SphereGeometry(1,20,14),p=g.attributes.position,f=v=>Math.sign(v)*Math.pow(Math.abs(v),.45);for(let i=0;i<p.count;i++)p.setXYZ(i,f(p.getX(i)),f(p.getY(i)),f(p.getZ(i)));g.computeVertexNormals();return g})(),
   roof:(()=>{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(0,1);s.lineTo(.5,0);const g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g})(),blob:[1,2.3,4.1].map(s=>blobG(s)),leaf:[1,2.3,4.1].map(s=>blobG(s,.16,2)),dot:new T.SphereGeometry(1,8,6),mid:new T.SphereGeometry(1,14,10),lo:[1,2.3,4.1].map(s=>blobG(s,.14,1))};
+/* Cánh hoa, lưỡi lửa: gốc ở 0, dài 1 theo +Y, bản rộng theo X, mỏng, đầu nhọn cong vào -Z */
+U.canhHoa=(()=>{const g=new T.SphereGeometry(1,10,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=(p.getY(i)+1)/2,r=Math.hypot(p.getX(i),p.getZ(i))||1,w=.5*Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),.85)*(1-.25*t)||0,x=p.getX(i)/r*w,z=p.getZ(i)/r*w*.2;p.setXYZ(i,x,t,z-.32*t*t+x*x*-.5)}g.computeVertexNormals();return g})();
 const V=new T.Vector3(),N=new T.Vector3(),E=new T.Euler(),Q=new T.Quaternion();
 class Bag{constructor(){this.l=[];this.m=new T.Matrix4();this.s=[]}
   push(x,y,z,ry=0,k=1){this.s.push(this.m.clone());this.m.multiply(new T.Matrix4().compose(new T.Vector3(x,y,z),Q.setFromEuler(E.set(0,ry,0)),new T.Vector3(k,k,k)));return this}
