@@ -63,7 +63,6 @@ const HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5',
 /* ================= VÕ ĐÀI ================= */
 {const[x0,z0,x1,z1]=KHU.vo,cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,y=KHU.voY;
  land.box('#8f8778',cx,-.35,cz,w+1.5,.4,d+1.5);land.box('#b9b0a0',cx,-.1,cz,w+.7,.24,d+.7);floorV(C,tile('#f1ece0','#dcd4c2','#bdb29c'),x0,x1,z0,z1,y);block(cx,cz,w+.9,d+.9,.12);
- const ln=(x,z,a,b,c)=>land.box(c,x,y+.004,z,a,.012,b);ln(cx,z0+.35,w-.7,.1,'#a8322f');ln(cx,z1-.35,w-.7,.1,'#a8322f');ln(x0+.35,cz,.1,d-.7,'#a8322f');ln(x1-.35,cz,.1,d-.7,'#a8322f');land.add(new T.TorusGeometry(2.2,.05,4,44),'#a8322f',cx,y+.012,cz,1,1,.2,Math.PI/2);ln(cx-2.6,cz,.12,1.2,'#d9604c');ln(cx+2.6,cz,.12,1.2,'#2f8587');
  [[x0,z0],[x1,z0],[x0,z1],[x1,z1]].forEach(([x,z],i)=>{const c=i%2?'#2f8587':'#d9604c';land.box('#6a4a34',x,0,z,.5,1.0,.5);land.box('#c9a24a',x,1,z,.58,.08,.58);lamp.ball('#ffd98a',x,1.24,z,.17);if(i<2){land.cyl('#6a4a34',x,1,z-.5,.05,3.4);for(let k=0;k<5;k++)land.box(k%2?'#fff6ea':c,x+(i?-1:1)*.42,3.9-k*.42,z-.5,.8,.42,.03)}});
  [-1,1].forEach(s=>land.box('#7a4a30',cx+s*2.7,-.1,z0-4.4,.28,4,.28));land.box('#a8322f',cx,3.2,z0-4.4,6.4,.95,.2);land.add(U.roof,'#3a4a5a',cx,4.15,z0-4.4,7.4,.7,1.3);sign('Võ đài đấu tập','#a8322f',cx,3.68,z0-4.28,5,.74);
  for(let k=0;k<3;k++){const x=cx-5+k*5;b.box(wd,x,.25,z0-2.1,4,.1,.6);[-1.6,1.6].forEach(q=>b.box(wd2,x+q,-.1,z0-2.1,.12,.36,.5));block(x,z0-2.1,4,.6,.06);[-1.3,0,1.3].forEach(q=>seat({t:'covu',k:'sofa',x:x+q,z:z0-2.1,r:0,h:.36}))}
