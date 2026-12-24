@@ -22,6 +22,8 @@ const VK={'ho-so-cong-ty':b=>lv(b,.95,.19,'#dfe4ea','#6a4a34','#f4efe2'),'tien-q
 const HAITAY=new Set(['ho-so-cong-ty','cong-no','luong-bhxh','viet-noi-dung']),VMAU={'viet-noi-dung':'#ffb04a','hoa-don':'#ffb8e0','to-khai-thue':'#ff9ad0','tien-quy':'#9affc0','luong-bhxh':'#ffe9a0','xu-huong':'#8ae0ff','k-khan-sung':'#ffc080'};
 if(typeof NV!=='undefined')for(const k in NV){const v=NV[k];if(v.sua)continue;if(v.kiem)KIEM[k]=1;else if(v.phep)PHEP[k]=v.k[2];CB[k]=v.cb||1;if(v.tam)TAM[k]=v.tam;if(v.vk)VK[k]=b=>v.vk(b,lv,U);if(v.hai)HAI[k]=v.hai;if(v.tay2)HAITAY.add(k);if(v.k)VMAU[k]=v.k[2]}
 if(typeof CANSUC!=='undefined')Object.assign(CB,CANSUC);
+/* Người được cố ý cho mạnh hơn mặt bằng chung (người dùng yêu cầu 2026-12-24). Cân sức lại thì chỉ sửa CANSUC, đừng kéo mấy số này về. */
+const TROI={truong:1.5};for(const k in TROI)CB[k]*=TROI[k];
 if(typeof DANG_VK!=='undefined')for(const k in DANG_VK){VK[k]=b=>DANG_VK[k][0](b,lv,U);VMAU[k]=DANG_VK[k][1]}
 const VETM=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide}),VN=10,VS=3,taoVet=mau=>{const n=(VN-1)*VS+1,g=new T.BufferGeometry(),I=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*9),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(n*12),4));for(let i=0;i<n-1;i++)for(let k=0;k<2;k++){const a=i*3+k,b=a+3;I.push(a,a+1,b,a+1,b+1,b)}g.setIndex(I);const m=new T.Mesh(g,VETM);m.frustumCulled=false;m.renderOrder=3;m.raycast=()=>{};m.visible=false;sc.add(m);return{m,q:[],n,c:new T.Color(mau),t:0}};
 const boVK=a=>{if(!a.vk)return;a.vk.l.forEach(m=>{m.parent&&m.parent.remove(m);m.geometry.dispose()});a.vk.v.forEach(v=>{sc.remove(v.m);v.m.geometry.dispose()});a.vk=null};
