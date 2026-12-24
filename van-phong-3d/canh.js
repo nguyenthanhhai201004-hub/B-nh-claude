@@ -230,7 +230,7 @@ sofa(-9.4,17.2,0,3,'#8a6fb5','#a88fd0','game');b.box(wd,-9.4,0,19.05,1.7,.3,.36)
  [8.2,11,13.8,16.4].forEach(x=>tb(x,16));[9.6,12.4,15.2].forEach(x=>tb(x,18.2))}
 const npc={x:12,z:12.35,r:0};
 
-const CX={NM,T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,pull,wall,win,shelf,pot,sofa,bench,floor,plank,tile,sign,base,rug,block,anim,tree,books,SH,DH,X,mat,lit,wd,wd2,wl,rnd,spots};xayKhu(CX);xayTran(CX);xayMoi(CX);anim.coMoi();
+const CX={NM,T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,pull,wall,win,shelf,pot,sofa,bench,floor,plank,tile,sign,base,rug,block,anim,tree,books,SH,DH,X,mat,lit,wd,wd2,wl,rnd,spots};xayKhu(CX);xayTran(CX);xayMoi(CX);xayNhaRieng({...CX,solid});anim.coMoi();
 // chỗ đứng
 [[-13,-8.3,Math.PI+.4],[-10.2,-8.3,Math.PI-.3],[10.2,-8.3,Math.PI+.3],[13,-8.3,Math.PI-.4]].forEach(([x,z,r])=>seat({t:'ngam',k:'dung',x,z,r}));
 [[2.2,3.4],[-2.6,3.4],[0,20.8],[7,22.4],[-13,10.6],[13,10.6]].forEach(([x,z])=>seat({t:'nhay',k:'dung',x,z,r:0}));[[-21.6,10.4],[-20,18.4],[20.4,17.6]].forEach(([x,z])=>seat({t:'yoga',k:'dung',x,z,r:0}));

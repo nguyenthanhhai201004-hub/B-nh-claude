@@ -1,4 +1,4 @@
-/* Cánh và vòng sáng sau lưng (phím 4). Bật lên thì nhân vật nhấc khỏi mặt đất, lướt đi nhanh hơn.
+/* Cánh và vòng sáng sau lưng (phím R khi đấu). Bật lên thì nhân vật nhấc khỏi mặt đất, lướt đi nhanh hơn.
    NV[k].canh=[kiểu cánh, màu gốc, màu ngọn, kiểu vòng, màu vòng]; ai không khai báo thì lấy theo màu của mình.
    Kiểu cánh: lua (lửa), vu (lông vũ), kiem (phiến sáng), doi (cánh dơi), bang (tinh thể). Kiểu vòng: nhat (mặt trời), sen (cánh sen), phu (phù văn), sao (gai sao). */
 const CANHBAY=T=>{const{sin,cos,PI,max,min}=Math,KHO={},m0=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.94,depthWrite:true}),m1=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.34,depthWrite:false,blending:T.AdditiveBlending});m0.toneMapped=m1.toneMapped=false;

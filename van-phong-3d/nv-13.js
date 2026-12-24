@@ -1,4 +1,4 @@
-/* Đợt 9: Đấu Phá Thương Khung (cách ghi xem đầu nv-1.js). Cánh đấu khí (phím 4) khai báo ở mục canh.
+/* Đợt 9: Đấu Phá Thương Khung (cách ghi xem đầu nv-1.js). Cánh đấu khí (phím R khi đấu) khai báo ở mục canh.
    Chiêu có ghi "(tự đặt)" là chiêu không tra được tên trong nguyên tác, dựng theo thân phận nhân vật. */
 {
 const khi=(Z,c,c2='#ffffff',s=1.4,set)=>a=>{const X=Z.X;X.hao(a,c,s,c2,.03);X.ring(a.x,a.fy+.05,a.z,c,2.2,.5);X.shake(.3);if(set)for(let i=0;i<8;i++)X.setT(i*.06,()=>X.bolt([a.x+X.rr(-.3,.3),a.fy+X.rr(.2,1.4),a.z+X.rr(-.3,.3)],[a.x+X.rr(-1,1),a.fy+X.rr(0,2),a.z+X.rr(-1,1)],set,.14,6,.2))},

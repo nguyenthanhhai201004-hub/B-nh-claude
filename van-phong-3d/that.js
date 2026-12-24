@@ -1,6 +1,6 @@
 /* Phong cảnh gần với thật. Màu gốc của từng khối giữ nguyên trong mã; ở đây mỗi điểm ảnh tự nhận ra mình là cỏ, gỗ, gạch, ngói, bê tông, nhựa đường, cát hay nước
    rồi thêm vân, độ gồ ghề, vết bẩn, độ ướt. Vân nằm trong một ảnh lặp 512 điểm tạo lúc mở trang, không tải gì từ mạng. */
-const THAT=(()=>{const T=THREE,NH={v:0},U={uVan:{value:null},uNet:{value:1},uUot:{value:0},uTroi:DOHOA.NEN.uTroi,uNang:DOHOA.NEN.uNang,uTG:{value:0},uSang:{value:1},uNguoi:{value:[0,1,2,3].map(()=>new T.Vector3(0,-999,0))}};
+const THAT=(()=>{const T=THREE,NH={v:0},U={uVan:{value:null},uNet:{value:1},uUot:{value:0},uTroi:DOHOA.NEN.uTroi,uNang:DOHOA.NEN.uNang,uTG:{value:0},uSang:{value:1},uPx:{value:1},uNguoi:{value:[0,1,2,3].map(()=>new T.Vector3(0,-999,0))}};
 /* ---- Vân lặp: R hạt mịn, G thớ gỗ, B đốm lớn (mây, vết ố), A sỏi, đá dăm ---- */
 const taoVan=()=>{const N=512,D=new Uint8Array(N*N*4),h=(x,y,s)=>{let n=Math.imul(x*374761393+y*668265263+s*1274126177|0,1);n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967295},L={};
  const luoi=(m,s)=>{const k=m+'_'+s;if(L[k])return L[k];const a=new Float32Array(m*m);for(let y=0;y<m;y++)for(let x=0;x<m;x++)a[y*m+x]=h(x,y,s);return L[k]=a},ng=(x,y,mx,my,s)=>{const a=luoi(Math.max(mx,my),s),m=Math.max(mx,my),u=x/N*mx,v=y/N*my,i=Math.floor(u),j=Math.floor(v);let p=u-i,q=v-j;p=p*p*(3-2*p);q=q*q*(3-2*q);const A=a[(j%my)*m+i%mx],B=a[(j%my)*m+(i+1)%mx],C=a[((j+1)%my)*m+i%mx],E=a[((j+1)%my)*m+(i+1)%mx];return(A+(B-A)*p)*(1-q)+(C+(E-C)*p)*q};
