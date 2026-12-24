@@ -17,7 +17,8 @@ class Bag{constructor(){this.l=[];this.m=new T.Matrix4();this.s=[]}
   // c2: màu phía dưới (chuyển màu theo chiều cao)
   add(g,c,x=0,y=0,z=0,a=1,b=a,d=a,rx=0,ry=0,rz=0,c2){this.l.push([g,this.m.clone().multiply(new T.Matrix4().compose(new T.Vector3(x,y,z),Q.setFromEuler(E.set(rx,ry,rz)),new T.Vector3(a,b,d))),new T.Color(c),c2&&new T.Color(c2)]);return this}
   box(c,x,y,z,w,h,d,ry=0,c2){return this.add(U.box,c,x,y,z,w,h,d,0,ry,0,c2)}
-  cyl(c,x,y,z,r,h,r2=r){return this.add(U.cyl,c,x,y,z,r,h,r2)}
+  ng(k,...r){return this.add(U[k],...r)}
+ cyl(c,x,y,z,r,h,r2=r){return this.add(U.cyl,c,x,y,z,r,h,r2)}
   ball(c,x,y,z,a,b=a,d=a,c2){return this.add(Math.max(a,b,d)<.09&&!this.fine?U.dot:this.fine?U.mid:U.ball,c,x,y,z,a,b,d,0,0,0,c2)}
   pil(c,x,y,z,w,h,d,rx=0,ry=0){return this.add(U.pil,c,x,y,z,w/2,h/2,d/2,rx,ry)}
   geo(){let nv=0,ni=0;for(const[g]of this.l){nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
