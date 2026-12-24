@@ -47,6 +47,8 @@ const K={
  cao:{t:.56,h:.28,dm:6.4,day:2,nay:.4,k:'phep',to:1,S:{B:1.2,dh:-.16,l:.28,La:-.3,Ra:-.3,Le:-1.6,Re:-1.6},H:{B:-0.05,La:-2.75,Ra:-2.75,Le:-.1,Re:-.1,Lz:-.3,Rz:.3,l:-.12,hx:-.2}},
  la:{t:.4,h:.17,dm:4.2,day:1.5,k:'phep',S:{B:0.3,Ra:-1.3,Re:-2,Rz:-.7,tw:.7},H:{B:1.5,Ra:-1.5,Re:-.1,Rz:.7,tw:-.5,l:.08}},
  chi:{t:.44,h:.2,dm:4.8,day:1.8,k:'phep',S:{B:-0.3,Ra:-2.3,Re:-1.9,tw:-.35,hx:-.1},H:{B:1.55,Ra:-1.6,Re:0,tw:.3,La:.3,Le:-1.2,l:.06}}};
+/* Đòn khi đang ở trên không */
+K.kdam={...K.bua,nhay:0,t:.42,h:.18,buoc:.3};K.kkiem={...K.bobay,nhay:0,t:.48,h:.22,buoc:.35};K.kda={...K.dabay,nhay:0,t:.44,h:.17,buoc:.6};
 const DAO={La:'Ra',Ra:'La',Le:'Re',Re:'Le',Lt:'Rt',Rt:'Lt',Lk:'Rk',Rk:'Lk',fL:'fR',fR:'fL',Lz:'-Rz',Rz:'-Lz',xL:'-xR',xR:'-xL',tw:'-tw',r:'-r',hy:'-hy',hz:'-hz',lan:'-lan'},dao=o=>{const r={};for(const k in o){const m=DAO[k]||k;if(m[0]==='-')r[m.slice(1)]=-o[k];else r[m]=o[k]}return r};
 for(const n of Object.keys(K)){const x=K[n];x.n=n;K['-'+n]={...x,n:'-'+n,m:1,S:dao(x.S),H:dao(x.H),F:x.F&&dao(x.F),xo:x.xo&&x.xo.map(v=>-v),ng:-(x.ng||0)}}
 /* ---- Thế thủ ---- */
@@ -70,7 +72,7 @@ const TH={
  lenh(p,b){p.dh=.035;p.La=.3;p.Le=-1.1;p.Lz=-.1;p.Ra=-1+b*.03;p.Re=-1.5;p.Rz=-.3;p.tw=.25;p.hx=-.06;p.fL=[.08,0];p.fR=[-.06,0]},
  khoanh(p,b){p.dh=.035;p.La=p.Ra=-.85;p.Le=p.Re=-1.95;p.Lz=.62;p.Rz=-.62;p.tw=0;p.l=-.05+b*.01;p.hx=-.05;p.fL=[.05,0];p.fR=[-.05,0]}};
 /* ---- Né: thời lượng, quãng đường ---- */
-const NE={lon:[.56,1.75],lan:[.5,1.9],xoay:[.46,1.55],truot:[.44,1.7],lach:[.42,.3],buoc:[.3,1.7],bien:[.4,2.2],gio:[.38,2.3],nhao:[.56,2],nhay:[.6,1.7],hup:[.44,.45],nghieng:[.34,.25],co:[.5,.25],caosu:[.56,.1],mua:[.6,1.4],khucgo:[.5,0],vap:[.56,.9],lui:[.38,1.9]};
+const NE={lon:[.56,1.75],lan:[.5,1.9],xoay:[.46,1.55],truot:[.44,1.7],lach:[.42,.3],buoc:[.3,1.7],bien:[.4,2.2],gio:[.38,2.3],nhao:[.56,2],nhay:[.6,1.7],hup:[.44,.45],nghieng:[.34,.25],co:[.5,.25],caosu:[.56,.1],mua:[.6,1.4],khucgo:[.5,0],vap:[.56,.9],lui:[.38,1.9],tele:[.36,0]};
 /* p: dáng, v: 0..1 theo thời gian, sn: hướng trái phải, le: đổi bên */
 const ne=(kn,p,v,sn,le,t)=>{const e=sm(v),h=4*v*(1-v),s=le?1:-1,g=sm(cl(v/.28))*(1-sm(cl((v-.6)/.4)));let f='tap';p.k=26;p.hip=HS-.05;
  switch(kn){
@@ -79,7 +81,7 @@ const ne=(kn,p,v,sn,le,t)=>{const e=sm(v),h=4*v*(1-v),s=le?1:-1,g=sm(cl(v/.28))*
  case'xoay':p.spin=6.2832*sn*e;p.jump=.2*h;p.lan=-.24*sn*h;p.hip=HS-.09;p.fL=[.05,.1*h];p.fR=[-.08,.03*h];p.La=-.5;p.Ra=-.5;p.Lz=-.95*h-.1;p.Rz=.95*h+.1;p.Le=p.Re=-.5;break;
  case'truot':p.hip=HS-.3*h;p.r=-.38*sn*h;p.lan=-.2*sn*h;p.hong=.85*sn*h;p.fL=[.26*h,.02*h];p.fR=[-.34*h,0];p.l=.3*h;p.La=-1.1;p.Ra=.35;p.Le=p.Re=-.8;p.Lz=-.3*h;p.Rz=.3*h;p.hx=-.15*h;break;
  case'buoc':p.lan=-.2*sn*h;p.hip=HS-.05*h;p.fL=[.1*h,.05*h];p.fR=[-.1*h,0];p.La=.05;p.Ra=.05;p.k=34;f='thuong';break;
- case'bien':p.hip=HS-.12*(1-g);p.l=.1;p.La=p.Ra=-.3;p.Le=p.Re=-.8;p.k=34;break;
+ case'tele':case'bien':p.hip=HS-.12*(1-g);p.l=.1;p.La=p.Ra=-.3;p.Le=p.Re=-.8;p.k=34;break;
  case'gio':p.hip=HS-.18*g;p.l=.55*g;p.hx=-.35*g;p.La=.9*g;p.Ra=.9*g;p.Le=p.Re=-.3;p.fL=[.28*g,0];p.fR=[-.3*g,.05*g];p.hong=.8*sn*g;break;
  case'nhao':{const x=cl((v-.08)/.84);p.lan=-6.2832*sn*sm(x);p.jump=.3*sin(PI*x);const g=sin(PI*x);p.xL=-.8*g;p.xR=.8*g;p.La=p.Ra=-2.95*g;p.Le=p.Re=-.05;p.Lz=-.35*g;p.Rz=.35*g;p.hip=HS;break}
  case'nhay':p.jump=1.15*h;p.hip=HS-.12*(1-h);p.fL=[.12*h,.3*h];p.fR=[.02*h,.24*h];p.l=.35*h;p.La=-1.6*h;p.Ra=.6*h;p.Lz=-.8*h;p.Rz=.8*h;p.Le=p.Re=-.6;f='cuoi';break;
@@ -136,6 +138,8 @@ const N={
  'k-long-vu':B('bai','xa','#8ae8ff','-tat dangang','dangang','lui xoay lui nghieng','ban la haitay'),
  'k-khan-sung':B('thapkiem','xong','#ff9a4a','k1 -datruoc k2 rut','rut','gio lan truot lach'),
  'k-mu-ca-ro':B('quyen','chac','#ffe27a','moc -thang moc chuong','dabay','lui nhay hup hup')};
+/* Nút Đánh và nút Đá có chuỗi riêng cho từng người, lấy từ bộ đòn của họ rồi bù cho đủ ba đòn */
+{const DA=Object.keys(K).filter(n=>n[0]!=='-'&&n!=='kda'&&K[n].k==='da'),lo=t=>K[t].k==='da',goc=t=>t.replace('-','');for(const n in N){const b=N[n];let h=5;for(const c of n)h=(h*33+c.charCodeAt(0))>>>0;const co=(l,t)=>l.some(x=>goc(x)===goc(t)),da=[],dam=[];for(const t of b.don)(lo(t)?da:dam).some(x=>x===t)||(lo(t)?da:dam).push(t);for(let i=0;da.length<3;i++){const t=DA[(h+i*5+(i>>3))%DA.length];if(!co(da,t))da.push((i%2?'-':'')+t)}const kim=dam.some(t=>K[t].k==='chem'||K[t].k==='xoc');for(const t of kim?['k1','k2','bo','hat']:['jab','thang','-moc','mocduoi','cui'])if(dam.length<3&&!co(dam,t))dam.push(t);da.sort((x,y)=>K[x].dm-K[y].dm);b.da=da;b.dam=dam;b.lda=lo(b.lao)?b.lao:['dabay','haichan','dangang','truotda'][h%4];b.ldam=lo(b.lao)?(kim?'xoc':'thang'):b.lao;b.kim=kim}}
 /* Dựng dáng đòn tại thời điểm u (giây) lên trên thế thủ đang có trong p */
 const CH2=['Rt','Rk','Lt','Lk'],BO=new Set(['B','fL','fR','dh','lat','lan','xL','xR',...CH2]);
 const dung=(x,p,u)=>{const w=sm(cl(u/(x.h*.56))),b=1-(1-cl((u-x.h*.5)/(x.h*.5)))**3,F=x.F,e=F?sm(cl((u-x.h-.012)/.115)):0,c0=F?.15:.07,c=sm(cl((u-x.h-c0)/Math.max(.08,x.t-x.h-c0))),{S,H}=x;
