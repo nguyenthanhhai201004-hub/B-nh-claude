@@ -15,6 +15,8 @@ const MAT={
  thu:{ty:'tron',x:88,y:232,w:24,h:26,dot:15,li:3,lo:0,bt:0,my:360,mw:26,sm:8,ns:0,wh:'#1a1418'}};
 const DAU_={sac:{tp:.45,pw:2.1,ln:1.05,ch:.016,w:.95},trai:{tp:.45,pw:1.9,ln:1.01,ck:.03,w:.97},nu:{tp:.5,pw:1.8,ln:.97,ck:.05,w:.98},lanh:{tp:.5,pw:1.9,ln:1.01,ck:.02,w:.95},luoi:{tp:.46,pw:2,ln:1.03,w:.96},be:{tp:.5,pw:1.7,ln:.88,ck:.08,w:1.03},thu:{tp:.12,pw:2,ln:.9,ck:.1,w:1.08}};
 const CH=['body','uarm','farm','uleg','lleg','after','paint'];
+/* doiMau: bảng đổi màu, dùng cho các dạng chỉ khác màu */
+const mauQua=(b,m)=>{const n=Object.create(b);n.add=(g,c,...r)=>{b.add(g,m[c]||c,...r);return n};for(const k of['hem','cape','tail'])if(b[k])n[k]=mauQua(b[k],m);return n};
 const P=(id,o)=>{const ds=(o.do||[]).filter(Boolean),z={};for(const d of ds)for(const k in d)if(!CH.includes(k)&&d[k]!==undefined)z[k]=d[k];
  const mk=o.mat||(o.fem?'nu':'trai'),r={m:0,skin:o.fem?'#fbdcc6':'#f3cfae',hc:'#1f1b22',...z,...o};r.f={...MAT[mk],...(o.iris?{iris:o.iris,iris2:o.iris2||o.iris}:{}),bc:r.may||r.hc,...(o.f||{})};r.hd={...DAU_[mk],...(o.hd||{})};
  for(const[k,g]of[['top','da'],['sleeve',r.top],['fore',r.sleeve||r.top],['pants','#22222a'],['shin',r.pants]]){if(r[k]===undefined)r[k]=g}for(const k of['top','sleeve','fore','pants','shin','hand','handc'])if(r[k]==='da')r[k]=r.skin;
@@ -24,7 +26,7 @@ const P=(id,o)=>{const ds=(o.do||[]).filter(Boolean),z={};for(const d of ds)for(
  r.uleg=(b,m,s)=>{b.add(lU(F?0:mm,.004),r.pants);ch.uleg.forEach(f=>f(b,m,s,r))};r.lleg=(b,m,s)=>{b.add(lL(F?0:mm,.004),r.shin);ch.lleg.forEach(f=>f(b,m,s,r))};
  if(ch.after.length)r.after=(g,e,st)=>ch.after.forEach(f=>f(g,e,st));if(ch.paint.length)r.paint=(g,e)=>ch.paint.forEach(f=>f(g,e));
 {const f=r.foot;if(f)r.foot=(b,s)=>{b.daMau=r.skin;f(b,s)}}
- if(!r.head)r.head=h=>o.toc&&o.toc(new Hair(h,r.hc,r.hc2||r.hc),h);N[id]=r;return r};
+ if(!r.head)r.head=h=>o.toc&&o.toc(new Hair(h,r.hc,r.hc2||r.hc),h);r.goc=o;if(o.doiMau){const m=o.doiMau;for(const k in r)if(typeof r[k]==='string'&&m[r[k]])r[k]=m[r[k]];for(const k of['body','uarm','farm','uleg','lleg','foot','head']){const f=r[k];if(f)r[k]=(b,...x)=>f(mauQua(b,m),...x)}}N[id]=r;return r};
 /* ---- Tóc ---- */
 /* gai: tóc dựng phủ kín đầu. L dài, w to, up hướng lên, tr thòng xuống gáy */
 const gai=(q,{n=30,L=.17,w=.07,up=.05,lui=.02,xoe=1,tip,hs=.45,cao=.45,phang=.75,lech=0}={})=>{for(let i=0;i<n;i++){const y=1-(i+.5)/n*1.08,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.4,x=sin(a)*r,z=cos(a)*r;if(z>.38&&y<cao)continue;const l=L*(1+.28*sin(i*2.7));q.L([x*HX*.9,y*HY*.9,z*HZ*.9],[x*HX*1.28,y*HY*1.16+l*.2,z*HZ*1.26],[x*(HX+l*xoe)+lech,y*(HY+l*.8)+up,z*(HZ+l*xoe*.8)-lui],w,{flat:phang,bulge:.06,tip:tip&&i%3?tip:undefined})}return q};
