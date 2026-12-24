@@ -118,7 +118,9 @@ return{mau,def,H,fx:{tay,mui,goc,coVK,spark,ring,smoke,orb,slash,add,gl,so,obj,a
  run(a,dt,co=1){const c=a.ch;if(!c)return;c.t+=dt*co;TL=1/co;try{while(c.ev.length&&c.t/c.d.dur>=c.ev[0][0]){const f=c.ev.shift()[1];thu(()=>f(a))}}finally{TL=1}},
  step(dt,t){H.buoc(dt);for(let i=Q.length;i--;){Q[i].d-=dt;if(Q[i].d<=0){const f=Q[i].f;Q.splice(i,1);thu(f)}}for(let i=FX.length;i--;){const e=FX[i];e.t+=dt;const u=e.t/e.d;if(u>=1){sc.remove(e.m);if(e.m.huy)e.m.huy();if(e.own)e.m.traverse(o=>{if(o.geometry&&!H.chung.has(o.geometry)&&o.geometry!==ringG&&o.geometry!==vanhG&&o.geometry!==disc)o.geometry.dispose();if(o.material)o.material.dispose()});FX.splice(i,1)}else try{e.f(e.m,u,dt,t)}catch(x){console.error(x);e.t=e.d}}},get n(){return FX.length}}};
 /* Dáng người khi ra chiêu: u chạy 0 đến 1 */
-const dangChieu=(n,p,u,t,HS)=>{const s=Math.sin,m=(a,b,v)=>a+(b-a)*v,k=(a,b)=>{const x=Math.max(0,Math.min(1,(u-a)/(b-a)));return x*x*(3-2*x)};p.k=20;p.hy=0;let f='tap';switch(n){
+/* Vai bên tay ra đòn đưa ra trước; các dáng đấm và cầm vũ khí thì nắm tay lại */
+const dangChieu=(n,p,u,t,HS)=>{const f=dangC0(n,p,u,t,HS);p.tw*=-1;p.hy*=-1;p.nam=['dam','dam2','lien','caosu','chem','gio','bo','xoc','song','gong','do','gam'].includes(n)?1:0;return f};
+const dangC0=(n,p,u,t,HS)=>{const s=Math.sin,m=(a,b,v)=>a+(b-a)*v,k=(a,b)=>{const x=Math.max(0,Math.min(1,(u-a)/(b-a)));return x*x*(3-2*x)};p.k=20;p.hy=0;let f='tap';switch(n){
  case'dam':case'dam2':{const w=n==='dam2'?.54:.38,a=k(0,w*.7),b=k(w,w+.05);p.hip=HS-.08*a;p.fL=[.16,0];p.fR=[-.16,0];p.tw=m(-.65*a,.55,b);p.Ra=m(.75*a,-1.55,b);p.Re=m(-1.7*a,-.02,b);p.Rz=m(.25,-.05,b);p.La=m(-1.2*a,.35,b);p.Le=-1.2;p.l=m(-.08,.22,b);f=b>0?'gian':'tap';break}
  case'lien':{const q=s(t*31);p.hip=HS-.08;p.fL=[.15,0];p.fR=[-.15,0];p.l=.16;p.Ra=-1.5;p.La=-1.5;p.Re=-.7+q*.68;p.Le=-.7-q*.68;p.Lz=.1;p.Rz=-.1;p.tw=q*.42;p.r=q*.08;p.hy=-q*.2;p.k=34;f='gian';break}
  case'caosu':{const a=k(0,.3),b=k(.37,.45);p.hip=HS-.08*a;p.fL=[.18,0];p.fR=[-.18,0];p.tw=m(-.8*a,.5,b);p.Ra=m(.9*a,-1.55,b);p.Re=0;p.La=-.6;p.Le=-1.2;p.l=m(-.18*a,.3,b);p.fL=[m(.1,.24,b),0];p.fR=[m(-.1,-.24,b),0];f=b?'gian':'cuoi';break}
