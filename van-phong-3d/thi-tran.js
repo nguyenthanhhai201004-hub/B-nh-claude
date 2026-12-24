@@ -8,7 +8,7 @@ KHU.duong=[[-73,47.6,68,50.4],[-27.8,26,-25,99],[22.4,47.6,25.2,99],[-73,96.4,68
 KHU.pho=[];[31,41,57,64.6,78,88.5].forEach((z,r)=>{for(let c=0;c<6;c++)if(!(r===4&&(c===2||c===3)))KHU.pho.push([-69.4+c*7.6,z,r*6+c])});
 const xayTran=C=>{const{T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,wall,win,pot,bench,floor,tile,sign,base,block,anim,tree,mat,wd,wd2,wl,SH}=C,L8=(()=>{const g=new T.CylinderGeometry(1,1,1,7);g.translate(0,.5,0);return g})(),QN=new T.IcosahedronGeometry(1,1),qua=(b,c,x,y,z,r,h=r,d=r)=>b.add(QN,c,x,y,z,r,h,d),HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5','#d98a4a'];
 /* ---- Đường, vạch kẻ, đèn đường ---- */
-KHU.duong.forEach(([x1,z1,x2,z2],k)=>{const w=x2-x1,d=z2-z1,ng=w>d;land.box('#d5cfc4',(x1+x2)/2,-.12,(z1+z2)/2,w+(ng?0:1),.03+k*.001,d+(ng?1:0));land.box('#747883',(x1+x2)/2,-.1,(z1+z2)/2,w,.024+k*.002,d);const L=ng?w:d;for(let i=2;i<L-1;i+=3)land.box('#f4f0e4',ng?x1+i:(x1+x2)/2,-.066,ng?(z1+z2)/2:z1+i,ng?1.3:.1,.006,ng?.1:1.3)});
+KHU.duong.slice(0,5).forEach(([x1,z1,x2,z2],k)=>{const w=x2-x1,d=z2-z1,ng=w>d;land.box('#d5cfc4',(x1+x2)/2,-.12,(z1+z2)/2,w+(ng?0:1),.03+k*.001,d+(ng?1:0));b.box('#747883',(x1+x2)/2,-.1,(z1+z2)/2,w,.024+k*.002,d);const L=ng?w:d;for(let i=2;i<L-1;i+=3)b.box('#f4f0e4',ng?x1+i:(x1+x2)/2,-.066,ng?(z1+z2)/2:z1+i,ng?1.3:.1,.006,ng?.1:1.3)});
 [[0,49],[-26.4,43],[23.8,57],[-50,49],[47,49]].forEach(([x,z])=>{const ng=Math.abs(z-49)<1;for(let i=0;i<5;i++)land.box('#fbfaf4',ng?x-1+i*.5:x-1+i*.5,-.062,z,.26,.006,ng?2.4:1.6)});
 for(const[x,z]of[[-68,51.6],[-50,51.6],[-32,51.6],[-12,51.6],[8,51.6],[36,51.6],[52,51.6],[-28.9,62],[-28.9,85],[26.4,70],[26.4,90],[-60,72.6],[-44,72.6],[-28.9,34]]){land.cyl('#4d5058',x,-.1,z,.06,3.1);land.add(U.cyl,'#4d5058',x+.3,2.96,z,.03,.6,.03,0,0,1.57);qua(lamp,'#ffe2a0',x,3,z,.17);block(x,z,.25,.25)}
 /* ---- Nhà phố: bốn kiểu, mỗi căn có sân, rào thấp, hòm thư ---- */
@@ -61,7 +61,7 @@ KHU.pho.forEach(([x,z,i])=>{const c=HC[i%8],kieu=(i*7+(i>>2))%4,w=['#fbf3e6','#f
  // cỏ khô, cọc nhảy, ao nước, cây
  [[33,92],[34.6,92.6],[33.8,90.6],[63,66]].forEach(([x,z],i)=>{land.add(U.cyl,'#e0b84a',x-.6,.42,z,.62,1.2,.62,0,0,-1.57);block(x,z,1.3,1.3)});
  [[42,80],[54,84],[48,90]].forEach(([x,z],i)=>{[-1.2,1.2].forEach(s=>land.box('#ffffff',x+s,-.1,z,.14,1,.14));land.add(U.cyl,['#e0483e','#3f7fb0','#f0b83a'][i],x-1.2,.55,z,.06,2.4,.06,0,0,-1.57)});
- land.cyl('#a8a39a',61,-.1,90,2.9,.06);land.cyl('#6fc4e0',61,-.06,90,2.6,.04);block(61,90,4.6,4.6,.2);[[65,94],[31,64.6],[64.6,80]].forEach(([x,z],i)=>{tree(x,z,1.2,i%2?'anh':'tan');block(x,z,.5,.5)});
+ land.cyl('#a8a39a',61,-.1,90,2.9,.06);b.cyl('#6fc4e0',61,-.06,90,2.6,.04);block(61,90,4.6,4.6,.2);[[65,94],[31,64.6],[64.6,80]].forEach(([x,z],i)=>{tree(x,z,1.2,i%2?'anh':'tan');block(x,z,.5,.5)});
  for(let i=0;i<4;i++)seat({t:'cuoi',k:'dung',x:44+i*2.6,z:65+(i%2),r:0});[[30.4,70],[30.4,84],[66,72],[40,63.2],[56,63.2]].forEach(([x,z])=>seat({t:'vuot',k:'dung',x,z,r:Math.atan2(48-x,78-z)}));bench(36,60.4,Math.PI);bench(60,60.4,Math.PI)}
 };
 /* ================= ĐÀN THÚ ================= */

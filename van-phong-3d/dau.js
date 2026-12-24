@@ -4,7 +4,7 @@ function DAU(C){const{T,U,tex,sc,A,P,CH,rr,pick,cl,sin,cos,wrap,mix,sm,emo,say,r
 /* LUẬT ĐÁNH, đơn vị giây. Chỉnh nhịp trận đấu thì chỉ cần sửa ở đây.
    mỗi đòn tự có pha thu tay về trong don.js, các số này là phần nghỉ thêm. danh: giữa hai đòn thường; cuoi: sau đòn cuối chuỗi; lao: sau đòn lao vào; da: nghỉ giữa hai cú đá; tele: hồi một lượt, giữ tối đa teleMax lượt;
    hoiThuong, hoiTuyet, mot: hồi chiêu = độ mạnh của chiêu nhân hệ số; gop: chiêu đang ra được từng này thì bấm tiếp chiêu khác được */
-const LUAT={danh:.07,cuoi:.5,lao:.25,da:.85,tele:4,teleMax:3,hoiThuong:.24,hoiTuyet:.2,mot:45,gop:.3};
+const LUAT={danh:.07,cuoi:.5,lao:.25,da:.85,tele:4,teleMax:3,hoiThuong:.24,hoiTuyet:.2,mot:45,gop:.3,gan:1.1,xa:.94};
 const V=KHU.vo,HP=420,TG=150,SM=1.75,GAN=1.02;
 /* Sàn đấu: mặc định là võ đài; khi bị khiêu khích thì là khoảng trống ngay tại chỗ */
 let X1,Z1,X2,Z2,CXX,CZZ,Y,tuDo=false;const datSan=(x,z,R)=>{tuDo=x!==undefined;if(tuDo){X1=x-R;X2=x+R;Z1=z-R;Z2=z+R;CXX=x;CZZ=z;Y=world.floorY(x,z)}else{X1=V[0]+.5;Z1=V[1]+.5;X2=V[2]-.5;Z2=V[3]-.5;CXX=(V[0]+V[2])/2;CZZ=(V[1]+V[3])/2;Y=KHU.voY}};datSan();
@@ -21,6 +21,7 @@ const VK={'ho-so-cong-ty':b=>lv(b,.95,.19,'#dfe4ea','#6a4a34','#f4efe2'),'tien-q
 /* ---- Cầm vũ khí: cổ tay xoay theo đường kiếm, kiếm dài nắm hai tay, vệt sáng bám đúng lưỡi ---- */
 const HAITAY=new Set(['ho-so-cong-ty','cong-no','luong-bhxh','viet-noi-dung']),VMAU={'viet-noi-dung':'#ffb04a','hoa-don':'#ffb8e0','to-khai-thue':'#ff9ad0','tien-quy':'#9affc0','luong-bhxh':'#ffe9a0','xu-huong':'#8ae0ff','k-khan-sung':'#ffc080'};
 if(typeof NV!=='undefined')for(const k in NV){const v=NV[k];if(v.sua)continue;if(v.kiem)KIEM[k]=1;else if(v.phep)PHEP[k]=v.k[2];CB[k]=v.cb||1;if(v.tam)TAM[k]=v.tam;if(v.vk)VK[k]=b=>v.vk(b,lv,U);if(v.hai)HAI[k]=v.hai;if(v.tay2)HAITAY.add(k);if(v.k)VMAU[k]=v.k[2]}
+if(typeof CANSUC!=='undefined')Object.assign(CB,CANSUC);
 if(typeof DANG_VK!=='undefined')for(const k in DANG_VK){VK[k]=b=>DANG_VK[k][0](b,lv,U);VMAU[k]=DANG_VK[k][1]}
 const VETM=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide}),VN=10,VS=3,taoVet=mau=>{const n=(VN-1)*VS+1,g=new T.BufferGeometry(),I=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*9),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(n*12),4));for(let i=0;i<n-1;i++)for(let k=0;k<2;k++){const a=i*3+k,b=a+3;I.push(a,a+1,b,a+1,b+1,b)}g.setIndex(I);const m=new T.Mesh(g,VETM);m.frustumCulled=false;m.renderOrder=3;m.raycast=()=>{};m.visible=false;sc.add(m);return{m,q:[],n,c:new T.Color(mau),t:0}};
 const boVK=a=>{if(!a.vk)return;a.vk.l.forEach(m=>{m.parent&&m.parent.remove(m);m.geometry.dispose()});a.vk.v.forEach(v=>{sc.remove(v.m);v.m.geometry.dispose()});a.vk=null};
@@ -51,9 +52,11 @@ const dich=a=>M?(M.bs.length?M.ds.concat(M.bs):M.ds).filter(b=>song(b)&&b.D.doi!
 const huong=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z);
 function dat(a,s,o){const d=a.D;d.s=s;d.tt=0;d.bx2=0;Object.assign(d,o)}
 const huy=a=>{if(a.D)a.D.nen.length=0;if(a.ch){a.ch=null;a.hide=0;if(!a.D.titan)a.grow=1}};
+/* Áp sát thì khó hơn nên đánh đau hơn, đánh xa an toàn hơn nên giảm nhẹ. xaGan: 0 thuần cận chiến, 1 thuần tầm xa */
+const _xg={},xaGan=k=>{if(_xg[k]!==undefined)return _xg[k];let t=0,n=0;for(let i=0;i<3;i++){const o=CH.def(k,i).ai;if(o&&o.l==='danh'){n++;t+=Math.max(0,Math.min(1,(o.r-5)/2))}}return _xg[k]=(n?t/n:0)*.6+(DN.cua(k).xa?.4:0)},heTam=k=>LUAT.gan+(LUAT.xa-LUAT.gan)*xaGan(k);
 function dinh(b,a,s){const d=b.D,q=a.D;/* Đang nhảy cao thì đòn thường dưới đất đánh hụt */if(d.air&&d.y>.42&&s.don&&!s.ph&&!(q.y>.2)){if(!d.hm2){d.hm2=1;chu(b,'Hụt!','#9ae8ff',.9)}return false}if(d.inv>0){if(d.s==='ne'&&!d.hm){d.hm=1;chu(b,'Né!','#9ae8ff');am('ne',b,.8);d.tra=1.1;d.ai=.02}return false}
   if(s.ph&&phan(d)&&!s.kx){chu(b,'Phản đòn!','#9affc0',1.2);am('phan',b,.9);X.ring(b.x,X.hy(b,.55),b.z,'#9affc0',1.4,.35,0);if(q.inv<=0)dinh(a,b,{...s,dm:s.dm*(phan(d)>1?1.7:1),ph:0,kx:1});return true}
-  const truoc=Math.abs(wrap(huong(b,a)-b.ry))<1.75;let dm=s.dm*(s.don?1:SM)*he(q,'manh')*(CB[q.kit]||1)*(q.bs?q.dn.xa?.13:.2:1)*(d.bs?.9:1)*1.08*rr(.9,1.1),nhe=false;
+  const truoc=Math.abs(wrap(huong(b,a)-b.ry))<1.75;let dm=s.dm*(s.don?1:SM)*he(q,'manh')*(CB[q.kit]||1)*heTam(q.kit)*(q.bs?q.dn.xa?.13:.2:1)*(d.bs?.9:1)*1.08*rr(.9,1.1),nhe=false;
   if(d.s==='do'&&s.pha)chu(b,'Phá thế!','#ffb03a',1);if(d.s==='do'&&truoc&&!s.kx&&!s.pha){dm*=.22;nhe=true;chu(b,'Đỡ!','#c8d8ff');if(s.don&&Math.random()<.45){d.tra=.9;d.ai=.03;d.giu=Math.min(d.giu||0,.12)}X.spark(...diem(b,.4),'#c8d8ff',12,2.4,.35,2,.1);}else if(!s.kx&&chan(d)<1){dm*=chan(d);nhe=true;X.ring(b.x,X.hy(b,.5),b.z,'#ffffff',1.1,.25,0)}
   if(d.s==='nga'&&d.y<.1)dm*=.5;dm=Math.max(1,Math.round(dm));d.hp=Math.max(0,d.hp-dm);d.do2=.22;if(!nhe){d.lk=d.lkT>0?(d.lk||0)+1:1;d.lkT=1.1}chu(b,'-'+dm,dm>=18?'#ffb03a':nhe?'#c8d8ff':'#ffffff',dm>=18?1.35:1);am(nhe?'do':dm>=15?'dam':q.s==='danh'||!s.ph?{kiem:'chem',phep:'phepv',tay:'dam'}[loai(q.kit)]:'phepv',b,nhe?.7:Math.min(1.15,.55+dm*.03),{k:Math.min(3,dm/8),p:dm>=15?.82:cao(a)});q.gay+=dm;if(dm>=20&&!nhe){M.dung=.06;d.rung=.1}if(dm>=15&&!nhe){M.hung=1.6;C.shake(.25+dm*.008);if(Math.random()<.4)hoTo()}
   if(d.hp<=0&&d.bs){tanBS(b);return true}if(d.hp<=0){huy(b);d.b=[];d.titan=0;b.grow=1;b.dong=0;const h=huong(a,b);danhNga(b,h,4.6,s.tv==='chan'?1:3.6+Math.min(1.8,dm*.03),{tv:s.tv,truoc,manh:Math.max(18,dm),lau:9});if(new Set(M.ds.filter(song).map(x=>x.D.doi)).size<2)M.cham=.75;emo(b,'sao',4);C.hu(b,'nga');return true}
@@ -244,7 +247,7 @@ const xoayTay=(dx,dy)=>{if(!M)return false;if(M.cam){CQ.yaw=wrap((CQ.yaw??M.hq??
 let toc=1;
 /* Vẽ sẵn các con số hay gặp, mỗi khung một ít */
 const nap=()=>{const l=[];for(let i=1;i<=72;i++)l.push(['-'+i,i>=18?'#ffb03a':'#ffffff']);for(let i=1;i<7;i++)l.push(['-'+i,'#c8d8ff']);l.push(['Né!','#9ae8ff'],['Thoát!','#9ae8ff'],['Phản công!','#ffe27a'],['Đỡ!','#c8d8ff'],['Phản đòn!','#9affc0']);const f=()=>{for(let i=0;i<2&&l.length;i++)C.R.initTexture(hinhChu(...l.shift()));if(l.length)setTimeout(f,40)};setTimeout(f,900)};
-return{CB,LUAT,nap,boVK,chieu4,doiKit(a,k){const d=a.D;if(!d)return;huy(a);d.kit=k.replace(/^n-/,'');d.k=kit(a);datHoi(a);d.dn=DN.cua(d.kit);d.ke=undefined;d.ch=null;d.x=null;tanHet(a);if(['danh','chieu'].includes(d.s))dat(a,'san')},CQ,xoayTay,phanTh,tanHet,mauVet:()=>{const v=taoVet('#ffffff');sc.remove(v.m);v.m.visible=true;return v.m},theo(){if(M){CQ.roi=false;CQ.yaw=CQ.pit=null;CQ.zo=1;M.cam=true;M.cx=M.cd=undefined}},roi(){if(M){M.cam=false;CQ.roi=true}},khieu,trongTam,DN,get toc(){return toc},set toc(v){toc=v},
+return{CB,LUAT,xaGan,heTam,nap,boVK,chieu4,doiKit(a,k){const d=a.D;if(!d)return;huy(a);d.kit=k.replace(/^n-/,'');d.k=kit(a);datHoi(a);d.dn=DN.cua(d.kit);d.ke=undefined;d.ch=null;d.x=null;tanHet(a);if(['danh','chieu'].includes(d.s))dat(a,'san')},CQ,xoayTay,phanTh,tanHet,mauVet:()=>{const v=taoVet('#ffffff');sc.remove(v.m);v.m.visible=true;return v.m},theo(){if(M){CQ.roi=false;CQ.yaw=CQ.pit=null;CQ.zo=1;M.cam=true;M.cx=M.cd=undefined}},roi(){if(M){M.cam=false;CQ.roi=true}},khieu,trongTam,DN,get toc(){return toc},set toc(v){toc=v},
 /* Tua nhanh: chạy thêm nhịp cho người đang đấu */
 tua(dt,t){for(let i=1;i<toc&&M&&M.gd!=='trao';i++){for(const a of[...M.ds])if(M&&a.D){if(a.dong>0)a.dong-=dt;else buoc(a,dt,t)}CH.step(dt,t);nhip(dt,t)}},trao,get on(){return!!M},get M(){return M},bat,tat,buoc,dang,nhip,quay,toi,lam,themBong,nhanhCham(dt){if(!M)return 1;if(M.dung>0){M.dung-=dt;return .4}if(!(M.cham>0))return 1;M.cham-=dt;const u=M.cham;return u>.4?.42:.42+.58*sm(1-u/.4)},dinh,kep,
  /* Trả về 'thieu' khi chưa hồi xong để nút rung báo ngay; lệnh còn lại được giữ tới khi nhân vật rảnh tay */
