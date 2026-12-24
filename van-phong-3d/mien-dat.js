@@ -3,7 +3,7 @@ KHU.moi=[
 {k:'nhan',ten:'Làng Nhẫn Giả',o:[-146,-14,-80,45],c:'#e0a15a',nhom:['Naruto Shippuden']},
 {k:'truc',ten:'Rừng Trúc Đền Cổ',o:[-146,53,-80,100],c:'#6fae4b',nhom:['Demon Slayer']},
 {k:'bien',ten:'Bãi Biển Hải Tặc',o:[77,-14,140,45],c:'#f0d890',nhom:['One Piece']},
-{k:'tien',ten:'Trấn Cổ Tu Tiên',o:[77,53,140,100],c:'#c98ad0',nhom:['Đấu Phá Thương Khung','Mục Thần Ký','Huyền huyễn (chờ bạn cho tên)']},
+{k:'tien',ten:'Trấn Cổ Tu Tiên',o:[77,53,140,100],c:'#c98ad0',nhom:['Đấu Phá Thương Khung','Mục Thần Ký','Tây Du Ký','Huyền huyễn (chờ bạn cho tên)']},
 {k:'samac',ten:'Sa Mạc Cổ Thành',o:[-146,109,-80,157],c:'#e8c070',nhom:['Dragon Ball']},
 {k:'pho',ten:'Thành Phố Lớn',o:[-72,109,-8,157],c:'#8a98b0',nhom:['Chainsaw Man','Death Note']},
 {k:'truong',ten:'Trường Học',o:[0,109,68,157],c:'#e0806a',nhom:['Jujutsu Kaisen','Jujutsu Kaisen Modulo (đoán)','JoJo (theo tấm poster)']},
