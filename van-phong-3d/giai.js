@@ -1,0 +1,28 @@
+/* Giải đấu loại trực tiếp ở võ đài: bốc thăm, từng trận nối nhau, trao cúp. Cúp nằm trên bàn nhà vô địch gần nhất. */
+function GIAI(C){const{T,U,sc,A,P,DD,CH,rr,sin,cos,say,emo,own,world,keo,ranhDau,tin}=C,X=CH.fx,V=KHU.vo,CXX=(V[0]+V[2])/2,CZZ=(V[1]+V[3])/2,Y=KHU.voY,CHO=9;
+let Z=null,hu={};try{hu=JSON.parse(localStorage.getItem('vp3d-cup'))||{}}catch(e){}hu.n=hu.n||{};
+const ng=id=>A.find(a=>a.id===id),luu=()=>{try{localStorage.setItem('vp3d-cup',JSON.stringify(hu))}catch(e){}};
+const TV=n=>n===1?'Chung kết':n===2?'Bán kết':n===4?'Tứ kết':'Vòng '+n*2+' người';
+/* ---- Cúp và bục ---- */
+const mat=new T.MeshLambertMaterial({vertexColors:true}),cup=(k=1)=>{const m=X.obj(b=>{b.cyl('#5a3a26',0,0,0,.16,.09);b.cyl('#d8a52e',0,.09,0,.05,.14);b.ball('#e8b93a',0,.36,0,.17,.19,.17);b.cyl('#f2cc58',0,.42,0,.18,.09);[-1,1].forEach(s=>b.add(new T.TorusGeometry(.08,.018,6,14),'#d8a52e',s*.2,.38,0))},mat);m.scale.setScalar(k);m.raycast=()=>{};return m};
+let bucG=null,cupT=null,cupB=null;const CAO=[.75,.5,.28,.28],VT=[[0,-1],[-1.5,-1],[1.5,-1],[2.9,-1]];
+const buc=on=>{if(!on){if(bucG){sc.remove(bucG);bucG.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material!==mat){o.material.map&&o.material.map.dispose();o.material.dispose()}}});bucG=cupT=null}return}bucG=new T.Group();const m=X.obj(b=>VT.forEach(([x,z],i)=>{b.box(['#d8a52e','#a9b2bc','#b87a4a','#b87a4a'][i],x,0,z,1.35,CAO[i],1.2);b.box('#fff6e2',x,CAO[i]-.05,z,1.4,.05,1.25)}),mat);m.castShadow=m.receiveShadow=true;bucG.add(m);
+  VT.forEach(([x,z],i)=>{const s=C.tex(128,64,g=>{g.fillStyle='#fff';g.font='800 50px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(Math.min(3,i+1)),64,34)}),q=new T.Mesh(new T.PlaneGeometry(.8,.4),new T.MeshBasicMaterial({map:s,transparent:true}));q.scale.setScalar(Math.min(1,CAO[i]*1.7));q.position.set(x,CAO[i]*.45,z+.63);bucG.add(q)});cupT=cup(1.15);cupT.castShadow=true;bucG.add(cupT);bucG.position.set(CXX,Y,CZZ);sc.add(bucG)};
+const datCup=()=>{if(cupB){sc.remove(cupB);cupB.geometry.dispose();cupB=null}const a=hu.cuoi&&ng(hu.cuoi),s=a&&own(a);if(!s)return;cupB=cup(.62);cupB.position.set(s.x+sin(s.r)*.86-cos(s.r)*.52,world.CX.DH+.03,s.z+cos(s.r)*.86+sin(s.r)*.52);sc.add(cupB)};datCup();
+/* ---- Giải ---- */
+function mo(id,n){if(DD.on)return'Võ đài đang có trận, chờ xong hoặc bấm Dừng trận nhé.';if(Z)return'Đang có giải, xem ở nút Bảng giải nhé.';const a=ng(id);if(!a||a.busy)return(a?a.n:'Nhân vật này')+' đang làm việc bạn giao, chưa thi được.';const l=[a,...ranhDau(n-1,a)];if(l.length<n)return`Chỉ có ${l.length} người rảnh, chưa đủ ${n} người cho giải.`;
+  /* Bốc thăm: người bạn chọn vào một ô ngẫu nhiên */
+  const o=l.map(x=>x.id).sort(()=>Math.random()-.5),v=[[]];for(let i=0;i<n;i+=2)v[0].push({a:o[i],b:o[i+1],w:null});for(let k=n/4;k>=1;k/=2)v.push(Array.from({length:k},()=>({a:null,b:null,w:null})));Z={n,v,r:0,i:0,gd:'bang',cho:CHO+3,toi:id,mo:true};C.xem();say(a,'Tôi tham gia!',2.4);return''}
+const tran=()=>Z&&Z.v[Z.r]&&Z.v[Z.r][Z.i];
+function ghi(w,bo){const m=tran();m.w=w;m.bo=!!bo;if(Z.r<Z.v.length-1){const s=Z.v[Z.r+1][Z.i>>1];s[Z.i%2?'b':'a']=w}Z.i++;if(Z.i>=Z.v[Z.r].length){Z.i=0;Z.r++}if(Z.r>=Z.v.length)trao();else{Z.gd='bang';Z.cho=CHO;Z.mo=true}}
+function dau(){const m=tran();if(!m)return;const a=ng(m.a),b=ng(m.b);if(a.busy||b.busy){const w=a.busy&&!b.busy?b:b.busy&&!a.busy?a:Math.random()<.5?a:b,t=w===a?b:a;tin(`${t.n} đang làm việc bạn giao nên bỏ cuộc, ${w.n} đi tiếp.`,4200);ghi(w.id,true);return}
+  Z.gd='dau';Z.mo=false;const toi=m.b===Z.toi;const e=DD.bat(toi?[[b.id,0],[a.id,1]]:[[a.id,0],[b.id,1]]);if(e){Z.gd='bang';Z.cho=4;Z.mo=true;return}const co=m.a===Z.toi||m.b===Z.toi;if(co)DD.toc=1}
+/* Trận xong hoặc bị dừng: kq = {w: người thắng}, bo = người bỏ cuộc */
+function xong(w,bo){if(!Z)return;if(Z.gd==='trao'){buc(false);Z=null;datCup();return}if(Z.gd!=='dau')return;const m=tran();if(bo)w=bo===m.a?m.b:m.a;if(!w){dung();return}ghi(w,!!bo)}
+function trao(){const f=Z.v[Z.v.length-1][0],b=Z.v[Z.v.length-2],nhat=f.w,nhi=f.w===f.a?f.b:f.a,ba=b.map(m=>m.w===m.a?m.b:m.a).filter(Boolean),L=[nhat,nhi,...ba];hu.n[nhat]=(hu.n[nhat]||0)+1;hu.cuoi=nhat;luu();DD.toc=1;Z.gd='trao';Z.mo=false;Z.nhat=nhat;Z.t=0;Z.ph=0;buc(true);if(cupB)cupB.visible=false;
+  const l=L.filter(id=>!ng(id).busy);DD.trao(l.map(id=>{const i=L.indexOf(id);return[id,CXX+VT[i][0],CZZ+VT[i][1],CAO[i]]}),ng(nhat).n+' vô địch!');A.forEach(a=>{if(a.act==='covu'&&a.st==='o'){a.dance=7;a.vui=Math.min(100,a.vui+12)}})}
+function dung(){const t=Z&&Z.gd;buc(false);Z=null;DD.toc=1;if(DD.on)DD.tat();datCup();if(t)tin(t==='trao'?'Kết thúc lễ trao cúp.':'Đã dừng giải đấu.',3000)}
+function nhip(dt,t){if(cupT){const a=ng(Z?.nhat),h=(a?.H||1.6);cupT.position.set(VT[0][0],CAO[0]+h+.28+sin(t*2.6)*.06,VT[0][1]);cupT.rotation.y=t*1.6}if(!Z)return;
+  if(Z.gd==='bang'){if(keo.a)return;if((Z.cho-=dt)<=0)dau()}else if(Z.gd==='trao'){Z.t+=dt;if((Z.ph-=dt)<=0&&Z.t<9){Z.ph=.42;X.spark(CXX+rr(-3.4,3.4),Y+rr(2.6,4),CZZ+rr(-2,.6),['#ff5a7a','#ffd23a','#5ad0a0','#5ab4ff','#c07aff'][Math.floor(Math.random()*5)],34,2.6,1.7,2.6,.17)}}}
+return{get on(){return!!Z},get dangCho(){return!!Z&&Z.gd==='bang'},mo,dung,xong,nhip,luon(){if(Z&&Z.gd==='bang')Z.cho=0},bang(v){if(Z&&Z.gd==='dau')Z.mo=v===undefined?!Z.mo:v},cup:id=>hu.n[id]||0,cuoi:()=>hu.cuoi||'',_:{get Z(){return Z}},
+ tt(){if(!Z)return null;const m=tran(),so=Z.v[Z.r]?.length;return{gd:Z.gd,mo:Z.mo,cho:Math.max(0,Math.ceil(Z.cho)),toi:Z.toi,r:Z.r,i:Z.i,ten:m?TV(so)+(so>1?', trận '+(Z.i+1):''):'',v:Z.v.map(l=>({n:TV(l.length),l:l.map(q=>({a:q.a&&ng(q.a).n,b:q.b&&ng(q.b).n,ia:q.a,ib:q.b,w:q.w,bo:q.bo}))}))}}}}
