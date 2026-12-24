@@ -12,7 +12,7 @@ const datCup=()=>{if(cupB){sc.remove(cupB);cupB.geometry.dispose();cupB=null}con
 /* ---- Giải ---- */
 function mo(id,n){if(DD.on)return'Võ đài đang có trận, chờ xong hoặc bấm Dừng trận nhé.';if(Z)return'Đang có giải, xem ở nút Bảng giải nhé.';const a=ng(id);if(!a||a.busy)return(a?a.n:'Nhân vật này')+' đang làm việc bạn giao, chưa thi được.';const l=[a,...ranhDau(n-1,a)];if(l.length<n)return`Chỉ có ${l.length} người rảnh, chưa đủ ${n} người cho giải.`;
   /* Bốc thăm: người bạn chọn vào một ô ngẫu nhiên */
-  const o=l.map(x=>x.id).sort(()=>Math.random()-.5),v=[[]];for(let i=0;i<n;i+=2)v[0].push({a:o[i],b:o[i+1],w:null});for(let k=n/4;k>=1;k/=2)v.push(Array.from({length:k},()=>({a:null,b:null,w:null})));Z={n,v,r:0,i:0,gd:'bang',cho:CHO+3,toi:id,mo:true};C.xem();say(a,'Tôi tham gia!',2.4);return''}
+  const o=l.map(x=>x.id).sort(()=>Math.random()-.5),v=[[]];for(let i=0;i<n;i+=2)v[0].push({a:o[i],b:o[i+1],w:null});for(let k=n/4;k>=1;k/=2)v.push(Array.from({length:k},()=>({a:null,b:null,w:null})));Z={n,v,r:0,i:0,gd:'bang',cho:CHO+3,toi:id,mo:true};C.xem();C.noi(a,'vao',0,2,3);return''}
 const tran=()=>Z&&Z.v[Z.r]&&Z.v[Z.r][Z.i];
 function ghi(w,bo){const m=tran();m.w=w;m.bo=!!bo;if(Z.r<Z.v.length-1){const s=Z.v[Z.r+1][Z.i>>1];s[Z.i%2?'b':'a']=w}Z.i++;if(Z.i>=Z.v[Z.r].length){Z.i=0;Z.r++}if(Z.r>=Z.v.length)trao();else{Z.gd='bang';Z.cho=CHO;Z.mo=true}}
 function dau(){const m=tran();if(!m)return;const a=ng(m.a),b=ng(m.b);if(a.busy||b.busy){const w=a.busy&&!b.busy?b:b.busy&&!a.busy?a:Math.random()<.5?a:b,t=w===a?b:a;tin(`${t.n} đang làm việc bạn giao nên bỏ cuộc, ${w.n} đi tiếp.`,4200);ghi(w.id,true);return}
