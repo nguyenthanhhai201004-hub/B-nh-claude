@@ -1,6 +1,6 @@
 /* Phong cảnh gần với thật. Màu gốc của từng khối giữ nguyên trong mã; ở đây mỗi điểm ảnh tự nhận ra mình là cỏ, gỗ, gạch, ngói, bê tông, nhựa đường, cát hay nước
    rồi thêm vân, độ gồ ghề, vết bẩn, độ ướt. Vân nằm trong một ảnh lặp 512 điểm tạo lúc mở trang, không tải gì từ mạng. */
-const THAT=(()=>{const T=THREE,U={uVan:{value:null},uNet:{value:1},uUot:{value:0},uTroi:DOHOA.NEN.uTroi,uNang:DOHOA.NEN.uNang,uTG:{value:0},uSang:{value:1},uNguoi:{value:[0,1,2,3].map(()=>new T.Vector3(0,-999,0))}};
+const THAT=(()=>{const T=THREE,NH={v:0},U={uVan:{value:null},uNet:{value:1},uUot:{value:0},uTroi:DOHOA.NEN.uTroi,uNang:DOHOA.NEN.uNang,uTG:{value:0},uSang:{value:1},uNguoi:{value:[0,1,2,3].map(()=>new T.Vector3(0,-999,0))}};
 /* ---- Vân lặp: R hạt mịn, G thớ gỗ, B đốm lớn (mây, vết ố), A sỏi, đá dăm ---- */
 const taoVan=()=>{const N=512,D=new Uint8Array(N*N*4),h=(x,y,s)=>{let n=Math.imul(x*374761393+y*668265263+s*1274126177|0,1);n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967295},L={};
  const luoi=(m,s)=>{const k=m+'_'+s;if(L[k])return L[k];const a=new Float32Array(m*m);for(let y=0;y<m;y++)for(let x=0;x<m;x++)a[y*m+x]=h(x,y,s);return L[k]=a},ng=(x,y,mx,my,s)=>{const a=luoi(Math.max(mx,my),s),m=Math.max(mx,my),u=x/N*mx,v=y/N*my,i=Math.floor(u),j=Math.floor(v);let p=u-i,q=v-j;p=p*p*(3-2*p);q=q*q*(3-2*q);const A=a[(j%my)*m+i%mx],B=a[(j%my)*m+(i+1)%mx],C=a[((j+1)%my)*m+i%mx],E=a[((j+1)%my)*m+(i+1)%mx];return(A+(B-A)*p)*(1-q)+(C+(E-C)*p)*q};
@@ -22,7 +22,8 @@ vec3 beMat(vec3 c,vec3 p,vec3 n,out float h){vec3 a=abs(n);vec2 uv=a.y>.72?p.xz:
  if(c.b>c.r*1.55&&c.g>c.r*1.3&&n.y>.95&&p.y<.35&&s>.34&&c.b>.4){laNuoc=1.;return vec3(.05,.17,.19);}
  if(la(c,vec3(.2582,.2271,.1878))){/* đá núi */vec4 q=texture2D(uVan,uv*vec2(.07,.045)+.2);float v=q.b*.5+t1.a*.3+q.g*.35;k=mix(vec3(.09,.083,.075),vec3(.36,.33,.29),smoothstep(.25,.85,v));k=mix(k,vec3(.13,.18,.06),smoothstep(.55,.9,n.y)*smoothstep(.35,.7,vet)*.8);h=1.;}
  else if(la(c,vec3(.3712,.0844,.0497))){/* tường gạch */vec2 g=vec2(uv.x*2.1,uv.y*6.2);float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 f=fract(g);float m=max(smoothstep(.45,.485,abs(f.x-.5)),smoothstep(.41,.46,abs(f.y-.5))),l=fract(sin(row*13.1+floor(g.x)*5.7)*43.7);k=mix(vec3(.3,.11,.075)*(.7+.5*l)*(.85+.3*t1.r),vec3(.3,.27,.23),m*.8*xa);h=.35;}
- else if(s>.3&&n.y>.25&&n.y<.96&&p.y>1.7&&abs(p.x)<150.&&p.z>-20.&&p.z<222.&&!(p.z<47.&&p.x>77.)){/* mái ngói màu */bool nx=a.x>a.z;float d=nx?p.z:p.x,r=p.y*3.1,row=floor(r),f=fract(r),q=fract(d*2.6+mod(row,2.)*.5),lech=fract(sin(row*17.3+floor(d*2.6+mod(row,2.)*.5)*7.1)*91.7);k*=mix(.86,(.74+.34*lech)*(.6+.44*smoothstep(1.,.7,f))*(1.-.35*smoothstep(.42,.5,abs(q-.5))),max(xa,.3));k*=.85+.25*vet;h=.08;ngoi=1.;}
+ else if(la(c,vec3(.7157,.4678,.1651))){/* khối sa thạch */vec2 g=vec2(uv.x*.62,uv.y*(dung?1.55:.62));float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 f=abs(fract(g)-.5);float m=max(smoothstep(.47,.492,f.x),smoothstep(.44,.48,f.y))*xa,l=fract(sin(row*13.1+floor(g.x)*5.7)*43.7);k=vec3(.55,.40,.225)*(.78+.26*l)*(.74+.5*t1.r)*(.85+.25*vet)*(1.-.4*m);h=.5;}
+ else if(s>.3&&n.y>.25&&n.y<(c.g>c.r*1.12&&c.g>c.b*1.35?.96:.992)&&p.y>1.7&&abs(p.x)<150.&&p.z>-20.&&p.z<222.&&!(p.z<47.&&p.x>77.)){/* mái ngói màu */bool nx=a.x>a.z;float d=nx?p.z:p.x,r=p.y*3.1,row=floor(r),f=fract(r),q=fract(d*2.6+mod(row,2.)*.5),lech=fract(sin(row*17.3+floor(d*2.6+mod(row,2.)*.5)*7.1)*91.7);k*=mix(.86,(.74+.34*lech)*(.6+.44*smoothstep(1.,.7,f))*(1.-.35*smoothstep(.42,.5,abs(q-.5))),max(xa,.3));k*=.85+.25*vet;h=.08;ngoi=1.;}
  else if(c.g>c.r*1.12&&c.g>c.b*1.35&&!(dung&&p.y>.7)){/* cỏ, lá */float q=t1.r*.6+t1.a*.4;k=mix(k*vec3(.6,.66,.46),k*vec3(1.08,1.,.74),q);k=mix(k,k*vec3(1.22,1.05,.68),smoothstep(.45,.8,vet)*.5);h=n.y>.7?.5:.12;}
  else if(s<.2){bool duong=n.y>.9&&la(c,vec3(.1746,.1878,.2270));if(mx<.16||duong){/* nhựa đường, sơn đen */float q=t1.a*.6+t1.r*.4;k=duong?vec3(.085,.087,.092)*(.72+q*.56):vec3(.055,.056,.06)*(.65+q*.85)+mx*.2;if(duong)k*=1.-.3*smoothstep(.62,.8,texture2D(uVan,uv*.06+.61).b);k*=.82+.36*vet;h=.12;}
   else{/* bê tông, vữa, đá */k*=mix(.76,1.04,vet*.65+t1.b*.35);k*=.94+.12*t1.r;k=mix(k,k*vec3(.94,.91,.84),.6);h=.09;if(!dung&&mx<.88&&p.y<.4&&mx>.5){vec2 g=abs(fract(uv/1.2)-.5);float kh=smoothstep(.485,.495,max(g.x,g.y))*xa;k*=1.-.34*kh;}}}
@@ -37,7 +38,7 @@ vec3 troiPhan(vec3 r){float y=clamp(r.y,0.,1.);return mix(uTroi*1.05,uTroi*vec3(
 /* Gắn bề mặt thật vào một chất liệu Lambert dùng màu đỉnh hoặc ảnh. goc: đoạn thay màu đã có (tuyết, mùa) chạy trước hay sau */
 const gan=(m,{la=0,co=0,dat=0}={})=>{dau();const cu=m.onBeforeCompile,key0=m.customProgramCacheKey&&m.customProgramCacheKey!==T.Material.prototype.customProgramCacheKey?m.customProgramCacheKey():'';m.onBeforeCompile=(s,r)=>{cu&&cu.call(m,s,r);Object.assign(s.uniforms,U);
  s.vertexShader='varying vec3 vPw,vNw;uniform vec3 uNguoi[4];\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(co?'for(int i=0;i<4;i++){vec2 dn=instanceMatrix[3].xz-uNguoi[i].xy;float fn=1.-smoothstep(.15,.95,length(dn));transformed.y*=1.-.72*fn;transformed.xz+=normalize(position.xz+.001)*fn*.22*position.y;}\n':'')+'vPw=position;vNw=normal;\n#ifdef USE_INSTANCING\nvPw=(instanceMatrix*vec4(position,1.)).xyz;\n#endif\n');
- let f=s.fragmentShader;f=f.replace('#include <common>','#include <common>\n#define THAT_'+(la?'LA':co?'CO':dat?'DAT':'KHOI')+'\n');f=f.replace('void main() {',KHAI+'void main() {');
+ let f=s.fragmentShader;f=f.replace('#include <common>','#include <common>\n#define THAT_'+(la?'LA':co?'CO':dat?'DAT':'KHOI')+'\n');f=f.replace('void main() {',(NH.v?'#define NHE\n'+KHAI.replace('uniform float uNet,uUot','const float uNet=0.;uniform float uUot'):KHAI)+'void main() {');
  /* Màu bề mặt: đứng ngay sau màu đỉnh, trước tuyết */
  f=f.replace('#include <color_fragment>',`#include <color_fragment>
  float hV=0.;uotMat=0.;vec3 nW=normalize(vNw);
@@ -45,6 +46,8 @@ const gan=(m,{la=0,co=0,dat=0}={})=>{dau();const cu=m.onBeforeCompile,key0=m.cus
  {vec3 c=diffuseColor.rgb;if(uNet>.5){vec3 q=vPw;vec3 a=abs(nW);vec2 uv=a.y>.6?q.xz:a.x>a.z?q.zy:q.xy;vec4 t=texture2D(uVan,uv*.34),t0=texture2D(uVan,uv*.11+.2);float d=abs(dot(normalize(vNormal),normalize(vViewPosition))),l=t.a*.62+t.r*.38;float gan_=1.-smoothstep(40.,95.,length(vViewPosition));float gn=length(vViewPosition);if(l<mix(.0,.56,(1.-smoothstep(.05,.62,d))*gan_)||gn<6.&&l+t0.r*.2>gn/6.+.12)discard;c=tuNhien(c);c*=mix(mix(.42,.72,smoothstep(.25,.6,dot(c,vec3(.33)))),1.24,smoothstep(.18,.78,l))*(.8+.4*t0.b);c=mix(c,c*vec3(1.25,1.12,.7),smoothstep(.6,.95,l)*.5);hV=1.;}else c=tuNhien(c);diffuseColor.rgb=c;}
  #elif defined(THAT_CO)
  {vec3 c=tuNhien(diffuseColor.rgb);diffuseColor.rgb=c*vec3(.86,.86,.7);}
+ #elif defined(THAT_DAT)&&defined(NHE)
+ {vec4 t=texture2D(uVan,vPw.xz*.12);vec3 c=diffuseColor.rgb;diffuseColor.rgb=c*mix(vec3(.62),vec3(1.),t.b*.5+t.r*.5)*vec3(1.02,.96,.8);}
  #elif defined(THAT_DAT)
  {vec4 t=texture2D(uVan,vPw.xz*.27),t1=texture2D(uVan,vPw.xz*.043),t2=texture2D(uVan,vPw.xz*.009+.4);vec3 c=tuNhien(diffuseColor.rgb);float co_=smoothstep(.0,.06,c.g-c.r*.98);float q=t.a*.55+t.r*.45;vec3 g=c*mix(vec3(.42,.5,.34),vec3(1.02,.98,.68),q);g=mix(g,g*vec3(1.28,1.08,.66),smoothstep(.4,.8,t1.b)*.6);g*=.74+.5*t2.b;vec3 d=c*(.62+.55*q)*(.85+.3*t1.b);vec4 g3=texture2D(uVan,vPw.xz*1.15);float gan_=1.-smoothstep(5.,17.,length(vViewPosition));g*=mix(1.,.7+.6*g3.a,gan_);d*=mix(1.,.8+.4*g3.a,gan_);diffuseColor.rgb=mix(d,g,co_);hV=.7;}
  #else
@@ -73,7 +76,7 @@ const gan=(m,{la=0,co=0,dat=0}={})=>{dau();const cu=m.onBeforeCompile,key0=m.cus
  }
  #endif
  #ifdef THAT_KHOI
- {vec3 V=normalize(vViewPosition);vec3 vW=normalize((vec4(V,0.)*viewMatrix).xyz);float fr=pow(1.-clamp(dot(V,normal),0.,1.),5.);
+ if(uNet>.5||laNuoc>.5){vec3 V=normalize(vViewPosition);vec3 vW=normalize((vec4(V,0.)*viewMatrix).xyz);float fr=pow(1.-clamp(dot(V,normal),0.,1.),5.);
  if(laNuoc>.5){vec2 q=vPw.xz*.085;vec4 a=texture2D(uVan,q+uTG*vec2(.012,.007)),b=texture2D(uVan,q*1.9-uTG*vec2(.009,.014));vec2 g=(vec2(a.b,b.b)-.5)*.34+(vec2(b.r,a.r)-.5)*.08;vec3 n=normalize(vec3(g.x,1.,g.y));float F=.05+.95*pow(1.-clamp(dot(vW,n),0.,1.),4.2);vec3 R=reflect(-vW,n);R.y=abs(R.y);vec3 sau=mix(vec3(.03,.13,.15),vec3(.09,.3,.3),a.b)*dot(uTroi,vec3(.33))*1.25;outgoingLight=mix(sau,troiPhan(R),F);
  #if NUM_DIR_LIGHTS > 0
  vec3 L=normalize((vec4(directionalLights[0].direction,0.)*viewMatrix).xyz);outgoingLight+=directionalLights[0].color*pow(max(dot(R,L),0.),180.)*2.2;
@@ -85,7 +88,7 @@ const gan=(m,{la=0,co=0,dat=0}={})=>{dau();const cu=m.onBeforeCompile,key0=m.cus
  #endif
  outgoingLight*=uSang;/* nén vùng chói cho mềm như ảnh chụp */outgoingLight=mix(outgoingLight,outgoingLight*(1.+outgoingLight*.18)/(1.+outgoingLight*.42)*1.16,.8);}
  #include <output_fragment>`);
- s.fragmentShader=f};m.customProgramCacheKey=()=>'that9'+la+co+dat+key0;return m};
+ s.fragmentShader=f};m.customProgramCacheKey=()=>'that11'+(NH.v?'n':'')+la+co+dat+key0;return m};
 /* ---- Trời: chuyển sắc theo độ cao mặt trời, mây trôi hai lớp ---- */
 const TROI=`uniform vec3 c[4];uniform float st,uTG,uMay,uUot;uniform vec3 sun,sc,mayC;uniform sampler2D uVan;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float may(vec2 p){return texture2D(uVan,p).b*.6+texture2D(uVan,p*2.7+.31).b*.27+texture2D(uVan,p*7.3+.7).b*.13;}
@@ -122,4 +125,4 @@ vec3 bang=vec3(.74,.82,.88)*L*(.82+.3*b.b);c=mix(c,bang,uBang);gl_FragColor=vec4
 const kinh=(m,uDen)=>{dau();m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uDen});s.vertexShader='varying vec3 vPw,vNw;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPw=position;vNw=normal;');
  s.fragmentShader='uniform sampler2D uVan;uniform float uDen,uTG;uniform vec3 uTroi;varying vec3 vPw,vNw;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  {vec3 n=normalize(vNw);if(abs(n.y)<.3){vec3 v=normalize(vPw-cameraPosition),r=reflect(v,n);float F=.22+.7*pow(1.-abs(dot(v,n)),3.);vec2 q=vec2(atan(r.x,r.z)*.5,r.y*.6)*.35+uTG*.0006;float m=smoothstep(.42,.7,texture2D(uVan,q).b);vec3 tr=mix(uTroi*vec3(.42,.66,.98),vec3(1.05)*dot(uTroi,vec3(.36)),m*.75);if(r.y<0.)tr=vec3(.16,.19,.15);vec2 o=abs(n.x)>abs(n.z)?vPw.zy:vPw.xy;float phong=fract(sin(dot(floor(o*vec2(.62,.58)),vec2(12.9,78.2)))*437.5);vec3 toi=mix(vec3(.05,.065,.075),diffuseColor.rgb*.24,phong*.7);vec3 ng=mix(toi,tr,F);float kh=smoothstep(.47,.49,abs(fract(o.x*.93)-.5));ng*=1.-.45*kh;vec3 den=diffuseColor.rgb*(phong>.3?1.:.32)*(.86+.2*texture2D(uVan,o*.21).r);diffuseColor.rgb=mix(ng*1.25,den,smoothstep(.2,.85,uDen));}}`)};m.customProgramCacheKey=()=>'kinh3';return m};
-return{U,gan,TROI,nuoc,kinh,dau}})();
+return{NH,U,gan,TROI,nuoc,kinh,dau}})();
