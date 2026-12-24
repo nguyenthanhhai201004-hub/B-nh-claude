@@ -11,7 +11,10 @@ const DANG=[
  [['x-vegito','Vegito thường'],['x-vegito-ssb','Siêu Saiyan Lam','x-vegito']],
  [['x-turbo','Bà Lão Tốc Độ'],['x-meo-turbo','Mèo thần tài']],
  [['don-hang','Eren'],['x-eren-titan','Titan (cỡ người)','don-hang']],
- [['x-la-phong','La Phong'],['x-la-phong-giap','Giáp bạc có cánh (đoán)','x-la-phong'],['x-la-phong-vong','Giáp vòng bảy màu','x-la-phong'],['x-la-phong-kim','Kim Giác Cự Thú (đoán)','x-la-phong']]];
+ [['x-la-phong','La Phong'],['x-la-phong-giap','Giáp bạc có cánh (đoán)','x-la-phong'],['x-la-phong-vong','Giáp vòng bảy màu','x-la-phong'],['x-la-phong-kim','Kim Giác Cự Thú (đoán)','x-la-phong']],
+ [['x-tan-muc','Áo trắng Tàn Lão Thôn'],['x-tan-muc-long','Áo xanh khoác lông','x-tan-muc'],['x-tan-muc-gam','Áo gấm nâu','x-tan-muc']],
+ [['x-ngu-sac','Đỏ'],['x-ngu-sac-luc','Lục','x-ngu-sac'],['x-ngu-sac-tu','Tím bạc','x-ngu-sac'],['x-ngu-sac-lam','Lam','x-ngu-sac'],['x-ngu-sac-kim','Vàng','x-ngu-sac']],
+ [['x-xich-de','Áo đỏ'],['x-kim-de','Thân vàng','x-xich-de']]];
 const nhomDang=k=>{k=(k||'').replace(/^n-/,'');return DANG.find(l=>l.some(q=>q[0]===k))};
 /* Mã bị gom: không hiện riêng trong danh sách chọn */
 const anDang=k=>{const l=nhomDang(k);return!!l&&l[0][0]!==k};
