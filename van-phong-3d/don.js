@@ -28,27 +28,27 @@ const K={
  londa:{t:.66,h:.22,dm:7,day:2.4,nay:1,k:'da',d:.95,c:.7,nhay:.7,lon:-6.283,S:{dh:-.2,l:.2,La:.6,Ra:.6},H:{Rt:-1.4,Rk:.05,Lt:-.4,Lk:.7,La:-2.4,Ra:-2.4}},
  truotda:{t:.52,h:.2,dm:5.4,day:1.2,nay:.5,k:'da',d:1.1,c:.12,buoc:.9,S:{dh:-.22,l:.2},H:{dh:-.42,lat:-.55,Rt:-1.05,Rk:.04,Lt:-.9,Lk:1.7,l:.25,La:.7,Ra:-.6}},
  chongda:{t:.62,h:.28,dm:6.8,day:3.6,k:'da',d:1.05,c:.7,nhay:.16,xo:[5.4,6.283],S:{dh:-.25,l:.7,La:-2.6,Ra:-2.6},H:{lat:1.7,l:.2,xR:1.1,xL:-.5,Rt:.1,Rk:.05,Lt:.4,Lk:.4,La:-2.9,Ra:-2.9,Le:-.1,Re:-.1}},
- /* Đòn vũ khí */
- k1:{t:.36,h:.15,dm:4.6,day:1.4,k:'chem',ng:.3,S:{Ra:-1.3,Re:-.9,Rz:1.25,tw:-.85},H:{Ra:-1.4,Re:-.08,Rz:-.75,tw:.85,l:.15}},
- k2:{t:.36,h:.15,dm:4.6,day:1.4,k:'chem',ng:-.3,S:{Ra:-1.4,Re:-1.1,Rz:-1,tw:.85},H:{Ra:-1.4,Re:-.08,Rz:.95,tw:-.75,l:.12}},
- bo:{t:.5,h:.24,dm:7.4,day:3.6,k:'chem',ng:1.2,nhay:.16,S:{Ra:-3.05,Re:-.8,La:-2.8,Le:-.7,Lz:.3,l:-.24},H:{Ra:-.7,Re:-.08,La:-.8,Le:-.4,Lz:.35,l:.46,dh:-.12}},
- bobay:{t:.64,h:.32,dm:8,day:4.2,nay:.3,k:'chem',ng:1.2,nhay:.72,buoc:.5,S:{Ra:-3.1,Re:-.9,La:-2.9,Le:-.8,l:-.3,Rt:-1.1,Rk:1.9,Lt:-.6,Lk:1.5},H:{Ra:-.65,Re:-.05,La:-.7,Le:-.3,l:.5,dh:-.16,Rt:-.7,Rk:.9,Lt:-.1,Lk:.5}},
- hat:{t:.44,h:.19,dm:6.2,day:1.6,nay:.8,k:'chem',ng:-1.1,S:{Ra:.55,Re:-.3,Rz:-.3,tw:-.6,dh:-.18,l:.3},H:{Ra:-2.7,Re:-.08,Rz:.5,tw:.5,l:-.16,dh:.01}},
- xoc:{t:.42,h:.18,dm:6,day:4,k:'xoc',d:1.25,buoc:.45,S:{Ra:-.55,Re:-2.05,tw:-.9,dh:-.1},H:{Ra:-1.58,Re:0,tw:.8,l:.34,dh:-.1,fL:[.32,0],fR:[-.3,0],La:.5}},
- xoaychem:{t:.54,h:.28,dm:6.8,day:4.6,k:'chem',ng:0,xo:[5.4,6.283],S:{Ra:-1.3,Re:-.6,Rz:1.1,dh:-.08,tw:-.3},H:{Ra:-1.45,Re:-.04,Rz:.95,La:-.9,Lz:-.8,l:.1,dh:-.1}},
- rut:{t:.6,h:.34,dm:8,day:3,k:'chem',ng:.05,buoc:.8,S:{Ra:-.45,Re:-1.7,Rz:-.75,La:-.5,Le:-1.3,Lz:.4,tw:.95,dh:-.22,l:.42},H:{Ra:-1.5,Re:0,Rz:1.2,tw:-.85,dh:-.2,l:.24,fL:[.32,0],fR:[-.3,0]}},
- song:{t:.46,h:.2,dm:6.4,day:2.4,k:'chem',ng:.8,hai:1,S:{La:-2.6,Ra:-2.6,Le:-.6,Re:-.6,Lz:-.95,Rz:.95,l:-.15},H:{La:-.85,Ra:-.85,Le:-.1,Re:-.1,Lz:.65,Rz:-.65,l:.4,dh:-.08}},
+ /* Đòn vũ khí: S lấy đà, H lúc lưỡi chạm, F theo đà. B là góc lưỡi so với thân: 0 dựng đứng, 1.57 chĩa thẳng trước, âm là ngả ra sau */
+ k1:{t:.5,h:.19,dm:4.6,day:1.4,k:'chem',ng:.3,buoc:.15,S:{Ra:-1.35,Re:-1.15,Rz:1.05,tw:-.95,B:-.1,l:-.02,dh:-.03,fL:[.08,0],fR:[-.2,0]},H:{Ra:-1.42,Re:-.2,Rz:.1,tw:.1,B:1.55,l:.2,dh:-.07,fL:[.26,0],fR:[-.24,0]},F:{Ra:-1.1,Re:-.55,Rz:-.85,tw:1,B:1.9,l:.24,dh:-.08,fL:[.26,0],fR:[-.24,0]}},
+ k2:{t:.5,h:.19,dm:4.6,day:1.4,k:'chem',ng:-.3,buoc:.15,S:{Ra:-1.1,Re:-.9,Rz:-.95,tw:.95,B:.5,l:.12,dh:-.05,fL:[.2,0],fR:[-.16,0]},H:{Ra:-1.45,Re:-.15,Rz:-.05,tw:-.05,B:1.55,l:.2,dh:-.06,fL:[.22,0],fR:[-.2,0]},F:{Ra:-1.5,Re:-.35,Rz:1.15,tw:-.9,B:1.2,l:.1,fL:[.2,0],fR:[-.2,0]}},
+ bo:{t:.62,h:.27,dm:7.4,day:3.6,k:'chem',ng:1.2,buoc:.3,S:{Ra:-2.7,Re:-1.05,Rz:-.1,La:-2.6,Le:-1,Lz:.25,B:-1,l:-.2,dh:.01,fL:[.04,.05],fR:[-.18,0]},H:{Ra:-1.4,Re:-.12,Rz:-.12,La:-1.3,Le:-.3,Lz:.3,B:1.5,l:.28,dh:-.1,fL:[.3,0],fR:[-.26,0]},F:{Ra:-.62,Re:-.15,Rz:-.15,La:-.6,Le:-.3,Lz:.3,B:2.35,l:.52,dh:-.17,fL:[.3,0],fR:[-.26,0]}},
+ bobay:{t:.74,h:.34,dm:8,day:4.2,nay:.3,k:'chem',ng:1.2,nhay:.62,buoc:.5,S:{Ra:-2.8,Re:-1.1,La:-2.7,Le:-1,Lz:.25,B:-1.2,l:-.28,Rt:-1.1,Rk:1.9,Lt:-.6,Lk:1.5},H:{Ra:-1.35,Re:-.1,La:-1.3,Le:-.25,Lz:.3,B:1.55,l:.35,Rt:-.7,Rk:1,Lt:-.3,Lk:.8},F:{Ra:-.55,Re:-.15,La:-.55,Le:-.3,Lz:.3,B:2.4,l:.58,dh:-.2,Rt:-.75,Rk:1,Lt:.25,Lk:.55}},
+ hat:{t:.56,h:.22,dm:6.2,day:1.6,nay:.8,k:'chem',ng:-1.1,buoc:.2,S:{Ra:-.25,Re:-.35,Rz:.35,tw:-.75,B:2.7,dh:-.2,l:.36,fL:[.2,0],fR:[-.18,0]},H:{Ra:-1.4,Re:-.12,Rz:.05,tw:-.05,B:1.6,l:.14,dh:-.06,fL:[.26,0],fR:[-.22,0]},F:{Ra:-2.65,Re:-.2,Rz:-.35,tw:.65,B:.1,l:-.16,dh:.01,hx:-.15,fL:[.2,0],fR:[-.2,.03]}},
+ xoc:{t:.52,h:.2,dm:6,day:4,k:'xoc',d:1.3,buoc:.5,S:{Ra:.35,Re:-1.95,Rz:.12,tw:-.95,B:1.5,dh:-.11,l:.06,fL:[.1,0],fR:[-.24,0]},H:{Ra:-1.52,Re:-.04,Rz:-.08,tw:.7,B:1.56,l:.36,dh:-.14,fL:[.38,0],fR:[-.36,0],La:.45,Le:-.4,Lz:-.35},F:{Ra:-1.5,Re:-.1,Rz:-.08,tw:.72,B:1.56,l:.38,dh:-.14,fL:[.38,0],fR:[-.36,0],La:.5,Le:-.4,Lz:-.35}},
+ xoaychem:{t:.66,h:.33,dm:6.8,day:4.6,k:'chem',ng:0,xo:[5.6,6.283],S:{Ra:-1.2,Re:-.9,Rz:.95,tw:-.6,B:1,dh:-.1,l:.1},H:{Ra:-1.46,Re:-.08,Rz:.55,tw:.1,B:1.56,La:-.9,Lz:-.7,l:.16,dh:-.13,fL:[.2,0],fR:[-.2,0]},F:{Ra:-1.4,Re:-.25,Rz:-.35,tw:.7,B:1.6,l:.18,dh:-.12,fL:[.22,0],fR:[-.22,0]}},
+ rut:{t:.7,h:.38,dm:8,day:3,k:'chem',ng:.05,buoc:.8,S:{Ra:-.55,Re:-1.75,Rz:-.72,La:-.5,Le:-1.35,Lz:.35,tw:1,B:-1.3,dh:-.24,l:.46,fL:[.24,0],fR:[-.26,0]},H:{Ra:-1.48,Re:-.05,Rz:.15,tw:-.15,B:1.55,dh:-.2,l:.26,La:-.2,Le:-.9,fL:[.38,0],fR:[-.34,0]},F:{Ra:-1.45,Re:-.05,Rz:1.35,tw:-.95,B:1.5,dh:-.18,l:.16,La:.2,Le:-.6,fL:[.36,0],fR:[-.32,0]}},
+ song:{t:.56,h:.22,dm:6.4,day:2.4,k:'chem',ng:.8,hai:1,buoc:.2,S:{La:-2.35,Ra:-2.35,Le:-.95,Re:-.95,Lz:-.7,Rz:.7,B:-.8,l:-.16},H:{La:-1.42,Ra:-1.42,Le:-.15,Re:-.15,Lz:.05,Rz:-.05,B:1.5,l:.26,dh:-.07,fL:[.26,0],fR:[-.22,0]},F:{La:-.75,Ra:-.75,Le:-.25,Re:-.25,Lz:.6,Rz:-.6,B:2.2,l:.42,dh:-.11,fL:[.26,0],fR:[-.22,0]}},
  /* Đòn phép và đồ ném, bay xa */
- ban:{t:.36,h:.15,dm:3.8,day:1.3,k:'phep',S:{Ra:-1.2,Re:-1.95,tw:-.4},H:{Ra:-1.55,Re:-.04,tw:.45,l:.12}},
- vay:{t:.36,h:.16,dm:3.8,day:1.3,k:'phep',S:{Ra:-2.6,Re:-1.3,Rz:.4,tw:-.3},H:{Ra:-1.25,Re:-.05,Rz:-.1,tw:.35,l:.1}},
- nem:{t:.42,h:.2,dm:4.6,day:1.8,k:'phep',cong:1,S:{Ra:-3,Re:-1.4,l:-.24,tw:-.6,La:-1.2},H:{Ra:-.95,Re:-.05,l:.34,tw:.6,La:.3}},
- haitay:{t:.5,h:.22,dm:6.2,day:4.4,k:'phep',to:1,S:{La:-.7,Ra:-.7,Le:-2.2,Re:-2.2,l:-.12,dh:-.06},H:{La:-1.52,Ra:-1.52,Le:-.04,Re:-.04,l:.24}},
- xoayphep:{t:.58,h:.32,dm:6,day:4,k:'phep',to:1,nhay:.1,xo:[6.283,6.283],S:{La:-2.7,Ra:-2.7,Le:-.5,Re:-.5},H:{Ra:-1.55,Re:-.04,La:.3,Lz:-.9}},
- cao:{t:.56,h:.28,dm:6.4,day:2,nay:.4,k:'phep',to:1,S:{dh:-.16,l:.28,La:-.3,Ra:-.3,Le:-1.6,Re:-1.6},H:{La:-2.75,Ra:-2.75,Le:-.1,Re:-.1,Lz:-.3,Rz:.3,l:-.12,hx:-.2}},
- la:{t:.4,h:.17,dm:4.2,day:1.5,k:'phep',S:{Ra:-1.3,Re:-2,Rz:-.7,tw:.7},H:{Ra:-1.5,Re:-.1,Rz:.7,tw:-.5,l:.08}},
- chi:{t:.44,h:.2,dm:4.8,day:1.8,k:'phep',S:{Ra:-2.3,Re:-1.9,tw:-.35,hx:-.1},H:{Ra:-1.6,Re:0,tw:.3,La:.3,Le:-1.2,l:.06}}};
+ ban:{t:.36,h:.15,dm:3.8,day:1.3,k:'phep',S:{B:0.2,Ra:-1.2,Re:-1.95,tw:-.4},H:{B:1.5,Ra:-1.55,Re:-.04,tw:.45,l:.12}},
+ vay:{t:.36,h:.16,dm:3.8,day:1.3,k:'phep',S:{B:-0.6,Ra:-2.6,Re:-1.3,Rz:.4,tw:-.3},H:{B:1.5,Ra:-1.25,Re:-.05,Rz:-.1,tw:.35,l:.1}},
+ nem:{t:.42,h:.2,dm:4.6,day:1.8,k:'phep',cong:1,S:{B:-0.9,Ra:-3,Re:-1.4,l:-.24,tw:-.6,La:-1.2},H:{B:1.7,Ra:-.95,Re:-.05,l:.34,tw:.6,La:.3}},
+ haitay:{t:.5,h:.22,dm:6.2,day:4.4,k:'phep',to:1,S:{B:0.4,La:-.7,Ra:-.7,Le:-2.2,Re:-2.2,l:-.12,dh:-.06},H:{B:1.5,La:-1.52,Ra:-1.52,Le:-.04,Re:-.04,l:.24}},
+ xoayphep:{t:.58,h:.32,dm:6,day:4,k:'phep',to:1,nhay:.1,xo:[6.283,6.283],S:{B:0,La:-2.7,Ra:-2.7,Le:-.5,Re:-.5},H:{B:1.5,Ra:-1.55,Re:-.04,La:.3,Lz:-.9}},
+ cao:{t:.56,h:.28,dm:6.4,day:2,nay:.4,k:'phep',to:1,S:{B:1.2,dh:-.16,l:.28,La:-.3,Ra:-.3,Le:-1.6,Re:-1.6},H:{B:-0.05,La:-2.75,Ra:-2.75,Le:-.1,Re:-.1,Lz:-.3,Rz:.3,l:-.12,hx:-.2}},
+ la:{t:.4,h:.17,dm:4.2,day:1.5,k:'phep',S:{B:0.3,Ra:-1.3,Re:-2,Rz:-.7,tw:.7},H:{B:1.5,Ra:-1.5,Re:-.1,Rz:.7,tw:-.5,l:.08}},
+ chi:{t:.44,h:.2,dm:4.8,day:1.8,k:'phep',S:{B:-0.3,Ra:-2.3,Re:-1.9,tw:-.35,hx:-.1},H:{B:1.55,Ra:-1.6,Re:0,tw:.3,La:.3,Le:-1.2,l:.06}}};
 const DAO={La:'Ra',Ra:'La',Le:'Re',Re:'Le',Lt:'Rt',Rt:'Lt',Lk:'Rk',Rk:'Lk',fL:'fR',fR:'fL',Lz:'-Rz',Rz:'-Lz',xL:'-xR',xR:'-xL',tw:'-tw',r:'-r',hy:'-hy',hz:'-hz',lan:'-lan'},dao=o=>{const r={};for(const k in o){const m=DAO[k]||k;if(m[0]==='-')r[m.slice(1)]=-o[k];else r[m]=o[k]}return r};
-for(const n of Object.keys(K)){const x=K[n];x.n=n;K['-'+n]={...x,n:'-'+n,m:1,S:dao(x.S),H:dao(x.H),xo:x.xo&&x.xo.map(v=>-v),ng:-(x.ng||0)}}
+for(const n of Object.keys(K)){const x=K[n];x.n=n;K['-'+n]={...x,n:'-'+n,m:1,S:dao(x.S),H:dao(x.H),F:x.F&&dao(x.F),xo:x.xo&&x.xo.map(v=>-v),ng:-(x.ng||0)}}
 /* ---- Thế thủ ---- */
 const TH={
  quyen(p,b){p.La=-1.1+b*.05;p.Le=-1.55;p.Ra=-.85-b*.05;p.Re=-1.8;p.Lz=.15;p.Rz=-.15},
@@ -57,15 +57,15 @@ const TH={
  thap(p,b){p.dh=-.11;p.l=.32;p.fL=[.24,0];p.fR=[-.22,0];p.La=-.75;p.Ra=-.4+b*.08;p.Le=-1.15;p.Re=-1.3;p.Lz=-.45;p.Rz=.5;p.hx=-.18},
  hac(p,b){p.dh=-.06;p.fL=[.2,0];p.fR=[-.18,0];p.La=-1.4+b*.04;p.Le=-.45;p.Lz=.1;p.Ra=.15;p.Re=-2;p.tw=-.45;p.hy=.4},
  nhun(p,b,t,q){TH.quyen(p,b);const s=Math.abs(sin(t*6.4+q));p.jump=s*.055;p.dh=-.03+s*.03;p.La=-1.25;p.Ra=-.6;p.Re=-1.5;p.r=sin(t*3.2+q)*.06},
- tien(p,b){p.dh=.035;p.fL=[.03,0];p.fR=[-.07,0];p.Ra=-1.15+b*.05;p.Re=-.95;p.La=.05;p.Lz=-.65;p.Le=-.35;p.r=b*.04;p.l=0},
+ tien(p,b){p.dh=.035;p.fL=[.03,0];p.fR=[-.07,0];p.Ra=-1.15+b*.05;p.Re=-.95;p.B=.45;p.La=.05;p.Lz=-.65;p.Le=-.35;p.r=b*.04;p.l=0},
  nhat(p,b,t,q){const c=sin(t*11+q)*.03;p.dh=-.02;p.l=.16;p.La=-1.05+c;p.Ra=-1.05-c;p.Le=p.Re=-2;p.Lz=.25;p.Rz=-.25;p.fL=[.06,0];p.fR=[-.06,0];p.hx=.05},
  vat(p,b){p.dh=-.08;p.l=.24;p.fL=[.18,0];p.fR=[-.18,0];p.La=-1.3+b*.1;p.Ra=-1.3-b*.1;p.Le=p.Re=-.7;p.Lz=-.25;p.Rz=.25},
- kiem(p,b){p.Ra=-.95;p.Re=-.75;p.Rz=-.15;p.La=-.75;p.Le=-1.05;p.Lz=.25},
- vac(p,b){p.Ra=-1.9+b*.03;p.Re=-2.1;p.Rz=.35;p.La=-.45;p.Le=-.8;p.Lz=-.15;p.tw=-.3;p.l=.06},
- giua(p,b){p.Ra=-.92+b*.03;p.La=-.92+b*.03;p.Re=p.Le=-.62;p.Lz=.36;p.Rz=-.3;p.tw=0;p.hy=0;p.fL=[.16,0];p.fR=[-.14,0]},
- thapkiem(p,b){p.dh=-.09;p.l=.26;p.Ra=.4;p.Re=-.2;p.Rz=.4;p.La=-.8;p.Le=-1.2;p.fL=[.24,0];p.fR=[-.2,0];p.tw=-.45;p.hy=.4},
- doi(p,b){p.dh=-.04;p.La=-.85+b*.06;p.Ra=-.5-b*.06;p.Le=p.Re=-.7;p.Lz=-.35;p.Rz=.45;p.tw=-.2},
- phep(p,b){p.Ra=-.9+b*.05;p.Re=-.95;p.La=-.45;p.Le=-1.2;p.Lz=-.1},
+ kiem(p,b){p.dh=-.05;p.Ra=-.72;p.Re=-.95+b*.03;p.Rz=-.05;p.La=-.75;p.Le=-1.25;p.Lz=.2;p.tw=-.3;p.hy=.28;p.B=.75+b*.03;p.fL=[.18,0];p.fR=[-.16,0]},
+ vac(p,b){p.Ra=-.85+b*.02;p.Re=-2.2;p.Rz=.18;p.La=-.55;p.Le=-.9;p.Lz=-.15;p.tw=-.25;p.hy=.25;p.l=.05;p.B=-.95;p.fL=[.15,0];p.fR=[-.14,0]},
+ giua(p,b){p.dh=-.04;p.Ra=-.7+b*.02;p.Re=-.85;p.Rz=-.28;p.La=-.8;p.Le=-.9;p.Lz=.3;p.tw=0;p.hy=0;p.B=.72+b*.03;p.fL=[.18,0];p.fR=[-.16,0]},
+ thapkiem(p,b){p.dh=-.1;p.l=.26;p.Ra=.15;p.Re=-.35;p.Rz=.3;p.La=-.85;p.Le=-1.3;p.fL=[.24,0];p.fR=[-.2,0];p.tw=-.5;p.hy=.45;p.B=2.2+b*.04},
+ doi(p,b){p.dh=-.06;p.La=-.8+b*.05;p.Ra=-.35-b*.05;p.Le=-.75;p.Re=-.6;p.Lz=-.2;p.Rz=.35;p.tw=-.3;p.hy=.28;p.B=1.75;p.BL=.85;p.fL=[.2,0];p.fR=[-.18,0]},
+ phep(p,b){p.B=.12;p.Ra=-.9+b*.05;p.Re=-.95;p.La=-.45;p.Le=-1.2;p.Lz=-.1},
  bai(p,b){p.dh=.02;p.La=-1.15;p.Le=-1.5;p.Lz=.35;p.Ra=-.5;p.Re=-1.9+b*.1;p.Rz=-.2;p.tw=.1;p.fL=[.1,0]},
  lenh(p,b){p.dh=.035;p.La=.3;p.Le=-1.1;p.Lz=-.1;p.Ra=-1+b*.03;p.Re=-1.5;p.Rz=-.3;p.tw=.25;p.hx=-.06;p.fL=[.08,0];p.fR=[-.06,0]},
  khoanh(p,b){p.dh=.035;p.La=p.Ra=-.85;p.Le=p.Re=-1.95;p.Lz=.62;p.Rz=-.62;p.tw=0;p.l=-.05+b*.01;p.hx=-.05;p.fL=[.05,0];p.fR=[-.05,0]}};
@@ -137,12 +137,14 @@ const N={
  'k-khan-sung':B('thapkiem','xong','#ff9a4a','k1 -datruoc k2 rut','rut','gio lan truot lach'),
  'k-mu-ca-ro':B('quyen','chac','#ffe27a','moc -thang moc chuong','dabay','lui nhay hup hup')};
 /* Dựng dáng đòn tại thời điểm u (giây) lên trên thế thủ đang có trong p */
-const CH2=['Rt','Rk','Lt','Lk'],BO=new Set(['fL','fR','dh','lat','lan','xL','xR',...CH2]);
-const dung=(x,p,u)=>{const w=sm(cl(u/(x.h*.56))),b=1-(1-cl((u-x.h*.5)/(x.h*.5)))**3,c=sm(cl((u-x.h-.07)/Math.max(.08,x.t-x.h-.07))),{S,H}=x;
- const v=(n,g)=>{const s=S[n]===undefined?g:S[n],h=H[n]===undefined?g:H[n];return mix(mix(mix(g,s,w),h,b),g,c)};
+const CH2=['Rt','Rk','Lt','Lk'],BO=new Set(['B','fL','fR','dh','lat','lan','xL','xR',...CH2]);
+const dung=(x,p,u)=>{const w=sm(cl(u/(x.h*.56))),b=1-(1-cl((u-x.h*.5)/(x.h*.5)))**3,F=x.F,e=F?sm(cl((u-x.h-.012)/.115)):0,c0=F?.15:.07,c=sm(cl((u-x.h-c0)/Math.max(.08,x.t-x.h-c0))),{S,H}=x;
+ const v=(n,g)=>{const s=S[n]===undefined?g:S[n],h=H[n]===undefined?g:H[n],f=F?F[n]===undefined?h:F[n]:h;return mix(mix(mix(mix(g,s,w),h,b),f,e),g,c)};
  const hip=p.hip+v('dh',0);let L=0,R=0;for(const o of[S,H]){if('Lt'in o)L=1;if('Rt'in o)R=1}
- const ds=new Set([...Object.keys(S),...Object.keys(H)]);for(const n of ds)if(!BO.has(n))p[n]=v(n,p[n]||0);
+ if(p.B===undefined)p.B=.8;if(S.B!==undefined||H.B!==undefined){if(p.BL!==undefined&&x.hai)p.BL=v('B',p.BL);p.B=v('B',p.B)}const ds=new Set([...Object.keys(S),...Object.keys(H)]);for(const n of ds)if(!BO.has(n))p[n]=v(n,p[n]||0);
  for(const n of['lan','xL','xR','lat'])p[n]=(p[n]||0)+v(n,0);
- for(const[f,on,a,k]of[['fL',L,'Lt','Lk'],['fR',R,'Rt','Rk']]){const g=p[f];if(on){const q=ik(p.hip,...g);p[a]=v(a,q[0]);p[k]=v(k,q[1]);p[f]=null}else{const s=S[f]||g,h=H[f]||g;p[f]=[0,1].map(i=>mix(mix(mix(g[i],s[i],w),h[i],b),g[i],c))}}
+ for(const[f,on,a,k]of[['fL',L,'Lt','Lk'],['fR',R,'Rt','Rk']]){const g=p[f];if(on){const q=ik(p.hip,...g);p[a]=v(a,q[0]);p[k]=v(k,q[1]);p[f]=null}else{const s=S[f]||g,h=H[f]||g,z=F&&F[f]||h;p[f]=[0,1].map(i=>mix(mix(mix(mix(g[i],s[i],w),h[i],b),z[i],e),g[i],c))}}
  p.hip=hip;if(x.xo){const[h,e]=x.xo;p.spin=u<x.h?h*sm(cl(u/x.h)):mix(h,e,sm(cl((u-x.h-.04)/(x.t-x.h-.04))))}if(x.lon)p.lat+=x.lon*sm(cl((u-x.h*.55)/(x.t*.8-x.h*.55)));if(x.nhay)p.jump=(p.jump||0)*(1-w)+x.nhay*sin(PI*cl(u/x.t));p.k=33};
-return{K,TH,NE,ne,N,dung,cua:k=>N[k]||N.truong}};
+/* Góc lưỡi trong lúc tung chiêu, theo tên dáng */
+const luoi=(n,u,t)=>{const k=(a,b)=>sm(cl((u-a)/(b-a)));switch(n){case'chem':case'gio':{const w=n==='gio'?.4:.35;return mix(mix(mix(.7,n==='gio'?0:-1.1,k(.02,w*.7)),1.5,k(w,w+.05)),n==='gio'?1.62:2.3,k(w+.05,w+.14))}case'bo':return mix(mix(.7,-1.1,k(.05,.3)),2.2,k(.4,.5));case'xoc':return mix(1.4,1.56,k(.26,.34));case'song':return 1.35+sin(t*24)*.95;case'dam':case'dam2':case'cau':case'nhin':case'kame':return mix(.6,1.5,k(.3,.45));case'chap':return mix(.4,2.5,k(.3,.42));case'phep':case'bai':return.05;case'gong':return mix(2.4,.2,k(.38,.46));case'do':return.05;default:return.8}};
+return{K,TH,NE,ne,N,dung,luoi,tinh:k=>TC[k],cua:k=>N[k]||N.truong}};
