@@ -143,7 +143,7 @@ truong:V=>['Đấm Nghiêm Túc Bình Phương','Cú đấm thật sự nghiêm 
 'x-jiren':V=>['Omega Heat Magnetron','Từ trường đỏ bao quanh, quả cầu nhiệt nén chặt rồi nổ tung.','cau','vongxoay',['#ff2a2a','#ff9a4a','#ffffff'],'Sức mạnh là tất cả.',{k:1.4,o:3,nen:'#5a0808'}],
 'x-bardock':V=>['Rebellion Trigger','Dồn cả tinh thần chống lại số phận vào phát bắn cuối.','tia','ngoisao',['#3a8aff','#ff3a3a','#ffffff'],'Ta sẽ thay đổi số phận này!',{R:.85,o:4}],
 /* ---- Evangelion ---- */
-'x-shinji':V=>['Eva-01: Khởi Nguyên Thức Tỉnh','Eva-01 vượt giới hạn, vầng sáng trên đầu, cánh cửa bầu trời mở ra.','vung','lucgiac',['#ff3a2a','#8a3aff','#7aff5a'],'Mình không được chạy trốn!',{vat:(b,i)=>{b.box(i%2?'#e84a3a':'#ff8a4a',0,0,0,.2,3.2,.2);b.box(i%2?'#e84a3a':'#ff8a4a',0,2.1,0,1.4,.2,.2)},vn:9,o:4,nen:'#8a0a14',set:1,them:{.06:a=>V.fx.than(a,'#7a3ad8',2.9)}}],
+'x-shinji':V=>['Eva-01: Khởi Nguyên Thức Tỉnh','Eva-01 vượt giới hạn, vầng sáng trên đầu, cánh cửa bầu trời mở ra.','vung','lucgiac',['#ff3a2a','#8a3aff','#7aff5a'],'Mình không được chạy trốn!',{vat:(b,i)=>{b.box(i%2?'#e84a3a':'#ff8a4a',0,0,0,.26,3.2,.26);b.add(V.U.cone,i%2?'#e84a3a':'#ff8a4a',0,3.2,0,.2,.9,.2)},vn:9,o:4,nen:'#8a0a14',set:1,them:{.06:a=>V.fx.than(a,'#7a3ad8',2.9)}}],
 'x-rei':V=>['Ngọn Giáo Longinus','Eva-00 lấy đà rồi ném ngọn giáo đỏ xuyên qua cả tầng mây.','xich','ngam',['#e0202a','#5ab8ff','#ffffff'],'Tôi sẽ bảo vệ cậu.',{o:4,vat:V.thuong('#c8182a','#e0303a'),k:3}],
 'x-asuka':V=>['Trận Cuối Của Eva-02','Ba phút ba mươi giây, một mình đánh bại cả đàn Eva trắng.','bien','lua',['#ff3a1a','#ffb02a','#ffffff'],'Anta baka?!',{n:17,o:[1,3]}],
 /* ---- Tiên hiệp, huyền huyễn ---- */
