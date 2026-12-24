@@ -39,7 +39,7 @@ const khoa=(o,ten,k,a,b)=>{const id=ten+k+a+b;return KHO[id]||(()=>{const t=tui(
 const sang=(c,v)=>'#'+new T.Color(c).lerp(new T.Color('#ffffff'),v).getHexString(),toi=(c,v)=>'#'+new T.Color(c).multiplyScalar(v).getHexString();
 /* Ai có gì sau lưng: chỉ khai báo người có trong nguyên tác hoặc trong ảnh người dùng gửi. Không có tên ở đây và không có mục canh trong NV thì không có cánh.
    [cánh, màu gốc, màu ngọn, vòng, màu vòng, tên nút, tên đầy đủ] */
-const RIENG={
+const RIENG={'x-la-phong-kim':[null,'#ffd84a','#fff4c0',null,null,'Cánh đá','Bay'],'x-falco-titan':['vu','#e8a83a','#fff0c0',null,null,'Cánh Titan','Cánh Titan'],
  /* Cánh */
  'hoa-don':['vu','#ffffff','#ffd0e4','trang','#ffd84a','Cánh','Cánh Eternal Sailor Moon'],'to-khai-thue':['vu','#ffffff','#ffb0d0','trang','#ff9ac0','Cánh','Cánh Eternal Chibi Moon'],'tien-quy':['doi','#17121e','#6a3a9a',null,null,'Cánh','Cánh bóng tối Ác Quỷ'],'xu-huong':['tien','#3a4a6a','#c8e8ff',null,null,'Cánh','Cánh tiên tộc ALO'],
  'k-khan-sung':['vu','#f4efe4','#d8a860',null,null,'Cánh','Cánh Sinh Vật Tối Thượng'],'x-aizen':['tien','#e8e0ff','#a07aff',null,null,'Cánh','Cánh bướm Hogyoku'],'x-acnologia':['doi','#16233a','#4ab0ff',null,null,'Cánh','Cánh rồng'],'x-falco':['vu','#8a6a3a','#e8d8b0',null,null,'Cánh','Cánh Titan Hàm'],'x-ryuk':['vu','#17161e','#4a4a5e',null,null,'Cánh','Cánh Thần Chết'],'x-rem':['doi','#c8c4d0','#f4f0f8',null,null,'Cánh','Cánh Thần Chết'],

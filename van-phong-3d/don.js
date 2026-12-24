@@ -157,6 +157,7 @@ const N={
  'thi-truong':B('nhun','nhanh','#ffb84a','jab -thang datruoc bua','haichan','lon nhay nhao hup'),
  'gia-lai-lo':B('bai','xa','#c07aff','tat -cui dangang','vai','xoay lan buoc nghieng','la -la chi haitay'),
  'viet-noi-dung':B('phep','xa','#ff9a4a','k1 k2 bo','bo','vap lan lui co','vay chi cao'),
+ 'thu':B('vat','xong','#ffd84a','vuot -vuot datruoc bua','vai','buoc lach lui nghieng'),
  'titan-eren':B('doi','xong','#ffd98a','thang -moc -thang bua','vai','buoc lach lui nghieng'),
  'don-hang':B('doi','nhanh','#e8f0ff','k1 song xoaychem song','xoc','gio nhay nhao hup'),
  'cham-soc-khach':B('tien','xa','#4affe0','hong -davong xoayda','xoayda','mua xoay mua nghieng','xoayphep la vay'),
