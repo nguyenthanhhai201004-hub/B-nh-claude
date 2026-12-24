@@ -1,5 +1,7 @@
 /* Nhân vật gốc của Văn phòng AI (tự sáng tác). Quân bóng của Trầm Ca có mã bd-*, chỉ hiện khi được gọi */
-HINH.push(X=>{const{T,U,lathe,loft,el,obi,P,gai,mai,ria,gay,dai,bob,duoi,ao,khoac,kimono,hakama,quan,suong,tum,giay,choang,dai_,PI,sin,cos,toi}=X,{mat,M,S,than,vai,goi,cui,gang,ung,that}=HINH.ST;
+/* Ghép thêm lớp thêu, phụ kiện ở chi-tiet-goc.js vào từng người */
+const THEU=X=>{const C=CHI_TIET_GOC(X);return(id,o)=>{const c=C[id];return X.P(id,c?{...o,toc:(q,h)=>{o.toc(q,h);c.toc&&c.toc(q,h)},do:[...o.do,...(c.do||[])]}:o)}};
+HINH.push(X=>{const{T,U,lathe,loft,el,obi,gai,mai,ria,gay,dai,bob,duoi,ao,khoac,kimono,hakama,quan,suong,tum,giay,choang,dai_,PI,sin,cos,toi}=X,{mat,M,S,than,vai,goi,cui,gang,ung,that}=HINH.ST,P=THEU(X);
 /* ---- Quân bóng đèn: thân mực xanh, khe sáng màu lửa đèn dầu ---- */
 const D='#12292c',D2='#1d4349',D3='#2b5d63',L='#ffb648',L2='#ffe7a8';
 const non=(h,c,c2,k=1)=>{h.add(lathe([[.46*k,.1],[.45*k,.125],[.24*k,.27],[.02,.42]],0,PI*2,30),c);h.add(new T.TorusGeometry(.455*k,.012,6,40),c2,0,.112,0,1,1,1,PI/2);h.add(new T.TorusGeometry(.25*k,.007,6,34),c2,0,.27,0,1,1,1,PI/2)};
@@ -25,7 +27,7 @@ P('x-bach-lac',{h:1.68,hr:7.3,fem:1,mat:'trai',skin:'#f6d6b8',hc:'#e8ecf4',hc2:'
  do:[kimono('#f2f6f4',{co:'#2aa88a',dai:'#c8783a',cao:.08}),suong('#1f7a68'),giay('#c8783a')],
  body:t=>{for(let k=0;k<4;k++)t.hem.add(loft([[.03,.05,.012],[-.4,.085,.014],[-.78,.1,.01]],{n:10}),k%2?'#2aa88a':'#f2f6f4',[-.13,.13,-.07,.07][k],-.02,k<2?.09:-.13,1,1,1,k<2?-.1:.12);/* mặt trống đồng trước ngực */for(const[r,c]of[[.085,'#c8783a'],[.058,'#e8a85a'],[.032,'#c8783a']])t.add(new T.TorusGeometry(r,.007,6,28),c,0,.33,.142);for(let i=0;i<8;i++){const g=i*PI/4;t.add(U.cone,'#e8a85a',sin(g)*.018,.33+cos(g)*.018,.143,.009,.04,.006,0,0,-g)}},t:'Người giữ bài trời: rút một lá là gọi một vị thần'});
 });
-HINH.push(X=>{const{T,U,lathe,loft,el,obi,P,gai,mai,ria,gay,dai,bob,duoi,ao,khoac,quan,suong,tum,phong,giay,choang,dai_,PI,sin,cos,toi}=X,{M,S,vai,goi,gang,ung,that}=HINH.ST;
+HINH.push(X=>{const{T,U,lathe,loft,el,obi,gai,mai,ria,gay,dai,bob,duoi,ao,khoac,quan,suong,tum,phong,giay,choang,dai_,PI,sin,cos,toi}=X,{M,S,vai,goi,gang,ung,that}=HINH.ST,P=THEU(X);
 /* Áo bó của biệt đội: thân một màu, mảng ngực và viền màu khác, dấu riêng của từng người */
 const bo=(c,c2,c3,dau)=>({top:c,sleeve:c,fore:c,hand:c2,handc:c2,pants:c,shin:c2,body:(t,R)=>{for(const s of[-1,1]){t.add(loft([[.0,.05,.016],[.22,.062,.02],[.44,.075,.022]],{n:12}),c2,s*.1,.02,.108,1,1,1,-.04,s*.35);M(t,'pil',c3,[[s*.052,.24,.137,.006,.2,.006,0,0,s*-.1]])}dau&&dau(t)}});
 /* ---- Mộc Tinh: võ sĩ thiên thạch ---- */

@@ -45,7 +45,7 @@ Object.assign(TUYET_KY.B,{
 });
 Object.assign(KET_LIEU.B,{
 'x-tram-ca':V=>['Tắt Đèn, Hết Truyện','linhvuc','trangdem',{chu:'HẾT ĐÈN',o:3}],
-'x-bach-lac':V=>['Lá Bài Cuối','mua','hoa',{o:7,n:16,chu:'LÁ CUỐI'}],
+'x-bach-lac':V=>['Lá Bài Cuối','mua','hoa',{o:7,n:22,k:1.5,vat:(b,i)=>{b.box('#f6f2e4',0,0,0,.34,.02,.52);for(const s of[-1,1]){b.box(['#2aa88a','#c8783a'][i%2],0,s*.012,0,.27,.012,.44);b.add(V.U.oct||V.U.box,'#ffd89a',0,s*.02,0,.07,.012,.11)}},lon:1,chu:'LÁ CUỐI'}],
 'x-moc-tinh':V=>['Sao Rơi Giữa Trưa','quyen','mayre',{k:12,o:3,chu:'SAO RƠI'}],
 'x-kim-giay':V=>['Hết Giờ','set','trangdem',{o:4,chu:'HẾT GIỜ'}],
 'x-suong-mai':V=>['Ngủ Đông','bang','trangdem',{o:11,chu:'NGỦ ĐÔNG'}],
