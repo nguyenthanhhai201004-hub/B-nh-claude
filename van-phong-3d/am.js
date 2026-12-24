@@ -1,0 +1,45 @@
+/* Âm thanh ra đòn, tạo trực tiếp bằng Web Audio: không file nhạc, không tải mạng, không bản quyền. */
+const AM=(()=>{const MUC=[['Âm thanh: vừa',.55],['Âm thanh: nhỏ',.22],['Âm thanh: tắt',0]];let ac=null,ra=null,on=null,muc=0,so=0,tua=1;try{muc=Math.min(2,Math.max(0,+localStorage.getItem('vp3d-am')||0))}catch(e){}
+const cuoi={},GAP={dien:.09,phep:.16,khoi:.14,no:.09,lua:.3,reo:1.1,ban:.06,gio:.07,tia:.25,gong:.4},R=Math.random;
+const dung=c=>{const m=c.createGain(),k=c.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=5;k.attack.value=.003;k.release.value=.16;/* Tăng lực trước, nén, rồi bẻ mềm đỉnh để không bao giờ vỡ tiếng */const w=c.createWaveShaper(),u=c.createGain(),cv=new Float32Array(1025);for(let i=0;i<1025;i++)cv[i]=Math.tanh((i/512-1)*1.5)*.92;w.curve=cv;u.gain.value=3.2;m.connect(u);u.connect(k);k.connect(w);w.connect(c.destination);const n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;return{m,n}};
+/* o: tiếng ngân, n: tiếng xì. f0 -> f1 trượt cao độ, d dài, v to, t trễ, a thời gian vào */
+const may=(c,nz,g,T,p)=>{const env=(d,v,t,a)=>{const e=c.createGain(),s=T+t;e.gain.setValueAtTime(.0001,s);e.gain.exponentialRampToValueAtTime(Math.max(.0002,v),s+a);e.gain.exponentialRampToValueAtTime(.0001,s+Math.max(a+.01,d));e.connect(g);return e};
+ return{o:(ty,f0,f1,d,v,t=0,a=.004)=>{const o=c.createOscillator();o.type=ty;o.frequency.setValueAtTime(f0*p,T+t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1*p,T+t+d);o.connect(env(d,v,t,a));o.start(T+t);o.stop(T+t+d+.03);return o},
+  n:(ty,f0,f1,d,v,t=0,q=1,a=.004)=>{const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=nz;s.loop=true;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(f0*p,T+t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1*p),T+t+d);s.connect(f);f.connect(env(d,v,t,a));s.start(T+t,R()*1.6);s.stop(T+t+d+.03);return s}}};
+const ke=(x,l,d,v,b=.1,ty='triangle')=>l.forEach((f,i)=>x.o(ty,f,f,d,v,i*b,.01));
+/* Trả về độ dài tiếng (giây) */
+const TI={
+ vut:x=>{x.n('bandpass',700,2300,.13,.8,0,1.2,.03);return .16},
+ vutk:x=>{x.n('bandpass',2200,6200,.17,.45,0,1.6,.04);x.o('sine',2700,3900,.14,.03,.02);return .2},
+ vutp:x=>{x.o('triangle',760,1500,.13,.2);x.o('sine',1520,2900,.1,.08);return .16},
+ dam:(x,k)=>{x.n('lowpass',2600,260,.07+.03*k,.75);x.o('sine',190,58,.13+.05*k,.8);return .2+.05*k},
+ chem:(x,k)=>{x.n('highpass',3200,5200,.08,.4);x.o('square',2150,1900,.13,.07);x.o('square',3190,2900,.1,.05);x.o('sine',170,65,.12,.55);return .2},
+ phepv:(x,k)=>{x.o('triangle',1250,420,.16,.3);x.n('bandpass',3200,900,.14,.3,0,1);x.o('sine',150,70,.1,.4);return .2},
+ do:x=>{x.o('triangle',540,500,.2,.32);x.o('triangle',1370,1290,.14,.16);x.n('bandpass',1800,900,.06,.5,0,1);return .24},
+ ne:x=>{x.n('bandpass',500,3400,.2,.6,0,1.4,.06);return .24},
+ phan:x=>{x.o('sine',620,1900,.24,.3);x.o('triangle',930,2850,.24,.14,.03);x.n('highpass',3000,7000,.2,.14);return .3},
+ bich:x=>{x.o('sine',120,42,.2,.85);x.n('lowpass',700,120,.14,.6);return .24},
+ no:(x,k)=>{const d=.4+.16*k;x.n('lowpass',2400,90,d,.55+.1*k,0,.8,.006);x.o('sine',105,28,d*.8,.75);x.n('bandpass',1500,400,d*.35,.25,.02,.7);return d+.05},
+ tia:(x,k)=>{const d=.95;[82,123.5,165].forEach((f,i)=>x.o('sawtooth',f,f*1.5,d,.13,0,.05));x.n('bandpass',900,3200,d,.42,0,.8,.06);x.o('sine',520,1500,d,.09,0,.08);return d+.05},
+ gio:x=>{x.n('bandpass',4600,750,.32,.5,0,1.1,.02);x.o('sine',900,260,.24,.06);return .36},
+ dien:x=>{const o=x.o('square',400,401,.16,.12);for(let i=1;i<14;i++)o.frequency.setValueAtTime(180+R()*1700,o.context.currentTime+i*.011);x.n('highpass',2600,4200,.13,.32);return .2},
+ phep:x=>{ke(x,[523,784,1047,1319],.34,.13,.06,'sine');x.n('highpass',6000,9000,.4,.05,0,1,.12);return .6},
+ gong:x=>{x.o('sawtooth',62,230,.95,.14,0,.3);x.o('sine',124,470,.95,.22,0,.3);x.n('bandpass',300,2600,.95,.36,0,.9,.5);return 1},
+ khien:x=>{x.o('sine',392,440,.5,.22,0,.08);x.o('sine',587,660,.5,.14,.03,.08);x.o('triangle',1175,1320,.3,.05,.05,.05);return .55},
+ hoi:x=>{ke(x,[523,659,784,1047],.4,.17,.085,'sine');return .7},
+ lua:x=>{x.n('lowpass',500,1300,.85,.75,0,.7,.12);x.n('bandpass',1600,700,.8,.22,.05,.8,.1);return .95},
+ khoi:x=>{x.n('lowpass',1300,300,.2,.42,0,.7,.02);return .24},
+ ban:x=>{x.o('triangle',1500,520,.15,.2);x.n('bandpass',2600,1200,.1,.2,0,1);return .18},
+ choang:x=>{[880,1109,880,1109].forEach((f,i)=>x.o('sine',f,f*.96,.12,.13,i*.11));return .6},
+ ngu:x=>{ke(x,[659,523,392],.36,.14,.15,'sine');return .7},
+ dem:x=>{x.o('sine',660,660,.13,.35);x.o('triangle',1320,1320,.07,.08);return .16},
+ cong:x=>{[[98,.5],[147,.3],[221,.24],[287,.18],[398,.12],[531,.07]].forEach(([f,v],i)=>x.o('sine',f*1.012,f,1.9-i*.2,v,0,.006));x.n('bandpass',900,300,.25,.28,0,.8);return 2},
+ thua:x=>{ke(x,[392,349,311,262],.24,.15,.14);return .8},
+ thang:x=>{[[523,0],[659,.13],[784,.26],[1047,.4]].forEach(([f,t],i)=>{x.o('triangle',f,f,i>2?.7:.2,.26,t,.012);x.o('square',f/2,f/2,i>2?.6:.18,.045,t,.012)});return 1.2},
+ cup:x=>{[[523,0,.16],[523,.16,.1],[523,.27,.1],[698,.4,.3],[659,.72,.16],[784,.9,.2],[1047,1.12,.95]].forEach(([f,t,d])=>{x.o('triangle',f,f,d,.26,t,.012);x.o('triangle',f*.75,f*.75,d,.12,t,.012);x.o('square',f/2,f/2,d,.045,t,.012)});return 2.2},
+ reo:x=>{x.n('bandpass',760,1250,1,.6,0,1.6,.3);x.n('bandpass',1700,2500,.9,.3,.08,2,.3);for(let i=0;i<4;i++){const f=300+R()*260;x.o('sawtooth',f,f*1.25,.4+R()*.3,.018,R()*.3,.12)}return 1.15}};
+const choi=(k,{v=1,p=1,pan=0,k:kk=1}={})=>{if(!ac||ac.state!=='running'||!TI[k]||!MUC[muc][1]||document.hidden)return false;const t=ac.currentTime;if(t-(cuoi[k]||-9)<(GAP[k]||.035)||so>26&&!['thang','cup','cong'].includes(k)||v<.03)return false;cuoi[k]=t;const g=ac.createGain(),q=ac.createStereoPanner?ac.createStereoPanner():null;g.gain.value=v*(tua>1&&k!=='thang'&&k!=='cup'?.45:1);if(q){q.pan.value=Math.max(-.8,Math.min(.8,pan));g.connect(q);q.connect(ra.m)}else g.connect(ra.m);const d=TI[k](may(ac,ra.n,g,t+.004,p*(1+(R()-.5)*.07)),kk);so++;setTimeout(()=>{so--;g.disconnect();q&&q.disconnect()},d*1000+150);return true};
+/* Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm hoặc bấm */
+const mo=()=>{if(!MUC[muc][1])return;try{if(!ac){const K=self.AudioContext||self.webkitAudioContext;if(!K)return;ac=new K();ra=dung(ac);ra.m.gain.value=MUC[muc][1]}if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{})}catch(e){}};
+for(const e of['pointerup','keydown','touchend','click'])addEventListener(e,mo,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):mo()});
+return{choi,get ten(){return MUC[muc][0]},get muc(){return muc},doi(){muc=(muc+1)%3;try{localStorage.setItem('vp3d-am',muc)}catch(e){}mo();if(ra)ra.m.gain.setTargetAtTime(MUC[muc][1],ac.currentTime,.03);if(MUC[muc][1])setTimeout(()=>choi('dem'),60);return MUC[muc][0]},set tua(v){tua=v},_:{TI,may,dung,get so(){return so},get ac(){return ac},cuoi}}})();
