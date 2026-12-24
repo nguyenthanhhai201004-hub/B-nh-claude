@@ -29,3 +29,31 @@ Object.assign(KET_LIEU.B,{
 'x-avdol':V=>['Ngọn Lửa Ai Cập','hoitho','lua',{o:3,dai:2,n:6,chu:'YES, I AM!',lop:'jojo'}],
 });
 Object.assign(KET_LIEU.RACH,{'x-okuyasu':{kinh:1},'x-giorno':{},'x-johnny':{tron:1}});
+/* ---- Nhân vật gốc: Biệt Đội Sao Khuê (tự sáng tác) ---- */
+Object.assign(TUYET_KY.B,{
+'x-tram-ca':V=>['Đêm Hội Trăm Đèn','Trăm ngọn đèn cùng sáng, bóng của cả khu phố bước ra múa quanh đối thủ.','vung','trang',['#ffb648','#2b8a84','#fff0c0'],'Thắp hết đèn lên!',{nen:'#0a2224',o:3,ch:1.2}],
+'x-bach-lac':V=>['Mặt Trống Đồng Mở Ra','Mặt trống khổng lồ hiện trên trời, chim, sóng và núi cùng giáng xuống.','mua','mattroi',['#f0b868','#2aa88a','#ffffff'],'Mở cả bộ bài!',{o:7,ch:1.1}],
+'x-moc-tinh':V=>['Va Chạm Hành Tinh','Cú đấm mang sức nặng của cả một hành tinh có vành đai.','dam','ngoisao',['#ff8a3a','#ffd08a','#2c3a6a'],'Va chạm hành tinh!',{k:5,o:3,ch:1}],
+'x-kim-giay':V=>['Giây Thứ Sáu Mươi Mốt','Bẻ thêm một giây không có trên đồng hồ, chỉ mình Kim Giây cử động được trong đó.','set','dongho',['#e0b84a','#fff4d0','#3a5a56'],'Giây thứ sáu mươi mốt!',{o:4,ch:1.8}],
+'x-suong-mai':V=>['Mùa Đông Cuối Cùng','Cả sân kết tinh thành một bông tuyết khổng lồ rồi tan ra thành nắng.','vung','tuyet',['#7ed4ea','#ffffff','#5aa8c0'],'Mùa đông cuối cùng!',{nen:'#123a4a',o:11,ch:1.5}],
+'x-kinh-lam':V=>['Vô Hạn Phản Chiếu','Hai tấm gương đối mặt nhau, một đòn hóa thành vô số đòn.','mua','lucgiac',['#9ad8ff','#3a4a9a','#ffffff'],'Vô hạn phản chiếu!',{o:13,ch:1}],
+'x-con-thoi':V=>['Lộn Trái Bầu Trời','Kéo tuột đường chỉ của không gian, lộn mặt trong của bầu trời ra ngoài.','chem','xoan',['#ff5aa8','#ffe0b0','#7a4ac8'],'Lộn trái bầu trời!',{o:4,ch:1}],
+'x-tu-trong':V=>['Nhịp Thứ Năm','Nhịp trống không ai nghe thấy, nhưng cả mặt đất đều rung theo.','dam','song',['#ffb84a','#e0563a','#fff0c8'],'Nhịp thứ năm!',{lien:1,k:4.4,o:9,ch:1}],
+'x-co-gom':V=>['Lò Nung Ngàn Năm','Bàn xoay kéo cả sân thành một chiếc bình khổng lồ, đóng nắp rồi nổi lửa.','bao','xoan',['#e88a54','#6ac8a8','#ffffff'],'Vào lò nào!',{o:3,ch:1.2}],
+'x-vuc-tham':V=>['Nơi Ánh Sáng Bỏ Cuộc','Mọi thứ rơi về một điểm: âm thanh, ánh sáng, cả lời xin tha.','vung','not',['#b8ff5a','#0a080e','#f0ffd8'],'Chìm xuống tận cùng!',{nen:'#0a1206',o:8,ch:1.4}],
+'x-chua-rong':V=>['Cánh Cửa Không Có Bên Kia','Mở cánh cửa dẫn tới nơi chưa từng tồn tại, rồi khép lại.','bien','vongxoay',['#ff6a9a','#f0e8d8','#4a1a3a'],'Mời bước qua!',{o:14,ch:1.5}]
+});
+Object.assign(KET_LIEU.B,{
+'x-tram-ca':V=>['Tắt Đèn, Hết Truyện','linhvuc','trangdem',{chu:'HẾT ĐÈN',o:3}],
+'x-bach-lac':V=>['Lá Bài Cuối','mua','hoa',{o:7,n:16,chu:'LÁ CUỐI'}],
+'x-moc-tinh':V=>['Sao Rơi Giữa Trưa','quyen','mayre',{k:12,o:3,chu:'SAO RƠI'}],
+'x-kim-giay':V=>['Hết Giờ','set','trangdem',{o:4,chu:'HẾT GIỜ'}],
+'x-suong-mai':V=>['Ngủ Đông','bang','trangdem',{o:11,chu:'NGỦ ĐÔNG'}],
+'x-kinh-lam':V=>['Vỡ Tan Tấm Gương','no','trangdem',{o:13,kinh:1,chu:'VỠ GƯƠNG'}],
+'x-con-thoi':V=>['Đường May Cuối','xe','trangdem',{o:4,chu:'CẮT CHỈ'}],
+'x-tu-trong':V=>['Tan Hội','quyen','lua',{k:14,o:9,chu:'TÙNG!'}],
+'x-co-gom':V=>['Ra Lò','hut','lua',{o:3,chu:'RA LÒ'}],
+'x-vuc-tham':V=>['Đáy','hut','trangdem',{o:8,rach:1,chu:'CHẠM ĐÁY'}],
+'x-chua-rong':V=>['Khép Cửa','xe','trangdem',{o:14,tron:1,R:3,chu:'KHÉP CỬA'}]
+});
+Object.assign(KET_LIEU.RACH,{'x-con-thoi':{},'x-chua-rong':{},'x-vuc-tham':{}});

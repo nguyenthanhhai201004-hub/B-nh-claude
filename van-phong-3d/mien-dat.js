@@ -11,7 +11,7 @@ KHU.moi=[
 {k:'rung',ten:'Rừng Đại Ngàn',o:[-146,165,-80,216],c:'#3f8a4a',nhom:['Hunter x Hunter','Attack on Titan']},
 {k:'sen',ten:'Hồ Sen',o:[-72,165,-8,216],c:'#6fc4e0',nhom:['Spy x Family','Dandadan']},
 {k:'van',ten:'Sân Vận Động',o:[0,165,68,216],c:'#d9604c',nhom:['Haikyuu!!']},
-{k:'vutru',ten:'Căn Cứ Vũ Trụ',o:[77,165,140,216],c:'#9ab0c8',nhom:['Thôn Phệ Tinh Không','Evangelion','Kaiju No. 8']}];
+{k:'vutru',ten:'Căn Cứ Vũ Trụ',o:[77,165,140,216],c:'#9ab0c8',nhom:['Thôn Phệ Tinh Không','Evangelion','Kaiju No. 8','Biệt Đội Sao Khuê (tự sáng tác)']}];
 KHU.znMoi=[[-149,-17,-74,103],[69,-17,143,103],[-149,98,143,219]];
 KHU.zn.push(...KHU.znMoi);
 /* Đường mới: đại lộ ngang, dọc nối các vùng với phố cũ */

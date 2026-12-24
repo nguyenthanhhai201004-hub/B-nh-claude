@@ -17,6 +17,7 @@ const that=(c,c2,hinh)=>({body:(t,R)=>{obi(t,R,-.02,.06,c,.02);if(c2)M(t,'mid',c
 const mu=(h,c,{k=1.05,y0=.062,y1=.29}={})=>h.add(lathe([[.268*k,y0],[.284*k,.1],[.268*k,.17],[.19*k,.255],[.001,y1]],0,PI*2,30),c,0,0,-.012,.98,1.02,1.02);
 const tim=(b,c,x,y,z,k=1,ry=0)=>{for(const s of[-1,1])b.add(U.mid,c,x+s*.022*k,y+.012*k,z,.03*k,.03*k,.016,0,ry,s*.5);b.add(U.cone,c,x,y+.006*k,z,.042*k,.07*k,.016,PI,ry)};
 const sao=(b,c,x,y,z,k=1,ry=0)=>{for(let i=0;i<5;i++){const a=i*PI*2/5;b.add(U.cone,c,x+sin(a)*.008*k,y+cos(a)*.008*k,z,.014*k,.045*k,.01,0,ry,-a)}};
+HINH.ST={mat,M,S,than,vai,goi,cui,gang,ung,that,mu,tim,sao};
 /* ---- Star Platinum (Jotaro) ---- */
 {const T1='#7d62c9',V='#e2b84a',X1='#3a8ab0',D='#2a2338';
 P('st-star',{h:1.98,hr:7.8,m:1.55,wk:1.02,skin:T1,hc:'#1c1828',hc2:'#5a4a8a',may:'#2a1f4a',...mat('#8af0ff'),toc:(q,h)=>{q.cap(1.06,1.72,-.5);gai(q,{n:30,L:.2,w:.085,up:.12,lui:.1});dai(q,.42,{n:15,w:.1,xoe:.38,song:1.2});h.add(lathe([[.282,-.02],[.292,.02],[.282,.06]],0,6.283,28),V,0,.07,-.005);h.add(U.mid,V,0,.1,.28,.05,.04,.02);for(const s of[-1,1]){S(h,'#4a3a86',[s*.14,-.02,.21],[s*.17,-.1,.19],[s*.13,-.17,.16],.016);S(h,V,[s*.27,.09,.05],[s*.33,.14,-.05],[s*.34,.22,-.18],.03)}},

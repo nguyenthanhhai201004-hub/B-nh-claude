@@ -23,3 +23,14 @@ Object.assign(LT.STAND,{
 'x-polnareff':{h:'st-chariot',n:'Silver Chariot',c:'#dfe8ff'},
 'x-johnny':{h:'st-tusk',n:'Tusk ACT 4',c:'#ff9ad0',k:1.18},
 'x-avdol':{h:'st-red',n:"Magician's Red",c:'#ff8a3a'}});
+
+/* ---- Nhân vật gốc: quân bóng của Trầm Ca và bài trời của Bạch Lạc. bong:1 = trồi lên từ vũng bóng tối ---- */
+{const c=['#ffb648','#2b8a84'];Object.assign(LT.QUAI,{
+'bd-ganh':{h:'bd-ganh',n:'Bóng Gánh',c,k:1.08,bong:1,nhip:1.7,don:Z=>[Z.chem('#ffb648',9,{n:3,R:2.2,c2:'#fff0c0',ho:3,tien:1.2}),Z.loc('#ffb648',9,{n:1,c2:'#2b8a84',ho:3})]},
+'bd-trau':{h:'bd-trau',n:'Bóng Trâu',c,k:1.3,bong:1,nhip:2.1,don:Z=>[Z.lao('#ffb648',11,{xa:4.4,day:9}),Z.dat('#ffb648',11,{R:2.8,ch:.5})]},
+'bd-co':{h:'bd-co',n:'Bóng Cò',c,k:1.15,y:.35,bong:1,nhip:1.8,don:Z=>[Z.gai('#ffcf7a',9,{c2:'#2b5d63',cao:1.2,r:.1,n:9}),Z.cau('#2b8a84',9,{n:5,xoe:.14,c2:'#ffe7a8',ho:7})]},
+'chim-lac':{thu:'chim-lac',n:'Chim Lạc',c:['#56e0c0','#f0b868'],k:.9,y:.75,p:1.25,don:['vo','lua','cau']},
+'thuong-luong':{thu:'thuong-luong',n:'Thuồng Luồng',c:['#5ac8f0','#e8fbff'],k:.92,y:.25,p:.7,don:['tia','quet','cau']},
+'ong-dung':{h:'bd-ong-dung',n:'Ông Đùng',c:['#7af0c8','#c8d86a'],k:1.85,p:.45,manh:1.08,don:Z=>[Z.dat('#7af0c8',14,{R:3.8,ch:.7}),Z.gai('#8a8f86',13,{c2:'#6f756c',cao:1.8,r:.3,n:8}),Z.roi((b,i)=>{b.add(Z.X.U.mid,'#8a8f86',0,.3,0,.42,.36,.4);b.add(Z.X.U.mid,'#6a9a58',0,.58,0,.3,.12,.3)},14,{c:'#7af0c8',cao:6,R:1.9})]}});
+LT.STAND['x-tram-ca']={h:'bd-ganh',n:'Bóng Gánh',c:'#ffb648',k:1.05,y:0,x:.85,z:-.75,day:1.2};
+LT.STAND['x-co-gom']={h:'bd-ban-xoay',n:'Bàn Xoay',c:'#6ac8a8',k:1.02,y:.28,x:.95,z:-.7,day:1.4}}
