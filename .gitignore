@@ -1,0 +1,12 @@
+# Không đưa file khách hàng lên GitHub
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+*.xml
+*.zip
+*.jpg
+*.jpeg
+*.png
+du-lieu/
