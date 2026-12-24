@@ -2,7 +2,7 @@
 const makeCast=(()=>{const{T,U,Bag,tex}=G3;
 const ramp=new T.DataTexture(new Uint8Array([168,206,238,255].flatMap(v=>[v,v,v,255])),4,1);ramp.magFilter=ramp.minFilter=T.LinearFilter;ramp.needsUpdate=true;
 const skinM=new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide});skinM.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <output_fragment>','float rim=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.2);outgoingLight+=rim*.2*diffuseColor.rgb*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse+.15);\n#include <output_fragment>')};const ink=new T.MeshBasicMaterial({color:'#3a2430',side:T.BackSide});
-ink.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0052;')};
+ink.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0052;')};[skinM,ink].forEach(m=>DOHOA.CL.add(m));
 const HX=.25,HY=.262,HZ=.24;
 const warp=(g,k=1)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<0){const t=Math.pow(-y,2.4);x*=1-.2*t-.05*Math.sin(Math.PI*-y);z*=1-.1*t}else x*=1+.03*y;p.setXYZ(i,x*HX*k,y*HY*k*(y<0?.93:1),z*HZ*k)}g.computeVertexNormals();return g};
 const headG=warp(new T.SphereGeometry(1,28,20));
@@ -132,7 +132,7 @@ const cast=L0=>L0.map(a=>{const kl=K.LOOK[a.look];if(kl)return K.build(a,kl,addP
   const off=(b,y,z)=>b.l.forEach(e=>e[1].premultiply(new T.Matrix4().makeTranslation(0,-y,-z)));if(HB.l.length){off(HB,.03,0);mesh(HB,hem)}if(CB.l.length){off(CB,.41,-.03);mesh(CB,cap)}
   const neck=j(torso,0,.44,0),head=j(neck,0,.215,.012),tail=j(head,0,.12,-.04);head.scale.setScalar(.86);
   part(head,h=>{h.tail=TB;h.add(headG,S0,0,0,0,1,1,1,0,0,0,'#ffd2b4');[-1,1].forEach(s=>{h.add(U.mid,S0,s*.243,-.035,-.005,.026,.045,.036,0,s*.3,0);h.add(U.mid,'#f0b090',s*.254,-.035,.006,.012,.026,.02,0,s*.3,0)});h.add(U.mid,S0,0,-.075,.236,.011,.012,.014);h.L=()=>{};L.head(h)});if(TB.l.length){off(TB,.12,-.04);mesh(TB,tail)}
-  const anh=DOHOA.matMat((c,e)=>drawFace(c,L,e),W),faceM=e=>anh.m(e),fm=new T.Mesh(faceG,anh.dau());anh.gan(fm);fm.raycast=()=>{};fm.renderOrder=1;head.add(fm);
+  const anh=DOHOA.matMat((c,e)=>drawFace(c,L,e),W,L.skin,L.mask),faceM=e=>anh.m(e),fm=new T.Mesh(faceG,anh.dau());anh.gan(fm);fm.raycast=()=>{};fm.renderOrder=1;head.add(fm);
   const arm=[-1,1].map(s=>{const u=j(torso,s*(f?.135:.15),.325,0);part(u,b=>b.add(limb(f?.042:.05,f?.035:.041,.165),L.sleeve||top));const e=j(u,0,-.17,0);part(e,b=>{const c=L.hand||S0;b.add(limb(f?.034:.04,f?.027:.032,.14),L.fore||L.sleeve||top);b.add(U.mid,c,0,-.185,.004,.031,.034,.022);for(let i=0;i<4;i++)b.add(limb(.0095,.0085,.034+(i%3?.006:0),5,2),c,-.021+i*.014,-.208,.004,1,1,1,-.35);b.add(limb(.011,.009,.028,5,2),c,-s*.03,-.178,.014,1,1,1,-.5,0,-s*.55)});return[u,e]});
   const leg=[-1,1].map(s=>{const u=j(hip,s*.066,-.02,0);part(u,b=>b.add(limb(f?.063:.067,f?.046:.053,.265),L.pants));const e=j(u,0,-.275,0);part(e,b=>{b.add(limb(f?.045:.052,f?.032:.038,.255),L.shin||L.pants)});const n=j(e,0,-.265,0);part(n,b=>{b.add(U.mid,L.shoe,0,-.012,-.012,.041,.042,.05);b.add(U.mid,L.shoe,0,-.026,.052,.043,.032,.07);b.add(U.mid,'#f4ece0',0,-.05,.028,.046,.012,.098)});return[u,e,n]});
   /* khăn len mùa đông */

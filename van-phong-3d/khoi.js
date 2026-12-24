@@ -3,7 +3,7 @@ const KHOI=C=>{const{T,U,Bag,tex,Hair,lock,limb,lathe}=C;
 const S0='#f0c3a0',S1='#c98a6c';
 /* ---- Vật liệu: bóng cứng ba nấc, gạch nét ở vùng tối ---- */
 const ramp=new T.DataTexture(new Uint8Array([104,104,196,255].flatMap(v=>[v,v,v,255])),4,1);ramp.magFilter=ramp.minFilter=T.NearestFilter;ramp.needsUpdate=true;
-const mat=new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide});
+const mat=new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide});DOHOA.CL.add(mat);
 mat.onBeforeCompile=s=>{s.vertexShader='varying vec3 vOb;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');s.fragmentShader='varying vec3 vOb;\n'+s.fragmentShader.replace('#include <output_fragment>',`
  #if NUM_DIR_LIGHTS > 0
  float nl=dot(normal,directionalLights[0].direction);float w=fwidth(vOb.y)*70.;float f=1.-smoothstep(.35,1.2,w*3.);
@@ -12,7 +12,7 @@ mat.onBeforeCompile=s=>{s.vertexShader='varying vec3 vOb;\n'+s.vertexShader.repl
  #endif
  float rim=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),4.);outgoingLight+=rim*.16*diffuseColor.rgb*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse);
  #include <output_fragment>`)};
-const ink=new T.MeshBasicMaterial({color:'#17101a',side:T.BackSide});ink.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0062;')};ink.userData.w=.0062;const inkH=new T.MeshBasicMaterial({color:'#17101a',side:T.BackSide});inkH.userData.w=.0105;inkH.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0105;')};inkH.customProgramCacheKey=()=>'inkH';
+const ink=new T.MeshBasicMaterial({color:'#17101a',side:T.BackSide});ink.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0062;')};ink.userData.w=.0062;const inkH=new T.MeshBasicMaterial({color:'#17101a',side:T.BackSide});inkH.userData.w=.0105;inkH.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.0105;')};inkH.customProgramCacheKey=()=>'inkH';[ink,inkH].forEach(m=>DOHOA.CL.add(m));
 /* ---- Khối cơ bản ---- */
 const sp=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e);
 // tiết diện: [y, rộng, dày trước, dày sau, lệch z, lệch x]; mở: bỏ một khoảng góc phía trước
@@ -128,7 +128,7 @@ const build=(a,L,addProps)=>{const F=L.fem?1:0,sk=F?.9:1,g=new T.Group(),body=ne
  const off=(b,y,z)=>b.l.forEach(e=>e[1].premultiply(new T.Matrix4().makeTranslation(0,-y,-z)));if(HB.l.length){off(HB,HP,0);mesh(HB,hem)}
  const hs=F?.5:.485,neck=j(torso,0,F?.548:.552,.004),head=j(neck,0,.052+.262*hs,.022),tail=j(head,0,.06,-.06);head.scale.setScalar(hs);
  part(head,h=>{h.tail=TB;h.add(headG[F],sc);h.add(noseG[F],sc);[-1,1].forEach(s=>{el(h,sc,s*.208,-.02,-.02,.026,.056,.04,0,s*.35);el(h,S1,s*.224,-.02,-.012,.01,.03,.02,0,s*.35)});h.push(0,-.012,-.006,0,L.hv||1.08);L.head(h);h.pop()},inkH);if(TB.l.length){off(TB,.06,-.06);mesh(TB,tail,inkH)}
- const anh=DOHOA.matMat((c,e)=>face(c,L,e),W),faceM=e=>anh.m(e),fm=new T.Mesh(faceG[F],anh.dau());anh.gan(fm);fm.raycast=()=>{};fm.renderOrder=1;head.add(fm);
+ const anh=DOHOA.matMat((c,e)=>face(c,L,e),W,L.skin,L.mask),faceM=e=>anh.m(e),fm=new T.Mesh(faceG[F],anh.dau());anh.gan(fm);fm.raycast=()=>{};fm.renderOrder=1;head.add(fm);
  const UL=F?.265:.29,arm=[-1,1].map(s=>{const u=j(torso,s*(F?.16:.232),F?.44:.432,-.004);part(u,b=>{const c=L.sleeve;b.add(armU(F),c);if(!F){el(b,c,s*-.004,-.012,0,.082,.098,.086,0,0,s*.22);el(b,c,0,-.13,.03,.05,.085,.046);el(b,c,0,-.12,-.034,.044,.085,.038)}if(L.puff)el(b,L.puff,0,-.03,0,.078,.075,.078);if(L.band)b.add(loft([[-.2,.07,.076],[-.235,.066,.072]],{n:16}),L.band)});const e=j(u,0,-UL,0);part(e,b=>{b.add(armF(F),L.fore);if(!F)el(b,L.fore,s*.012,-.06,.004,.054,.075,.05);if(L.cuff)b.add(loft([[-.2,.056,.054],[-.21,.066,.064],[-.27,.07,.066],[-.275,.05,.048]],{n:16}),L.cuff);if(L.fore2)L.fore2(b,s);hand(b,L.hand||L.glove||sc,s,F,L.fing)});return[u,e]});
  const LR=1.6364,leg=[-1,1].map(s=>{const u=j(hip,s*(F?.078:.094),-.02*LR,0);part(u,b=>b.add(pantU(L.pw||0,F),L.pants));const e=j(u,0,-.275*LR,0);part(e,b=>{b.add(pantL(L.pw||0,F),L.boot||(F&&L.boot===0?sc:L.pants));if(L.boot)b.add(loft([[-.0,.062,.068],[-.02,.066,.072],[-.03,.06,.066]],{n:16}),L.boot);if(L.knee){b.add(U.pil,L.knee,0,.01,.082+(L.pw||0),.055,.06,.024)}});const n=j(e,0,-.265*LR,0);part(n,b=>shoe(b,L.shoe,F?'#1c1418':'#2a2022',F?.78:1));return[u,e,n]});
  const scarf=part(torso,b=>{const c=['#d8463c','#3f7ac4','#f0b83a','#4a9a6a','#a86ac4'][a.id.length%5];b.add(new T.TorusGeometry(F?.078:.105,.036,8,22),c,0,.56,.005,1.08,1,1,Math.PI/2+.14);b.add(U.pil,c,.07,.42,F?.13:.165,.042,.13,.014)});scarf.visible=false;
