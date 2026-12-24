@@ -103,4 +103,7 @@ const S={},Z=THEM_KHUON({...X,G,GE,tr,buf,hoi,luot,xa,ban,cau,dia,bong,vet,hoiS,
 const DC={};if(typeof DANG_M!=='undefined')for(const k in DANG_M){const q=DANG_M[k],c=q.c?q.c(Z):{};DC[k]={...c,goc:q.goc}}
 /* Tuyệt kỹ của người mang Stand: Stand cùng ra tay */
 for(const k in LT.STAND){const d=TK[k];if(!d||!LT.STAND[k].h)continue;const c=LT.STAND[k];d[3][0][2]={...d[3][0][2],.13:a=>{const z=Z.lien(c.c,.01,{n:40,k:1.4});LT.ra(a,c.h,{dur:2.4,pose:'lien',ev:z[0][2]},{l:'danh',r:3})}}}
-LT.noi(Z.X,Z);return{N,V,S,TK,DC}};
+LT.noi(Z.X,Z);
+/* Kỹ năng 4 riêng từng người (chieu-rieng.js) */
+const MAU4=['#ff6a5a','#ffb04a','#ffd86a','#7ad06a','#4ac8b0','#5ab0ff','#7a7aff','#b88aff','#ff8ac0','#c8d0e0'],R4=ds=>CHIEU_RIENG(Z,ds,(k,h)=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[2]||MAU4[h%10],k=>{let g=0,n=0;for(const i of[0,1]){const o=N[k]&&N[k][i];if(o&&o[4].l==='danh'){n++;g+=o[4].r}}return n&&g/n<4.7?1:0},k=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[0]||'');
+return{N,V,S,TK,DC,R4}};

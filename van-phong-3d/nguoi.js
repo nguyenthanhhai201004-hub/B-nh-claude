@@ -15,6 +15,12 @@ s.fragmentShader='varying float vLo;varying vec3 vP;uniform vec3 uTroi,uNang;\nf
   if(lo==6.||lo==7.)m*=smoothstep(.135,.105,length(vP.xz));if(lo==8.){float q=a*7.+sin(vP.y*4.)*.4,w=fwidth(q);l=(1.-smoothstep(0.,.16+w,abs(fract(q*.5)-.5)))*(1.-smoothstep(.3,.9,w));m=smoothstep(-.02,-.3,vP.y)*.8;}
   outgoingLight*=1.-l*m*.3*smoothstep(.0,.05,g+.02);}
  }
+ {vec3 L0=directionalLights[0].direction,V0=normalize(vViewPosition);float nl=dot(normal,L0),lo=floor(vLo+.5),nh=max(dot(normal,normalize(L0+V0)),0.),nv=clamp(dot(normal,V0),0.,1.);vec3 c=diffuseColor.rgb;
+ /* da: viền sáng tối ửng hồng và chút bóng; tóc: dải bóng thứ hai; vải: ánh mượt ở mép; đồ cứng: đốm sáng gọn */
+ if(lo==1.){outgoingLight+=c*vec3(.2,.045,.02)*smoothstep(.2,.0,abs(nl-.07))*uNang;outgoingLight+=smoothstep(.86,.97,pow(nh,14.))*.055*uNang;}
+ else if(lo==2.){outgoingLight+=smoothstep(.55,.85,pow(nh,22.))*(c*.35+.05)*uNang;}
+ else if(lo>2.&&lo<9.){outgoingLight+=pow(1.-nv,2.2)*c*.16*uNang*smoothstep(-.2,.4,nl);}
+ else if(lo==0.){float d=smoothstep(.5,.72,pow(nh,34.));outgoingLight+=d*(c*.5+.09)*uNang;}}
  #endif
  if(floor(vLo+.5)==9.)outgoingLight=diffuseColor.rgb*1.35+.05; /* 9: phần tự phát sáng */
  float rim=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.2);outgoingLight+=rim*.2*(diffuseColor.rgb*.75+.25)*mix(uTroi,uNang,.35)*(.55+.45*normal.y);
