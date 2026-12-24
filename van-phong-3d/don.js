@@ -49,6 +49,9 @@ const K={
  chi:{t:.44,h:.2,dm:4.8,day:1.8,k:'phep',S:{B:-0.3,Ra:-2.3,Re:-1.9,tw:-.35,hx:-.1},H:{B:1.55,Ra:-1.6,Re:0,tw:.3,La:.3,Le:-1.2,l:.06}}};
 /* Đòn khi đang ở trên không */
 K.kdam={...K.bua,nhay:0,t:.42,h:.18,buoc:.3};K.kkiem={...K.bobay,nhay:0,t:.48,h:.22,buoc:.35};K.kda={...K.dabay,nhay:0,t:.44,h:.17,buoc:.6};
+/* Mỗi đòn đánh vào đâu: đầu, bụng, chân, cằm (hất lên), ngang (quật sang bên), cúi (bổ xuống) */
+const VAO={jab:'dau',thang:'dau',moc:'ngang',mocduoi:'cam',cui:'ngang',bua:'cui',chuong:'bung',xoaydam:'ngang',vuot:'ngang',tat:'ngang',vai:'bung',hong:'bung',dap:'chan',datruoc:'bung',dangang:'bung',davong:'ngang',xoayda:'ngang',dacao:'cui',dathap:'chan',goi:'bung',dabay:'dau',haichan:'bung',londa:'cam',truotda:'chan',chongda:'dau',k1:'ngang',k2:'ngang',bo:'cui',bobay:'cui',hat:'cam',xoc:'bung',xoaychem:'ngang',rut:'ngang',song:'cui',ban:'bung',vay:'dau',nem:'dau',haitay:'bung',xoayphep:'bung',cao:'cam',la:'ngang',chi:'bung',kdam:'cui',kkiem:'cui',kda:'dau'};
+for(const n in K)K[n].v=VAO[n];
 const DAO={La:'Ra',Ra:'La',Le:'Re',Re:'Le',Lt:'Rt',Rt:'Lt',Lk:'Rk',Rk:'Lk',fL:'fR',fR:'fL',Lz:'-Rz',Rz:'-Lz',xL:'-xR',xR:'-xL',tw:'-tw',r:'-r',hy:'-hy',hz:'-hz',lan:'-lan'},dao=o=>{const r={};for(const k in o){const m=DAO[k]||k;if(m[0]==='-')r[m.slice(1)]=-o[k];else r[m]=o[k]}return r};
 for(const n of Object.keys(K)){const x=K[n];x.n=n;K['-'+n]={...x,n:'-'+n,m:1,S:dao(x.S),H:dao(x.H),F:x.F&&dao(x.F),xo:x.xo&&x.xo.map(v=>-v),ng:-(x.ng||0)}}
 /* ---- Thế thủ ---- */
@@ -94,6 +97,29 @@ const ne=(kn,p,v,sn,le,t)=>{const e=sm(v),h=4*v*(1-v),s=le?1:-1,g=sm(cl(v/.28))*
  case'vap':{const w=sin(v*PI*5);p.l=.85*g;p.hip=HS-.12*g;p.La=(-1.5+w)*g;p.Ra=(-1.5-w)*g;p.Lz=-.7*g;p.Rz=.7*g;p.fL=[.25*g*Math.max(0,w),.08*g];p.fR=[.25*g*Math.max(0,-w),.08*g];p.r=.2*w*g;f='ngac';break}
  case'lui':p.jump=.28*h;p.l=.2*h;p.hip=HS-.1*(1-h);p.fL=[.2*h,.1*h];p.fR=[.06*h,.14*h];p.La=-1.2;p.Ra=-1;p.Le=p.Re=-1.6;break;
  default:p.l=-.82*g;p.r=.34*s*g;p.tw=.3*s*g;p.hx=.3*g;p.hip=HS-.17*g;p.fL=[.2*g,0];p.fR=[-.18*g,0];p.La=.35*g;p.Ra=.35*g;p.Lz=-.7*g;p.Rz=.7*g;p.Le=p.Re=-.35;f='ngac'}return f};
+/* ---- Trúng đòn: giật nhanh theo đúng chỗ bị đánh rồi loạng choạng lấy lại thăng bằng ---- */
+const trung=(p,u,lau,tv,b,nang)=>{const vao=1-Math.exp(-u*42),ra=1-sm(cl((u-.08)/Math.max(.12,lau-.08))),g=vao*ra*(nang?1.12:.86),w=sin(u*24)*Math.exp(-u*8)*.16*(nang?1.3:.8),X=(n,v)=>p[n]=mix(p[n]||0,v,Math.min(1,g));p.k=34;const buoc=Math.min(1,u/.16);
+ /* chân bước lùi giữ thăng bằng */p.fL=[mix(p.fL[0],.02,g),.07*sin(PI*buoc)*g];p.fR=[mix(p.fR[0],-.3-(nang?.08:0),g),.05*sin(PI*cl((u-.1)/.16))*ra];
+ switch(tv){
+ case'bung':X('l',.72+w);X('hx',.42);X('La',-.62);X('Ra',-.7);X('Le',-1.75);X('Re',-1.75);X('Lz',.42);X('Rz',-.42);X('tw',.12*b);p.hip-=.11*g;break;
+ case'ngang':X('tw',1.02*b+w);X('hy',.85*b);X('r',.34*b);X('hz',.3*b);X('l',.1);X(b>0?'La':'Ra',-1.1);X(b>0?'Ra':'La',.55);X('Lz',-.75);X('Rz',.75);X('Le',-.55);X('Re',-.55);p.hip-=.06*g;break;
+ case'cam':X('l',-.52+w);X('hx',-.95);X('La',-.35);X('Ra',-.35);X('Lz',-1.05);X('Rz',1.05);X('Le',-.4);X('Re',-.4);p.hip+=.012*g;p.jump=(p.jump||0)+.09*sin(PI*cl(u/.2));break;
+ case'chan':X('l',.42);X('r',.42*b);X('hx',-.1);X('La',-.5);X('Ra',-.3);X('Lz',-.7);X('Rz',.7);p.hip-=.2*g;p.fL=[.2*g,.16*g];p.fR=[-.1,0];break;
+ case'cui':X('l',.95+w);X('hx',.5);X('La',-.9);X('Ra',-.9);X('Le',-.7);X('Re',-.7);X('Lz',-.35);X('Rz',.35);X('tw',.2*b);p.hip-=.2*g;break;
+ default:X('l',-.34+w);X('hx',-.78);X('hy',.35*b);X('hz',.24*b);X('tw',.34*b);X('La',-.55);X('Ra',-.45);X('Le',-.9);X('Re',-.9);X('Lz',-.6);X('Rz',.6);p.hip-=.04*g}return'ngac'};
+/* ---- Ngã: thân xoay theo góc vật lý, tay chân văng theo đà; nằm rồi đứng dậy theo từng kiểu ---- */
+const nga=(p,d,ph,t)=>{const G=d.goc||0,A=Math.abs(G),dir=d.dir||-1,hN=.135*ph,q=d.bien||0,b=d.ben||1,co=(n,v,k)=>p[n]=mix(p[n]||0,v,k);p.k=40;p.bx=0;p.l=0;p.tw=0;p.r=0;p.hy=0;p.jump=d.y;p.fL=null;p.fR=null;
+ const nam=()=>{if(dir<0){p.La=-1.15-.5*q;p.Ra=-.5+.6*q;p.Lz=-1.05;p.Rz=1.0;p.Le=-.35;p.Re=-.9*q;p.Lt=-.12-.75*q;p.Lk=.2+1.25*q;p.Rt=-.08;p.Rk=.18;p.hx=.1;p.hy=.5*b}else{p.La=-2.75;p.Ra=-1.1-1.2*q;p.Lz=-.35;p.Rz=.6;p.Le=-.75;p.Re=-1.1;p.Lt=.06;p.Lk=.12+.5*q;p.Rt=.1;p.Rk=.1;p.hx=-.2;p.hy=.95*b}};
+ if(!(d.nam>0)){/* đang rơi */const pr=cl(d.tt/(d.T||.3)),bay=d.y>.02,s=sin(t*17+q*6),c=cos(t*14+q*4);p.lat=G;nam();if(d.treo===2){/* lăn trên đất */p.hip=(.25+.03*cos(G*2))*ph;p.l=dir>0?1:.55;p.hx=.6;p.La=p.Ra=-1.3;p.Le=p.Re=-1.6;p.Lz=.1;p.Rz=-.1;p.Lt=-1.5;p.Rt=-1.2;p.Lk=1.9;p.Rk=1.6;return'ngac'}
+  if(d.treo){p.hip=mix(HS,.17*ph,sm(pr));const v=d.vy>0?1:.45;p.l=dir<0?-.35*v+.2*(1-v):.5;p.hx=dir<0?.35:-.2;p.La=-1.5*v-.6+s*.22;p.Ra=-1.2*v-.4+c*.25;p.Lz=-.85+c*.15;p.Rz=.85+s*.15;p.Le=-.5+s*.2;p.Re=-.6+c*.2;p.Lt=-.85*v-.1+c*.2;p.Rt=-.45*v+s*.22;p.Lk=.75+s*.25;p.Rk=.5+c*.25;p.tw=.3*b*v}
+  else{/* đổ người: gót chân làm trụ */const k=cl(A/1.57);p.hip=Math.max(hN,HS*cos(Math.min(1.5,A))+.03);p.l=dir<0?-.18+.5*k:.35;p.hx=dir<0?.55*k:-.3*k;p.La=mix(-.8,dir<0?.55:-2.1,k);p.Ra=mix(-.5,dir<0?.5:-1.9,k);p.Lz=-.8;p.Rz=.8;p.Le=p.Re=-.55;p.Lt=dir<0?-.35*k:.1;p.Lk=.55*sin(PI*k)+.1;p.Rt=dir<0?-.75*k:.05;p.Rk=.9*sin(PI*k)+.1}return'ngac'}
+ const N=d.nam,dap=Math.exp(-N*9)*sin(N*26)*(d.manh>12?1:.55);nam();p.lat=dir*1.571;p.hip=hN+Math.max(0,Math.exp(-N*11)*sin(Math.min(PI,N*20))*.07*ph);p.l+=(dir<0?.32:-.2)*Math.abs(dap);p.hx+=.5*dap;p.Lt-=.55*Math.abs(dap);p.Rt-=.4*Math.abs(dap);p.Lk+=.5*Math.abs(dap);p.La-=.35*dap;p.Ra+=.3*dap;
+ const v=d.hp>0?cl((N-d.lau)/(d.dau||.62)):0;if(v<=0)return N<.35?'ngac':'met';
+ if(d.kd===2&&dir<0){/* bật dậy: co chân ra sau rồi vung cả người lên */const a=sm(cl(v/.3)),h=sm(cl((v-.3)/.36)),z=sm(cl((v-.72)/.28));p.lat=dir*1.571-.5*a+(1.571+.5)*h*1.0+(dir*0);p.lat=mix(-1.571-.5*a,0,h);p.hip=mix(hN+.12*a*ph,HS-.2*(1-z),h);p.jump=.42*sin(PI*cl((v-.28)/.44));const L1=mix(-.2,-2.35,a);p.Lt=mix(L1,-.55*(1-z),h);p.Rt=mix(L1+.1,-.35*(1-z),h);p.Lk=mix(mix(.2,.9,a),1*(1-z),h);p.Rk=mix(mix(.2,.7,a),.8*(1-z),h);p.l=mix(.55*a,.45*(1-z),h);p.La=mix(-2.6*a-.3,-.9,h);p.Ra=mix(-2.6*a-.3,-.7,h);p.Lz=-.4*(1-z);p.Rz=.4*(1-z);p.Le=p.Re=-1;if(z>.05){p.fL=[.16,0];p.fR=[-.16,0]}return'tap'}
+ if(dir<0){/* gập người ngồi dậy, chống tay, rồi đứng */const a=sm(cl(v/.42)),h=sm(cl((v-.36)/.64));p.lat=mix(-1.571,-.12,a)*(1-h);p.hip=mix(mix(hN,.2,a),HS,h);p.l=mix(.9*a,0,h)+.15*sin(PI*v);p.hx=mix(.3,0,h);p.La=mix(.75*a,-.6*sin(PI*h),h);p.Ra=mix(.4,-.4,h);p.Lz=mix(-.55,-.13,h);p.Rz=mix(.45,.13,h);p.Le=mix(-.2,-.7*sin(PI*h)-.16,h);p.Re=-.5;if(a>.75){p.fL=[mix(.27,.12,h),0];p.fR=[mix(.1,-.1,h),0]}else{p.Lt=mix(-.3,-1.5,a);p.Lk=mix(.4,1.9,a);p.Rt=mix(-.1,-1.2,a);p.Rk=mix(.2,1.7,a)}return'met'}
+ /* nằm sấp: chống hai tay, co gối, đứng lên */const a=sm(cl(v/.4)),h=sm(cl((v-.38)/.62));p.lat=mix(1.571,.75,a)*(1-h);p.hip=mix(mix(hN,.3,a),HS,h);p.l=mix(-.35*a,.5*(1-h),h);p.hx=mix(-.5*a,0,h);p.La=p.Ra=mix(mix(-1.8,-1.5,a),-.5*(1-h),h);p.Le=p.Re=mix(mix(-1.4,-.15,a),-.6,h);p.Lz=-.15;p.Rz=.15;p.hy=0;if(h>.12){p.fL=[mix(.2,.12,h),0];p.fR=[mix(-.28,-.1,h),0]}else{p.Lt=-1.35*a;p.Lk=1.9*a+.1;p.Rt=.1-.5*a;p.Rk=.2+1.1*a}return'met'};
+/* ---- Đập lưng vào tường ---- */
+const tuong=(p,u,lau,b)=>{const k=cl(u/lau),d=Math.exp(-u*10),r2=sm(cl((k-.55)/.45));p.k=36;p.l=-.14*(1-r2)+.35*r2;p.hx=-.5*d+.3*r2;p.hy=.3*b*d;p.La=-.25-.3*d;p.Ra=-.15-.35*d;p.Lz=-1.25*(1-r2)-.3*r2;p.Rz=1.2*(1-r2)+.3*r2;p.Le=p.Re=-.5;p.hip=HS-.03-.12*r2;p.fL=[.1,.05*(1-r2)];p.fR=[-.02,.09*(1-r2)];p.jump=(p.jump||0)+.14*(1-sm(k));return'ngac'};
 /* ---- Tính cách: hung hăng, hay né, hay đỡ, hay lao vào, độ dài chuỗi, hay vờn quanh ---- */
 const TC={xong:{hung:1,ne:.75,do:.5,lao:.8,nhip:.94,von:.15},lanh:{hung:.72,ne:1.25,do:.5,lao:.5,nhip:.84,von:.55},phan:{hung:.6,ne:1.35,do:1.2,lao:.38,nhip:.88,von:.7},chac:{hung:.8,ne:.7,do:1.4,lao:.5,nhip:.88,von:.3},nhanh:{hung:.92,ne:1.3,do:.3,lao:.95,nhip:.8,von:.45},xa:{hung:.8,ne:1.05,do:.7,lao:.2,nhip:.8,von:.6}};
 /* the: thế thủ, don: chuỗi áp sát, xa: chuỗi tầm xa, lao: đòn lao vào, ne: [lùi, tới, ngang, sát] */
@@ -151,4 +177,4 @@ const dung=(x,p,u)=>{const w=sm(cl(u/(x.h*.56))),b=1-(1-cl((u-x.h*.5)/(x.h*.5)))
  p.hip=hip;if(x.xo){const[h,e]=x.xo;p.spin=u<x.h?h*sm(cl(u/x.h)):mix(h,e,sm(cl((u-x.h-.04)/(x.t-x.h-.04))))}if(x.lon)p.lat+=x.lon*sm(cl((u-x.h*.55)/(x.t*.8-x.h*.55)));if(x.nhay)p.jump=(p.jump||0)*(1-w)+x.nhay*sin(PI*cl(u/x.t));p.k=33};
 /* Góc lưỡi trong lúc tung chiêu, theo tên dáng */
 const luoi=(n,u,t)=>{const k=(a,b)=>sm(cl((u-a)/(b-a)));switch(n){case'chem':case'gio':{const w=n==='gio'?.4:.35;return mix(mix(mix(.7,n==='gio'?0:-1.1,k(.02,w*.7)),1.5,k(w,w+.05)),n==='gio'?1.62:2.3,k(w+.05,w+.14))}case'bo':return mix(mix(.7,-1.1,k(.05,.3)),2.2,k(.4,.5));case'xoc':return mix(1.4,1.56,k(.26,.34));case'song':return 1.35+sin(t*24)*.95;case'dam':case'dam2':case'cau':case'nhin':case'kame':return mix(.6,1.5,k(.3,.45));case'chap':return mix(.4,2.5,k(.3,.42));case'phep':case'bai':return.05;case'gong':return mix(2.4,.2,k(.38,.46));case'do':return.05;default:return.8}};
-return{K,TH,NE,ne,N,dung,luoi,tinh:k=>TC[k],cua:k=>N[k]||N.truong}};
+return{K,TH,NE,ne,N,trung,nga,tuong,dung,luoi,tinh:k=>TC[k],cua:k=>N[k]||N.truong}};
