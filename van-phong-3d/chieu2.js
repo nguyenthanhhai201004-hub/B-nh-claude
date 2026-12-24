@@ -97,4 +97,6 @@ const V={truong:{r:3,h:[[.43,tr2(2.2,2.4,42,{day:12,nay:1.4,ph:0})]]},'kiem-soat
 for(const k of['k-quy-co','k-khan-sung'])V[k]={r:7,h:[[.5,tia(5,1.4,17,{day:2})],[.62,tia(7.5,1.5,17,{day:8,nay:1})]]};
 const LI={r:2,h:[...[.2,.35,.5,.65,.8].map(u=>[u,tr2(1.1,1.4,5,{day:.6,ph:0})]),[.93,tr2(1.7,2,14,{day:9,nay:1,ph:0})]]},DM={r:3,h:[[.43,tr2(2.2,2.3,38,{day:11,nay:1.2,ph:0})]]};
 ['k-ao-dai','k-ao-lam','k-khan-soc','k-mu-ca-ro'].forEach(k=>V[k]=k==='k-ao-lam'?DM:LI);
-return{N,V}};
+/* Nhân vật thêm: dựng ba chiêu từ sổ NV */
+const S={};if(typeof NV!=='undefined'){const Z=THEM_KHUON({...X,G,GE,tr,buf,hoi,luot,xa,ban,cau,dia,bong,vet,hoiS,phanTan,am});for(const k in NV){const l=NV[k].c&&NV[k].c(Z);if(!l)continue;N[k]=[0,1].map(i=>{const[t,d,h,z]=l[i];return[t,d,h,z[0],z[1]]});if(NV[k].sua)continue;const[t,d,h,[z,ai]]=l[2],{l:_,g:_2,...q}=ai;S[k]=[t,d,h,z];V[k]={...q,hn:[[.55,{k:'tia',L:q.r+.6,w:1.5,dm:20,day:5,ph:1}]]}}}
+return{N,V,S}};

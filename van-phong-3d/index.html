@@ -37,7 +37,7 @@ body.full{grid-template-columns:minmax(0,1fr)}body.full #panel{display:none}
 #tags .bh{background:#b8452fe6}#tags .say{background:#fff;color:#231f1f;box-shadow:0 2px 8px #0003}
 #tags button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}#tags .busy{background:#ffd873;color:#231f1f}
 nav{padding:12px 18px 0;border-bottom:1px solid var(--line)}.dep{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:10px}.dep button{border:0;background:none;min-height:40px}#d-kt[aria-pressed=true]{background:#1f6668;color:#fff}#d-bh[aria-pressed=true]{background:#b8452f;color:#fff}
-#list{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}#list button{flex:none;min-height:38px;padding:4px 12px;font-size:14px;font-weight:500;border-radius:19px}#list button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#list .busy{background:#ffd873;color:#231f1f;border-color:#ffd873}
+#list{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}#list button{flex:none;min-height:38px;padding:4px 12px;font-size:14px;font-weight:500;border-radius:19px}#list button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#list small{display:block;font-size:11px;font-weight:400;line-height:1.2;opacity:.75}#list button{line-height:1.2}#list .busy{background:#ffd873;color:#231f1f;border-color:#ffd873}
 #lk,#lk4{display:flex;align-items:center;gap:8px;margin-top:8px!important}#lk select,#lk4 select{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:4px 8px}#mood{margin-top:8px}#act{font-weight:600;color:var(--ink)!important;margin:0 0 4px!important}.bars{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}.bars i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bars b{display:block;height:100%;border-radius:4px;background:#e0607e;transition:width .4s}.bars #mn{background:#e09a2e}#th{font-size:13px!important;margin:4px 0 0!important}.bars #me{background:#3f9a7a}#mt{min-width:66px}
 .mb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mb button{min-height:36px;padding:3px 12px;font-size:14px;font-weight:500}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -93,6 +93,8 @@ nav{padding:6px 14px 0;display:flex;gap:8px;align-items:center}.dep{flex:none}.d
 <div class="row"><label>Đính kèm<input id="f" type="file" accept=".xlsx,.xls,.csv,.txt"></label><button type="button" id="cp">Chép lệnh</button><button class="go" id="go">Giao việc</button></div>
 <p id="note" role="status"></p><button type="button" class="cp" id="off" hidden>Ngắt và xóa khóa</button></form></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="them-ten.js"></script>
+<script src="nv-1.js"></script>
 <script src="am.js"></script>
 <script src="noi.js"></script>
 <script src="doi.js"></script>
@@ -100,9 +102,12 @@ nav{padding:6px 14px 0;display:flex;gap:8px;align-items:center}.dep{flex:none}.d
 <script src="canh.js"></script>
 <script src="do-hoa.js"></script>
 <script src="khoi.js"></script>
+<script src="them-hinh.js"></script>
+<script src="hinh-1.js"></script>
 <script src="nguoi.js"></script>
 <script src="nhan-vat.js"></script>
 <script src="hieu-ung.js"></script>
+<script src="them-chieu.js"></script>
 <script src="chieu2.js"></script>
 <script src="chieu.js"></script>
 <script src="san.js"></script>
@@ -161,20 +166,20 @@ function draw(){const a=by[S.sel],log=$('log');log.replaceChildren(...chat(a.id)
   if(!chat(a.id).length){const e=document.createElement('div');e.id='ex';e.append('Thử giao một việc mẫu:');a.ex.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{$('q').value=S.draft[a.id]=x;$('q').focus()};e.append(b)});log.append(e)}
   log.scrollTop=chat(a.id).length?log.scrollHeight:0}
 const LEAD=b=>A.find(a=>a.b===b&&a.truong),CHK=b=>A.find(a=>a.b===b&&a.soat);
-let dep='';function roster(){const a=by[S.sel];if(dep!==a.b){dep=a.b;$('list').replaceChildren(...A.filter(x=>x.b===dep).map(x=>{const b=document.createElement('button');b.type='button';b.id='r-'+x.id;b.textContent=x.n;b.onclick=()=>pick(x.id);b.classList.toggle('busy',!!x.busy);return b}));for(const d of['kt','bh'])$('d-'+d).setAttribute('aria-pressed',d===dep)}
-  for(const b of $('list').children){const on=b.id==='r-'+a.id;b.setAttribute('aria-pressed',on);if(on){const L=$('list');L.scrollTo({left:b.offsetLeft-L.offsetLeft-(L.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}}}
+let dep='';function roster(){const a=by[S.sel];if(dep!==a.b){dep=a.b;$('list').replaceChildren(...A.filter(x=>x.b===dep).map(x=>{const b=document.createElement('button');b.type='button';b.id='r-'+x.id;b.onclick=()=>pick(x.id);b.classList.toggle('busy',!!x.busy);return b}));for(const d of['kt','bh'])$('d-'+d).setAttribute('aria-pressed',d===dep)}
+  for(const b of $('list').children){const x=by[b.id.slice(2)];if(b.dataset.n!==x.n){b.dataset.n=x.n;const s=document.createElement('small');s.textContent=x.vt;b.replaceChildren(x.n,s)}const on=b.id==='r-'+a.id;b.setAttribute('aria-pressed',on);if(on){const L=$('list');L.scrollTo({left:b.offsetLeft-L.offsetLeft-(L.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}}}
 for(const d of['kt','bh'])$('d-'+d).onclick=()=>pick(LEAD(d).id);
 function chieuUI(){const c=O?.chieuCua(S.sel);if(!c)return;{const[k,i]=O.chep(S.sel);$('chep').value=k+'|'+i}c.forEach((x,i)=>{$('b-c'+i).textContent=(i===2?'Tuyệt chiêu: ':i===3?'Sao chép: ':'')+x.n;$('b-c'+i).title=x.d});const u=c[2];$('ct').textContent=`${u.d} Hạn chế: ${u.hc[0].toLowerCase()+u.hc.slice(1)}.`;
-  $('dv').innerHTML='<option value="">Đấu tập với…</option><option value="nn">Người ngẫu nhiên</option><optgroup label="Nhiều người"><option value="phong">3 Kế toán đấu 3 Bán hàng</option><option value="loan">Hỗn chiến 6 người</option></optgroup><optgroup label="Giải đấu loại"><option value="giai8">Giải 8 người</option><option value="giai16">Giải 16 người</option></optgroup><optgroup label="Chọn đối thủ">'+A.filter(a=>a.id!==S.sel).map(a=>`<option value="${a.id}">${a.n}</option>`).join('')+'</optgroup>'}
+  $('dv').innerHTML='<option value="">Đấu tập với…</option><option value="nn">Người ngẫu nhiên</option><optgroup label="Nhiều người"><option value="phong">3 Kế toán đấu 3 Bán hàng</option><option value="loan">Hỗn chiến 6 người</option></optgroup><optgroup label="Giải đấu loại"><option value="giai8">Giải 8 người</option><option value="giai16">Giải 16 người</option></optgroup><optgroup label="Chọn đối thủ">'+A.filter(a=>a.id!==S.sel).map(a=>`<option value="${a.id}">${a.n}</option>`).join('')+'</optgroup>'+nhomHinh('kh:').replace(/label="/g,'label="Mời: ')}
 function lookUI(a){const k=LK[a.id]||D0[a.id];$('kn').textContent=KN[k]||by[k]?.k||'';$('look').value=k;chieuUI()}
-function pick(id,fly=true){S.sel=id;const a=by[id];roster();$('nm').textContent=a.n;$('ds').textContent=a.d;lookUI(a);$('q').value=S.draft[id]||'';$('q').placeholder=`Giao việc cho ${a.n}. ${a.b==='bh'?'Nói rõ là bán hàng hay kênh giải trí.':'Ghi tên công ty, kỳ, chế độ kế toán nếu có.'}`;
+function pick(id,fly=true){S.sel=id;const a=by[id];roster();$('nm').textContent=a.n;$('ds').textContent=a.vt+': '+a.d[0].toLowerCase()+a.d.slice(1);lookUI(a);$('q').value=S.draft[id]||'';$('q').placeholder=`Giao việc cho ${a.n} (${a.vt}). ${a.b==='bh'?'Nói rõ là bán hàng hay kênh giải trí.':'Ghi tên công ty, kỳ, chế độ kế toán nếu có.'}`;
   document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));draw();if(fly)O?.focus(id);else O?.select(id);info()}
 function say(t){$('note').textContent=t}
 const idle=()=>say(ask&&own?'Đang dùng khóa API của bạn, mỗi lần giao việc đều tính tiền. Đóng trang là mất nội dung trao đổi.':ask?'Trả lời bằng chữ trong trang; muốn ra file Excel hay MISA thì chép lệnh sang Claude Code. Đóng trang là mất nội dung.':ready?self.claude?'Chưa nối được với Claude. Kiểm tra bạn đã đăng nhập claude.ai, rồi tải lại trang.':'Chưa nối với Claude. Chọn một cách ở khung phía trên.':'Đang nối với Claude…');
 const busy=(id,b,ok)=>{O?O.busy(id,b,ok):by[id].busy=b;$('r-'+id)?.classList.toggle('busy',b)};const paper=(f,t)=>O?.paper(f,t);
 /* ---------- Giao việc ---------- */
 async function run(id,task,home,ctx=''){ // home: khung chat hiện kết quả
-  const a=by[id],m={by:a.n,t:'Đang làm…'};chat(home).push(m);busy(id,true);if(S.sel===home)draw();
+  const a=by[id],m={by:a.n+' · '+a.vt,t:'Đang làm…'};chat(home).push(m);busy(id,true);if(S.sel===home)draw();
   const old=home===id?chat(id).slice(0,-2).filter(x=>x.me||x.done).slice(-6).map(x=>(x.me?'Người dùng: ':'Bạn: ')+(x.me||x.t)).join('\n\n'):'';
   let raf=0;
   try{const r=await ask(`${a.p}\n\n${base[a.b]}${old?'\n\nTrao đổi trước:\n'+old:''}${ctx?'\n\nKết quả đồng nghiệp đã làm:\n'+ctx:''}\n\nViệc cần làm:\n${task}`,
@@ -185,14 +190,14 @@ async function run(id,task,home,ctx=''){ // home: khung chat hiện kết quả
 const why=e=>ctl?.signal.aborted?'Bạn đã dừng việc này.':e?.vi?e.vi:e?.code==='rate_limited'?'Đã chạm giới hạn sử dụng, chờ một lúc rồi giao lại.':e?.code==='not_granted'?'Trang chưa được phép gọi Claude.':'Claude chưa trả lời được, hãy giao lại.';
 let planIds=[];
 async function team(task,L){const H=L.id,K=CHK(L.b);
-  busy(H,true);const m={by:L.n,t:'Đang chia việc…'};chat(H).push(m);draw();let plan;
+  busy(H,true);const m={by:L.n+' · '+L.vt,t:'Đang chia việc…'};chat(H).push(m);draw();let plan;
   const before=chat(H).slice(0,-2).filter(x=>x.me||x.done).slice(-6).map(x=>(x.me?'Người dùng: ':x.by+': ')+(x.me||x.t).slice(0,3000)).join('\n\n');
   const W=A.filter(a=>a.p&&a.b===L.b&&a!==K);planIds=W.map(a=>a.id);try{
-    plan=await ask.json(`Bạn là ${L.n.toLowerCase()}, chia việc cho đội.\n${base[L.b]}\nĐội:\n${W.map(a=>a.id+': '+a.d).join('\n')}\n${before?'\nTrao đổi trước:\n'+before+'\n':''}\nYêu cầu:\n${task}\n\nTrả về JSON: {"loi":"một hai câu nói cách chia việc, hoặc câu trả lời nếu không cần ai làm","buoc":[{"id":"mã agent","viec":"mô tả việc đầy đủ"}]}. Tối đa 4 bước, dùng ít người nhất có thể, xếp theo thứ tự phụ thuộc.`,{signal:ctl.signal,cache:false});
+    plan=await ask.json(`Bạn là ${L.vt.toLowerCase()}, chia việc cho đội.\n${base[L.b]}\nĐội:\n${W.map(a=>a.id+': '+a.d).join('\n')}\n${before?'\nTrao đổi trước:\n'+before+'\n':''}\nYêu cầu:\n${task}\n\nTrả về JSON: {"loi":"một hai câu nói cách chia việc, hoặc câu trả lời nếu không cần ai làm","buoc":[{"id":"mã agent","viec":"mô tả việc đầy đủ"}]}. Tối đa 4 bước, dùng ít người nhất có thể, xếp theo thứ tự phụ thuộc.`,{signal:ctl.signal,cache:false});
     m.t=String(plan?.loi||'Đã chia việc.');m.done=1}
   catch(e){m.t='**Chưa chia được việc.** '+why(e);throw e}finally{busy(H,false,!!m.done);if(S.sel===H)draw()}
   const st=(Array.isArray(plan.buoc)?plan.buoc:[]).filter(b=>W.some(a=>a.id===b?.id)).slice(0,4);let out='',prev=H;
-  for(const b of st){paper(prev,b.id);const r=await run(b.id,`${b.viec}\n\nYêu cầu gốc của người dùng:\n${task}`,H,out);out+=`\n[${by[b.id].n}]\n${r}\n`;prev=b.id}
+  for(const b of st){paper(prev,b.id);const r=await run(b.id,`${b.viec}\n\nYêu cầu gốc của người dùng:\n${task}`,H,out);out+=`\n[${by[b.id].vt}]\n${r}\n`;prev=b.id}
   if(st.length){paper(prev,K.id);await run(K.id,`Soát kết quả của đồng nghiệp cho yêu cầu sau:\n${task}`,H,out);paper(K.id,H)}}
 function text(){const t=$('q').value.trim();return t&&file?`${t}\n\nFile ${file.n}:\n${file.t}`:t}
 $('fm').onsubmit=async e=>{e.preventDefault();if(ctl){ctl.abort();return}const t=text();if(!t){say('Bạn ghi việc cần làm trước nhé.');$('q').focus();return}if(!ask){idle();if(!$('conn').hidden){$('kd').open=true;$('key').focus()}return}
@@ -200,7 +205,7 @@ $('fm').onsubmit=async e=>{e.preventDefault();if(ctl){ctl.abort();return}const t
   try{by[id].truong?await team(t,by[id]):await run(id,t,id)}catch(e){console.warn(e?.code||e?.message)}finally{ctl=null;$('go').textContent='Giao việc'}};
 $('q').oninput=e=>S.draft[S.sel]=e.target.value;
 $('q').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!ctl)$('fm').requestSubmit()}};
-$('cp').onclick=e=>{const t=$('q').value.trim();if(!t){say('Bạn ghi việc cần làm trước, rồi chép lệnh.');return}copy(by[S.sel].truong?`Làm ${by[S.sel].n.toLowerCase()} theo CLAUDE.md, chia việc cho đội và cho ${CHK(by[S.sel].b).id} soát lại: ${t}`:`Dùng agent ${S.sel}: ${t}`,e.currentTarget)};
+$('cp').onclick=e=>{const t=$('q').value.trim();if(!t){say('Bạn ghi việc cần làm trước, rồi chép lệnh.');return}copy(by[S.sel].truong?`Làm ${by[S.sel].vt.toLowerCase()} theo CLAUDE.md, chia việc cho đội và cho ${CHK(by[S.sel].b).id} soát lại: ${t}`:`Dùng agent ${S.sel}: ${t}`,e.currentTarget)};
 $('f').onchange=async e=>{const f=e.target.files[0];file=null;if(!f)return idle();say('Đang đọc '+f.name+'…');
   try{let t;if(/\.xlsx?$/i.test(f.name)){if(!self.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
       const w=XLSX.read(await f.arrayBuffer());t=w.SheetNames.map(n=>`## Sheet ${n}\n${XLSX.utils.sheet_to_csv(w.Sheets[n],{blankrows:false})}`).join('\n')}else t=await f.text();
@@ -210,13 +215,14 @@ $('f').onchange=async e=>{const f=e.target.files[0];file=null;if(!f)return idle(
 /* ---------- 3D ---------- */
 let O=null,tT=0;
 const tin=(t,ms=3600)=>{const e=$('tin');e.textContent=t;e.hidden=!t;clearTimeout(tT);if(t)tT=setTimeout(()=>e.hidden=true,ms)};
-const vat=(o,e)=>{const v=$('vat');if(!o||!o.L.length){v.hidden=true;return}$('vn').textContent=o.n;$('vt').textContent=o.t||'';$('vt').hidden=!o.t;$('vl').replaceChildren(...o.L.map(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{v.hidden=true;const m=f();if(typeof m==='string'&&m)tin(m)};return b}));v.hidden=false;const s=$('stage').getBoundingClientRect(),x=e.clientX-s.left+14,y=e.clientY-s.top-20;v.style.transform=`translate(${Math.max(8,Math.min(s.width-v.offsetWidth-8,x))}px,${Math.max(8,Math.min(s.height-v.offsetHeight-8,y))}px)`};
+const vat=(o,e)=>{const v=$('vat');if(!o||!o.L.length){v.hidden=true;return}$('vn').textContent=typeof o.n==='function'?o.n():o.n;$('vt').textContent=o.t||'';$('vt').hidden=!o.t;$('vl').replaceChildren(...o.L.map(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{v.hidden=true;const m=f();if(typeof m==='string'&&m)tin(m)};return b}));v.hidden=false;const s=$('stage').getBoundingClientRect(),x=e.clientX-s.left+14,y=e.clientY-s.top-20;v.style.transform=`translate(${Math.max(8,Math.min(s.width-v.offsetWidth-8,x))}px,${Math.max(8,Math.min(s.height-v.offsetHeight-8,y))}px)`};
 $('vx').onclick=()=>$('vat').hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')$('vat').hidden=true});
-const LK=(()=>{try{return JSON.parse(localStorage.getItem('vp3d-look'))||{}}catch(e){return{}}})(),D0=Object.fromEntries(A.map(a=>[a.id,a.look||a.id])),KN=typeof makeCast==='function'?makeCast.names:{};
+const LK=(()=>{try{return JSON.parse(localStorage.getItem('vp3d-look'))||{}}catch(e){return{}}})(),D0=Object.fromEntries(A.map(a=>[a.id,a.look||a.id])),KN=typeof makeCast==='function'?{...makeCast.names,...Object.fromEntries(Object.entries(makeCast.moi).filter(([k])=>NV[k]))}:{};
 for(const k in LK)if(!by[k]||!(KN[LK[k]]||by[LK[k]]))delete LK[k];
-const nameOf=k=>(KN[k]||by[k]?.k||'').split(':')[0];
-$('look').innerHTML='<optgroup label="9 dáng theo tấm poster">'+Object.keys(KN).map(k=>`<option value="${k}">${nameOf(k)}</option>`).join('')+'</optgroup><optgroup label="29 nhân vật của đội">'+A.map(a=>`<option value="${a.id}">${nameOf(a.id)}</option>`).join('')+'</optgroup>';
-$('look').onchange=e=>{const a=by[S.sel],k=e.target.value;if(k===D0[a.id])delete LK[a.id];else LK[a.id]=k;try{localStorage.setItem('vp3d-look',JSON.stringify(LK))}catch(x){}O?.look(a.id,k);lookUI(a)};
+const nameOf=k=>tenHinh(k)||(KN[k]||by[k]?.k||'').split(':')[0];
+const nhomHinh=(f,doi)=>(doi?'<optgroup label="Nhân vật của đội">'+A.map(a=>`<option value="${f}${a.id}">${nameOf(a.id)}</option>`).join('')+'</optgroup>':'')+NHOM.map(([n,l])=>`<optgroup label="${n}">`+l.filter(k=>KN[k]).map(k=>`<option value="${f}${k}">${nameOf(k)}</option>`).join('')+'</optgroup>').join('');
+$('look').innerHTML=nhomHinh('',1);
+$('look').onchange=e=>{const a=by[S.sel],k=e.target.value;if(k===D0[a.id])delete LK[a.id];else LK[a.id]=k;try{localStorage.setItem('vp3d-look',JSON.stringify(LK))}catch(x){}O?.look(a.id,k);pick(a.id,false)};
 const env=(()=>{const m=new Date().getMonth()+1,h=new Date().getHours();let e={s:m<=3?'xuan':m<=6?'ha':m<=9?'thu':'dong',g:h>=5&&h<16?'sang':h>=16&&h<18?'chieu':'toi'};try{const o=JSON.parse(localStorage.getItem('vp3d-env'));if(o&&o.s)e.s=o.s;if(o&&o.g)e.g=o.g}catch(x){}return e})();
 const info=()=>{const i=O?.info(S.sel);$('mood').hidden=!i;if(!i)return;$('act').textContent=i.lam;$('mv').style.width=i.vui+'%';$('me').style.width=i.en+'%';$('mn').style.width=i.no+'%';$('mt').textContent=i.tt;$('th').textContent=[i.than?'Thân với '+i.than:'',i.dau[0]+i.dau[1]?`Đấu tập: thắng ${i.dau[0]}, thua ${i.dau[1]}`:'',i.cup?`Vô địch giải: ${i.cup} lần`:''].filter(Boolean).join(' · ')};
 try{O=startOffice($('stage'),{onPick:id=>id==='can-tin'?O.hello():(document.body.classList.contains('full')&&$('hide').click(),pick(id)),onInfo:info,onObj:vat,tagHost:$('tags'),env,looks:LK});$('msg').hidden=true;self.vanPhong=O;O.tin=tin;tin('Kéo nhân vật để đưa đi nơi khác, thả lên người khác để đấu tập. Bấm vào đồ vật để dùng.',8000)}
@@ -235,7 +241,7 @@ $('b-an').onclick=()=>{O?.an(S.sel);info()};
 for(const i of[0,1,2,3])$('b-c'+i).onclick=()=>{const e=O?.chieu(S.sel,i);tin(e||O?.chieuCua(S.sel)[i].d);info()};
 $('dv').onchange=e=>{const v=e.target.value;e.target.value='';if(!v||!O)return;e.target.blur();const m=O.dau.mo(S.sel,v);if(m)tin(m,4500)};
 /* Kỹ năng thứ tư: chép một chiêu bất kỳ của mọi nhân vật */
-if(O){$('chep').innerHTML='<option value="">Ngẫu nhiên một chiêu</option>'+O.khoChieu().map(({k,l})=>`<optgroup label="${(by[k]?by[k].n+': ':'')+nameOf(k)}">`+l.map((n,i)=>`<option value="${k}|${i}">${n}${i===2?' (tuyệt chiêu)':''}</option>`).join('')+'</optgroup>').join('');$('chep').onchange=e=>{let v=e.target.value;if(!v){const l=[...e.target.options].slice(1);v=l[Math.floor(Math.random()*l.length)].value}const[k,i]=v.split('|');O.chepDat(S.sel,k,+i);chieuUI();e.target.blur();tin('Kỹ năng thứ tư: '+O.chieuCua(S.sel)[3].n+'. Trong trận bấm ô màu tím hoặc phím R.',4200)};chieuUI()}
+if(O){$('chep').innerHTML='<option value="">Ngẫu nhiên một chiêu</option>'+O.khoChieu().map(({k,l})=>`<optgroup label="${nameOf(k)}">`+l.map((n,i)=>`<option value="${k}|${i}">${n}${i===2?' (tuyệt chiêu)':''}</option>`).join('')+'</optgroup>').join('');$('chep').onchange=e=>{let v=e.target.value;if(!v){const l=[...e.target.options].slice(1);v=l[Math.floor(Math.random()*l.length)].value}const[k,i]=v.split('|');O.chepDat(S.sel,k,+i);chieuUI();e.target.blur();tin('Kỹ năng thứ tư: '+O.chieuCua(S.sel)[3].n+'. Trong trận bấm ô màu tím hoặc phím R.',4200)};chieuUI()}
 /* ---------- Bảng đấu ---------- */
 {const nd=(d,i)=>`<div class="nd" id="n-${d.id}"><u></u><span></span><i><s></s><b></b></i><i><b></b></i></div>`;let ma='',cu='';
 let gm='';const veGiai=()=>{const z=O?.dau.giai.tt(),b=document.body.classList,m=z&&(z.gd==='bang'||z.mo&&z.gd==='dau');b.toggle('co-giai',!!z);$('dbg').hidden=!z;$('giai').hidden=!m;if(!m){gm='';return z}

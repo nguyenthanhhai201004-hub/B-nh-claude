@@ -57,6 +57,7 @@ const hat=(c,nz,out,T,s,P,to)=>{const L=amTiet(s),dm=.108/P.r,kF=P.g==='nam'?1:P
   FM[a.v].forEach((f,k)=>F[k].frequency.setTargetAtTime(f*kF,tv,.014));gv.gain.setTargetAtTime(a.v==='N'?.5:1,tv,.011);for(const q of[o,o2]){q.frequency.setTargetAtTime(f0,t,.022);if(a.d>1.5)q.frequency.setTargetAtTime(f0*(a.het?.94:1.03),t+d*.55,.06)}t+=Math.max(d,tv-t+.05)});
  gv.gain.setTargetAtTime(0,t-.02,.028);o.frequency.setTargetAtTime(P.f*.8,t-.03,.04);[o,o2,ns].forEach(q=>{q.start(T);q.stop(t+.16)});return t+.16-T};
 /* ---- Nói ---- */
+if(typeof NV!=='undefined')for(const k in NV){const n=NV[k].noi;if(n)THOAI[k]={g:n[0],f:n[1],r:n[2],vao:[n[3],n[4]],c:[[n[5],n[6]],[n[7],n[8]],[n[9],n[10]]],thang:[n[11],n[12]],thua:[n[13],n[14]]}}
 const P0=k=>THOAI[k]||THOAI.truong;
 const tong=(kana,P,to,pan)=>AM.rieng(pan,(c,nz,g,T)=>hat(c,nz,g,T,kana,P,to));
 const doc=(kana,viet,P,to,pan,muc,tts=kana)=>{const now=performance.now();if(now<han&&muc<=uu)return false;const ma=che==='viet'?'vi':'ja',c=hong<2&&ss?chon(ma,P.g):null;uu=muc;

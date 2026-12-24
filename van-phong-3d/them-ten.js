@@ -1,0 +1,10 @@
+/* Tên anime của từng hình, và sổ đăng ký nhân vật thêm (nv-*.js ghi vào đây trước khi các file khác đọc) */
+const TEN={truong:'Saitama','kiem-soat':'Gojo Satoru','ho-so-cong-ty':'Inuyasha','ngan-hang':'Monkey D. Luffy','hoa-don-sao-ke':'Midoriya Izuku','hoa-don':'Tsukino Usagi','tien-quy':'Meliodas','cong-no':'Kurosaki Ichigo','kho-gia-thanh':'Edward Elric','luong-bhxh':'Saber (Artoria)','tai-san':'Yagami Taichi','hach-toan':'Uzumaki Naruto','to-khai-thue':'Chibiusa','quyet-toan':'Lelouch','ho-kinh-doanh':'Satoshi','luat-giai-trinh':'Ishigami Senku','truong-ban-hang':'Son Goku','kiem-duyet':'Edogawa Conan','thi-truong':'Gon Freecss','gia-lai-lo':'Muto Yugi','viet-noi-dung':'Megumin','don-hang':'Eren Yeager','cham-soc-khach':'Hatsune Miku','kich-ban':'Spike Spiegel','lam-clip':'Shiota Nagisa','dang-bai-live':'Natsu Dragneel','xu-huong':'Kirito','kiem-tien':'Kusakabe Mei','phap-ly':'Kaneki Ken','k-ao-dai':'Kujo Jotaro','k-ao-lam':'Jonathan Joestar','k-khan-soc':'Joseph Joestar','k-hoang-kim':'DIO','k-quy-co':'Lisa Lisa','k-co-gai-no':'Erina Pendleton','k-long-vu':'Caesar Zeppeli','k-khan-sung':'Kars','k-mu-ca-ro':'Will A. Zeppeli'};
+const NHOM=[['JoJo (theo tấm poster)',['k-ao-dai','k-ao-lam','k-khan-soc','k-hoang-kim','k-quy-co','k-co-gai-no','k-long-vu','k-khan-sung','k-mu-ca-ro']]];
+const NV={};
+/* Thêm một nhóm: ds = {mã: {ten, k:[thế,tính,màu,đòn,lao,né,xa], ...}} */
+const themNV=(nhom,ds)=>{for(const k in ds){NV[k]=ds[k];TEN[k]=ds[k].ten}const c=NHOM.find(n=>n[0]===nhom);c?c[1].push(...Object.keys(ds)):NHOM.push([nhom,Object.keys(ds)])};
+/* Tên hiện trên màn hình: theo hình đang mang; hình chưa rõ tên anime thì giữ tên cũ */
+const tenHinh=k=>TEN[(k||'').replace(/^n-/,'')],tenA=a=>tenHinh(a.look||a.id)||a.vt||a.n;
+/* a.vt: vị trí công việc (dùng khi giao việc, gửi lệnh); a.n: tên anime theo hình đang mang (chỉ để hiển thị) */
+const datTen=A=>A.forEach(a=>{a.vt=a.n;Object.defineProperty(a,'n',{get(){return tenHinh(this.look||this.id)||this.vt},enumerable:true,configurable:true})});

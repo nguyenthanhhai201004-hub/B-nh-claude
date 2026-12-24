@@ -164,6 +164,7 @@ const N={
  'k-long-vu':B('bai','xa','#8ae8ff','-tat dangang','dangang','lui xoay lui nghieng','ban la haitay'),
  'k-khan-sung':B('thapkiem','xong','#ff9a4a','k1 -datruoc k2 rut','rut','gio lan truot lach'),
  'k-mu-ca-ro':B('quyen','chac','#ffe27a','moc -thang moc chuong','dabay','lui nhay hup hup')};
+if(typeof NV!=='undefined')for(const k in NV)if(NV[k].k)N[k]=B(...NV[k].k);
 /* Nút Đánh và nút Đá có chuỗi riêng cho từng người, lấy từ bộ đòn của họ rồi bù cho đủ ba đòn */
 {const DA=Object.keys(K).filter(n=>n[0]!=='-'&&n!=='kda'&&K[n].k==='da'),lo=t=>K[t].k==='da',goc=t=>t.replace('-','');for(const n in N){const b=N[n];let h=5;for(const c of n)h=(h*33+c.charCodeAt(0))>>>0;const co=(l,t)=>l.some(x=>goc(x)===goc(t)),da=[],dam=[];for(const t of b.don)(lo(t)?da:dam).some(x=>x===t)||(lo(t)?da:dam).push(t);for(let i=0;da.length<3;i++){const t=DA[(h+i*5+(i>>3))%DA.length];if(!co(da,t))da.push((i%2?'-':'')+t)}const kim=dam.some(t=>K[t].k==='chem'||K[t].k==='xoc');for(const t of kim?['k1','k2','bo','hat']:['jab','thang','-moc','mocduoi','cui'])if(dam.length<3&&!co(dam,t))dam.push(t);da.sort((x,y)=>K[x].dm-K[y].dm);b.da=da;b.dam=dam;b.lda=lo(b.lao)?b.lao:['dabay','haichan','dangang','truotda'][h%4];b.ldam=lo(b.lao)?(kim?'xoc':'thang'):b.lao;b.kim=kim}}
 /* Dựng dáng đòn tại thời điểm u (giây) lên trên thế thủ đang có trong p */

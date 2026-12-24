@@ -199,4 +199,7 @@ const build=(a,L,addProps)=>{const F=L.fem?1:0,m=L.m||0,g=new T.Group(),body=new
  const oy=-(.3*ka-.185),HR=j(arm[1][1],0,oy,0),HL=j(arm[0][1],0,oy,0),tp=j(torso,0,.16*ky-.1,.07*kx),hp=j(hip,0,0,.1*(H-.9)),prop=addProps(part,tp,hp,HR,HL);
  const sh=new T.Mesh(new T.CircleGeometry(.17*H,22),new T.MeshBasicMaterial({color:'#2a2030',transparent:true,opacity:.25,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.03;sh.raycast=()=>{};g.add(sh);
  return Object.assign(a,{g,body,hip,torso,neck,head,tail,hem,cap,arm,leg,prop,scarf,sh,sk:1,lr,sz:Math.max(.72,1+(lr-1)*.52),up:H-HJ+.04,hk:L.old?0:.55,H,faceM,anh,fx:null,setFace(e){if(e!==a.fx){a.fx=e;anh.dat(e)}}})};
+/* Nhân vật thêm theo từng bộ truyện (them-hinh.js và hinh-*.js) */
+const toi=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
+if(typeof HINH_THEM!=='undefined')Object.assign(N,HINH_THEM({T,U,Hair,lock,lathe,loft,cut,grow,el,sp,aU,aF,lU,lL,phU,phL,flareU,flareL,shoe,bare,strap,obi,sword,wrap,abs,chest,S0,toi}));
 return{N,build}};
