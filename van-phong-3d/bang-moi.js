@@ -1,5 +1,6 @@
 /* Tuyệt kỹ độc quyền và màn kết liễu của nhân vật thêm sau. Cách ghi xem đầu tuyet-ky-bang.js và ket-lieu-bang.js */
 Object.assign(TUYET_KY.B,{
+'k-phong-dien':V=>['Cơn Bão Đầu Tiên','Thả hết dây, cánh diều lớn kéo cả cơn bão xuống sân.','bao','canh',['#3fc27a','#ffe2a0','#ffffff'],'Gió ơi, về đây!',{o:4,nen:'#0e4a4a'}],
 /* ---- JoJo ---- */
 'x-josuke':V=>['Crazy Diamond: Đập rồi ráp','Đấm nát mọi thứ quanh đối thủ, rồi ráp tất cả lại, nhốt họ vào giữa.','dam','dam',['#ff8ab8','#8ad8ff','#ffffff'],'Dorarararara!',{lien:1,k:5,o:13,ch:1}],
 'x-okuyasu':V=>['The Hand: Xóa Sổ Không Gian','Một cú quét gọt mất cả khoảng trời, mọi thứ bị hút vào khoảng trống.','vung','ban',['#3a7aff','#0a1430','#ffffff'],'Gaon! Biến mất đi!',{nen:'#0a1a5a',chem:1,o:4,p:'dam2'}],

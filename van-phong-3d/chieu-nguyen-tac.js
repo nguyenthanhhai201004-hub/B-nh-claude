@@ -3,6 +3,7 @@
    Tên không có trong nguyên tác ghi "(tự đặt)". Ai không có dòng ở đây thì chieu-rieng.js tự ghép chiêu.
    Khuôn goi, roi, muaCong nhận vật để ném: tên vật trong bảng VAT4, màu nằm trong tùy chọn c. */
 const VAT4={
+dieu:(b,i=0)=>{const U=THREE,c=['#3fc27a','#a8405a','#ffe2a0'][i%3],g=new U.BufferGeometry();g.setAttribute('position',new U.Float32BufferAttribute([0,.55,0,-.4,.1,0,0,.1,.1,.4,.1,0,0,-.6,0],3));g.setIndex([0,1,2,0,2,3,1,4,2,2,4,3,2,1,0,3,2,0,2,4,1,3,4,2]);g.computeVertexNormals();b.add(g,c,0,.6,0);b.box('#6a4a30',0,.55,-.02,.02,1.12,.02);b.box('#6a4a30',0,.7,-.02,.78,.02,.02);for(let k=0;k<3;k++)b.box('#f3e8d4',.03*(k%2?1:-1),-.12-k*.16,0,.14,.05,.012)},
 bong:b=>{const U=LT.X.U,T=THREE;b.ball('#f4f0e4',0,.22,0,.22,.22,.22);for(const[c,x,z]of[['#3a6ae0',1.2,0],['#ffd84a',.3,.9],['#e8504a',0,-.8]])b.add(new T.TorusGeometry(.2,.035,6,24),c,0,.22,0,1.03,1.03,1.6,x,0,z)},
 quabong:b=>{b.ball('#ffd84a',0,.1,0,.15,.15,.15)},
 da:(b,i)=>{b.add(new THREE.DodecahedronGeometry(.36,0),'#8a8078',0,.35,0,1,1.15,1,i||0,.4,0);b.add(new THREE.DodecahedronGeometry(.2,0),'#a89c90',.18,.62,.1,1,1,1,1,i||0,0)},
@@ -200,6 +201,7 @@ truong:['Nhảy Ngang Nghiêm Túc','Nhảy qua nhảy lại nhanh đến mức 
 'x-lee':['Biểu Liên Hoa (Omote Renge)','Đá bay lên, quấn băng rồi cắm đầu xoáy xuống.','Đau cả người dùng','bayDam','#5ad07a',21,{c2:'#ffffff',o:3}],
 'x-tsunade':['Búng Trán Một Ngón','Một ngón tay cũng đủ hất bay người.','Thấy máu là sợ (hồi trước)','dam','#ffd86a',20,{k:1.6,day:14}],
 'x-jiraiya':['Thổ Độn: Đầm Lầy Suối Vàng','Mặt đất hóa bùn, càng giãy càng lún.','Bay được thì thoát','vung','#6a4a2a',18,{c2:'#9a7a4a',vom:0,ch:.8}],
+'k-phong-dien':['Đàn Diều Sà Xuống','Đàn diều giấy lao từ các khe trời xuống như chim săn mồi.','Lặng gió thì diều rơi chậm','muaCong','dieu',19,{c:'#3fc27a',c2:'#ffe2a0',n:10}],
 'x-gaara':['Sa Thời Vũ','Cát tụ trên trời rồi trút xuống như mưa đá.','Cát ướt thì chậm','muaCong','da',19,{c:'#d8b070',c2:'#fff0c8',n:9}],
 'x-temari':['Đại Kamaitachi','Mở hết ba vầng trăng trên quạt, gió cắt cả rừng cây.','Quạt to khó xoay','loc','#c8e8f0',19,{c2:'#ffffff',n:4,cao:3.2}],
 'x-pain':['Tu La Đạo: Loạt Tên Lửa','Tay máy mở ra, tên lửa phóng thành chùm.','Hết đạn phải chờ','cau','#ff8a3a',20,{n:5,xoe:.17,r:.26,m:'tenlua'}],
