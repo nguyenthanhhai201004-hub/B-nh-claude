@@ -40,10 +40,10 @@ LT.STAND['x-co-gom']={h:'bd-ban-xoay',n:'Bàn Xoay',c:'#6ac8a8',k:1.02,y:.28,x:.
 'qc-ma':{thu:'qc-ma',n:'Bóng Mã',c,k:.98,bong:1,p:1.1,don:['huc','vo','huc']},
 'qc-tuong':{thu:'qc-tuong',n:'Bóng Tượng',c,k:.98,bong:1,p:.5,manh:1.05,don:['dap','quet','dap']},
 'qc-xe':{thu:'qc-xe',n:'Bóng Xe',c,k:.98,bong:1,p:.65,don:['huc','quet','huc']}})}
-/* ---- Thú của Bạch Dực, Hải Triều, An Nguyệt. Hình: thu-luu-ly.js ---- */
-{const c=['#8ae8f8','#ffd0ee'];Object.assign(LT.QUAI,{
+/* ---- Thú của Lăng Tiêu, Hải Triều, An Nguyệt. Hình: thu-luu-ly.js ---- */
+{const c=['#8ae8f8','#fff0b8'];Object.assign(LT.QUAI,{
 'luu-ly-vuot':{thu:'luu-ly',n:'Lưu Ly Long (khúc ngắn)',c,k:.72,y:.35,p:.95,don:['vo','quet','vo']},
 'luu-ly':{thu:'luu-ly',n:'Lưu Ly Long',c,k:.95,y:.45,p:.75,don:['tia','vo','cau','quet']},
-'luu-ly-lon':{thu:'luu-ly',n:'Thiên Lưu Ly Long',c,k:1.35,y:.7,p:.5,manh:1.1,don:['tia','cau','lua']},
+'luu-ly-lon':{thu:'luu-ly-thanh',n:'Lưu Ly Long Mang Thành',c,k:1.4,y:.75,p:.5,manh:1.1,don:['tia','cau','lua']},
 'ca-trang':{thu:'ca-trang',n:'Cá Voi Trăng',c:['#35c8b0','#ffe6a8'],k:1.05,y:.5,p:.5,don:['huc','cau','huc']},
 'voi-trang':{thu:'voi-trang',n:'Voi Trắng Chín Ngà',c:['#a8c0ff','#ffffff'],k:1,p:.5,manh:1.05,don:['dap','huc','quet']}})}

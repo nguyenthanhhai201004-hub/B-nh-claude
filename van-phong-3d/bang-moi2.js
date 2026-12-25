@@ -1,7 +1,7 @@
 /* Tuyệt kỹ độc quyền, màn kết liễu và kỹ năng 4 của nhóm gốc đợt hai (tự sáng tác). Hình: hinh-20.js, đòn: nv-18.js, vật: VAT_BA */
 {const B=VAT_BA;
 Object.assign(TUYET_KY.B,{
-'x-bach-duc':V=>['Thiên Long Tán Ca','Khúc nhạc cuối mở toang tầng mây: Lưu Ly Long hiện nguyên hình to gấp đôi, thở ra một dải cầu vồng xuyên cả sân.','tia','rong',['#8ae8f8','#ffb8de','#ffffff'],'Lưu Ly, hát cùng anh!',{R:.95,o:4,cao:2.9,nen:'#1a2a5a',dm:62,them:{.16:a=>LT.trieu(a,'luu-ly-lon',0,{lau:6,nhip:1.5,phu:1,vt:[0,-2.4]})}}],
+'x-bach-duc':V=>['Thiên Thành Khai Hỏa','Cả tòa thành pha lê trên lưng rồng hạ xuống từ cổng trời, chín tháp nạp sáng, rồi miệng rồng bắn một luồng xuyên suốt sân.','tia','rong',['#8ae8f8','#fff0b8','#ffffff'],'Thiên thành, khai hỏa!',{R:1.1,o:4,cao:3.1,nen:'#12304a',dm:64,them:{.06:a=>{const x=a.x-Math.sin(a.ry)*2.2,z=a.z-Math.cos(a.ry)*2.2;B.congTroi(LOP_RIENG.Z,x,a.fy+5.4,z,3.4,2.6)},.14:a=>LT.trieu(a,'luu-ly-lon',0,{lau:6.5,nhip:1.5,phu:1,vt:[0,-2.6]}),.2:a=>B.thanhTri(LOP_RIENG.Z,a.x-Math.sin(a.ry)*2.4,a.fy,a.z-Math.cos(a.ry)*2.4,3.1,9,3.4,1.25)}}],
 'x-chieu-duong':V=>['Mười Hai Giờ Trưa','Gom nắng của cả một ngày vào nắm đấm, đúng giờ Ngọ thì tung ra.','dam','mattroi',['#ffb42a','#ff6a1a','#fff6d0'],'Đúng giữa trưa!',{k:9,o:3,ch:.8,nen:'#a85a0a'}],
 'x-te-te':V=>['Vụ Án Cuối Cùng','Ngàn vảy tê tê treo lơ lửng trong bóng tối, đèn bật lên thì tất cả cùng rơi.','mua','ngam',['#3ad8c8','#d8b478','#ffffff'],'Hung thủ, đứng yên!',{n:26,o:4,ch:1,nen:'#06201e',vat:b=>B.vay(b,V.U)}],
 'x-phi-van':V=>['Lá Thư Từ Ngày Mai','Chạy nhanh tới mức cả sân thành cơn lốc giấy, ngày mai tới sớm hơn hôm nay.','bao','vongxoay',['#4ad8b0','#ff8a70','#ffffff'],'Thư từ ngày mai đây!',{o:10,ch:1,nen:'#0c3a3a',vat:(b,i)=>B.thu(i||0)(b,V.U),vk:1.3}],
@@ -18,7 +18,7 @@ Object.assign(TUYET_KY.B,{
 'x-mau-so-khong':V=>['Phép Chia Cho Không','Tính một phép toán không có đáp số, không gian quanh đối thủ báo lỗi rồi sập.','cau','lucgiac',['#ffb82a','#6a4ad8','#ffffff'],'Chia cho không.',{k:1.35,o:13,ch:1.2,nen:'#1c1238'}]
 });
 Object.assign(KET_LIEU.B,{
-'x-bach-duc':V=>['Khúc Ru Cho Rồng','hoitho','hoa',{dai:2,mau:['#8ae8f8','#ffb8de','#ffffff'],dau:V.dauRong('#7adcf0','#ffffff','#ffb8de'),k:2.3,o:4,chu:'KHÚC CUỐI'}],
+'x-bach-duc':V=>['Lệnh Cuối: Hạ Thành','hoitho','hoa',{dai:2.2,mau:['#8ae8f8','#fff0b8','#ffffff'],dau:V.dauRong('#7adcf0','#ffffff','#fff0b8'),k:2.5,o:4,chu:'LỆNH CUỐI'}],
 'x-chieu-duong':V=>['Bình Minh Trên Nắm Đấm','quyen','mattroi',{k:14,o:3,chu:'TRỜI SÁNG RỒI!'}],
 'x-te-te':V=>['Tắt Đèn, Phá Án','iai','pho',{o:4,n:13,chu:'PHÁ ÁN'}],
 'x-phi-van':V=>['Bưu Phẩm Hỏa Tốc','mua','mayre',{vat:(b,i)=>B.thu(i)(b,V.U),k:2,n:32,o:10,chu:'ĐÃ GIAO HÀNG'}],
@@ -36,7 +36,7 @@ Object.assign(KET_LIEU.B,{
 });
 Object.assign(KET_LIEU.RACH,{'x-hac-nhat':{},'x-mau-so-khong':{kinh:1}});
 Object.assign(RIENG4,{
-'x-bach-duc':Z=>['Cưỡi Rồng Xuyên Cầu Vồng','Nhảy lên lưng Lưu Ly Long, bay vút qua tầng mây rồi cùng lao xuống giữa một cầu vồng.','Sợ độ cao thì khỏi đi',Z.cong(Z.bayDam('#8ae8f8',21,{c2:'#ffb8de',cao:10,R:2.5,o:4,noi:'Lưu Ly, cùng nhau nào!'}),{.44:a=>{const q=Z.dich(a,7.5),fx=Math.sin(a.ry),fz=Math.cos(a.ry);['#ff8ab0','#ffc07a','#fff0a0','#a0f0c0','#8ae8f8','#b8a8ff'].forEach((c,i)=>{const P=[];for(let j=0;j<=12;j++){const g=j/12*Math.PI,R=3.1-.17*i;P.push([q[0]-fx*Math.cos(g)*R,q[1]+Math.sin(g)*R*1.15,q[2]-fz*Math.cos(g)*R])}Z.L.dai([c,'#ffffff','#ffffff'],P,.085,1.5,{B:.8,het:.75})})},.5:a=>{const q=Z.dich(a,7.5);LT.trieu(a,'luu-ly-vuot',0,{lau:3,nhip:1.2,phu:1,vt:[1.2,.4]})}})],
+'x-bach-duc':Z=>['Cưỡi Rồng Vượt Cực Quang','Nhảy lên lưng Lưu Ly Long, xuyên qua bốn màn cực quang rồi cùng bổ xuống, thành pha lê dựng lên ngay chỗ rơi.','Sợ độ cao thì khỏi đi',Z.cong(Z.bayDam('#8ae8f8',21,{c2:'#fff0b8',cao:10,R:2.6,o:4,noi:'Lưu Ly, bay!'}),{.2:a=>{const q=Z.dich(a,7.5),fx=Math.sin(a.ry),fz=Math.cos(a.ry);[['#8ae8f8','#a0f0c8'],['#a0f0c8','#8ae8f8'],['#b8a8ff','#8ae8f8'],['#fff0b8','#a0f0c8']].forEach((c,k)=>Z.X.setT(k*.09,()=>{for(let r=0;r<5;r++){const P=[];for(let j=0;j<=14;j++){const s=(j/14-.5)*9,d=1.6+1.1*k;P.push([a.x+fx*d+fz*s+fx*.5*Math.sin(s*1.1+k),a.fy+2.2+.34*r+.7*k+.3*Math.sin(s*.8+k*2),a.z+fz*d-fx*s+fz*.5*Math.sin(s*1.1+k)])}Z.L.dai([c[0],c[1],'#ffffff'],P,.11-.012*r,1.5,{B:.7,het:.6,o:.85-.12*r})}}))},.52:a=>{const q=Z.dich(a,7.5);B.thanhTri(Z,q[0],q[1],q[2],2.2,7,1.7);LT.trieu(a,'luu-ly-vuot',0,{lau:3,nhip:1.2,phu:1,vt:[1.2,.4]})}})],
 'x-chieu-duong':Z=>['Bắt Một Tia Nắng','Nắm tia nắng như nắm sợi dây rồi quật cả khoảng trời xuống sân.','Trời tối thì không có gì để nắm',Z.voi('#ffb42a',19,{n:6,c2:'#fff6d0',w:.06,ch:.6,day:5,nay:1,song:1.4})],
 'x-te-te':Z=>['Đèn Lồng Đánh Lạc Hướng','Thả năm quả đèn khói tự tìm mục tiêu, khói tan thì Tê Tê đã đứng sau lưng.','Gió to khói tan nhanh',Z.tenLua('#3ad8c8',20,{n:6,c2:'#d8b478',khoi:'#8a9a98',ho:4,m:b=>{b.ball('#3e4a4a',0,0,0,.12,.13,.12);b.cyl('#d8b478',0,.13,0,.05,.05);b.ball('#4af0e0',0,0,.09,.045,.045,.04)},p:'xoc'})],
 'x-phi-van':Z=>['Con Dấu Từ Trên Trời','Vẽ nhanh một con dấu bưu điện rồi đóng thật mạnh lên chỗ đối thủ đứng.','Dấu nhòe là không tính',Z.muaCong((b,i)=>{b.cyl('#a8563e',0,.75,0,.16,.7);b.ball('#ff8a70',0,1.2,0,.22,.2,.22);b.cyl('#4ad8b0',0,.24,0,.42,.3);b.add(new THREE.TorusGeometry(.4,.05,6,24),'#fff6e4',0,.1,0,1,1,1,Math.PI/2)},20,{c:'#4ad8b0',c2:'#ff8a70',n:6,R:1.4,ch:.6,noi:'Đóng dấu!'})],
