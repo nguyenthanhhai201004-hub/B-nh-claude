@@ -4,7 +4,7 @@
 const CHIEU_THEM=X=>{const{T,U,C,P,rr,sin,cos,PI,H,G:GE,hat,nl,da,add,out,ra,em,kep,phat,cau3,orb,ring,spark,smoke,bui,no,nho,tay,haiTay,mui,goc,beam,slash,bolt,circle,at,hy,obj,clone,hit,gl,so,ball,ringG,cylG,disc,setT,M,shake,boom,say,emo,mo,hoVe,hao,mua,damTo,non,loc,hut,xoay,phun,voi,nut,vui,hien}=X;
 const tr=(a,s)=>a.st==='dau'&&C.trung?C.trung(a,s):0,buf=(a,b,s)=>a.st==='dau'&&C.buf(a,b,s),hoi=(a,n,R)=>{if(a.st==='dau')C.hoi(a,n,R);else P.forEach(b=>{if(b!==a&&Math.hypot(b.x-a.x,b.z-a.z)<5){b.vui=Math.min(100,(b.vui||0)+15);emo(b,'tim',2.5)}})},luot=(a,d,s=.3)=>a.st==='dau'&&C.luot(a,d,s),xa=(a,d)=>C.xa(a,d);
 /* Vật bay: dừng khi chạm đối thủ */
-const am=(k,a,v,o)=>C.am&&C.am(k,a.x,a.z,v,o);
+/* gọi được bằng người (a có x, z) hoặc bằng tọa độ x, z */const am=(k,a,v,o,q)=>C.am&&(typeof a==='number'?C.am(k,a,v,o,q):C.am(k,a.x,a.z,v,o));
 const ban=(a,o)=>{am('ban',a,.7);/* Bay ra từ bàn tay hoặc mũi vũ khí; vật và thú triệu hồi (có y, d hoặc tu) thì từ chỗ của chúng */const p0=o.tu||(o.y===undefined&&o.d===undefined?goc(a):null),[x,z]=p0?[p0[0],p0[2]]:at(a,o.d||.6,o.s||0),q=a.ry+(o.o||0),v=o.v||9,y0=p0?p0[1]:o.y??hy(a,.62),y1=o.y??hy(a,.62);let X=x,Z=z,xong=0;const m=o.m;m.position.set(x,y0,z);m.rotation.y=q;return add(m,(o.L||9)/v,(m,u,dt,t)=>{if(xong){m.visible=false;return}X+=sin(q)*v*dt;Z+=cos(q)*v*dt;m.position.x=X;m.position.z=Z;if(p0)m.position.y=y0+(y1-y0)*Math.min(1,Math.hypot(X-x,Z-z)/1.1);if(m.quay)m.quay(dt);if(!o.im)phat(m,34,dt,()=>hat(X+rr(-.08,.08),m.position.y+rr(-.08,.08),Z+rr(-.08,.08),sin(q)*v*.25,rr(-.2,.4),cos(q)*v*.25,o.c||'#ffffff',{o:o.ho??(Math.random()<.3?4:0),s:(o.r||.5)*rr(.25,.5),s2:o.ho===3?0:.02,d:.3}));if(o.f)o.f(m,u,dt,t);if(o.sp&&a.st==='dau'&&C.cham(a,X,Z,o.r||.5,o.sp)){xong=1;o.no?hit(X,Z,o.c||'#ffffff',o.no,3):nho(X,m.position.y,Z,o.c||'#ffffff',.9)}else if(u>.95&&o.no&&!xong){xong=1;hit(X,Z,o.c,o.no,4)}})};
 const cau=(c,r=.22,c2='#ffffff')=>{const g=xoay(c,r*.9,c2);return g};
 const tim=(c,s=.24)=>{const h=new T.Shape();h.moveTo(0,-.5);h.bezierCurveTo(-.9,.1,-.5,.8,0,.35);h.bezierCurveTo(.5,.8,.9,.1,0,-.5);const m=new T.Mesh(new T.ShapeGeometry(h),so(c));m.scale.setScalar(s);return m};
@@ -97,4 +97,16 @@ const V={truong:{r:3,h:[[.43,tr2(2.2,2.4,42,{day:12,nay:1.4,ph:0})]]},'kiem-soat
 for(const k of['k-quy-co','k-khan-sung'])V[k]={r:7,h:[[.5,tia(5,1.4,17,{day:2})],[.62,tia(7.5,1.5,17,{day:8,nay:1})]]};
 const LI={r:2,h:[...[.2,.35,.5,.65,.8].map(u=>[u,tr2(1.1,1.4,5,{day:.6,ph:0})]),[.93,tr2(1.7,2,14,{day:9,nay:1,ph:0})]]},DM={r:3,h:[[.43,tr2(2.2,2.3,38,{day:11,nay:1.2,ph:0})]]};
 ['k-ao-dai','k-ao-lam','k-khan-soc','k-mu-ca-ro'].forEach(k=>V[k]=k==='k-ao-lam'?DM:LI);
-return{N,V}};
+/* Nhân vật thêm: dựng ba chiêu từ sổ NV */
+const S={},Z=THEM_KHUON({...X,G,GE,tr,buf,hoi,luot,xa,ban,cau,dia,bong,vet,hoiS,phanTan,am}),TK=TUYET_KY(Z);if(typeof NV!=='undefined'){for(const k in NV){const l=NV[k].c&&NV[k].c(Z);if(!l)continue;N[k]=[0,1].map(i=>{const[t,d,h,z]=l[i];return[t,d,h,z[0],z[1]]});if(NV[k].sua&&!l[2])continue;const[t,d,h,[z,ai]]=l[2],{l:_,g:_2,...q}=ai;S[k]=[t,d,h,z];V[k]={...q,hn:[[.55,{k:'tia',L:q.r+.6,w:1.5,dm:20,day:5,ph:1}]]}}}
+/* Chiêu riêng của từng dạng biến hình, bảng ở dang-chieu.js. Ô nào trống thì dùng chiêu gốc */
+const DC={};if(typeof DANG_M!=='undefined')for(const k in DANG_M){const q=DANG_M[k],c=q.c?q.c(Z):{};DC[k]={...c,goc:q.goc}}
+/* Tuyệt kỹ của người mang Stand: Stand cùng ra tay */
+for(const k in LT.STAND){const d=TK[k];if(!d||!LT.STAND[k].h)continue;const c=LT.STAND[k];d[3][0][2]={...d[3][0][2],.13:a=>{const z=Z.lien(c.c,.01,{n:40,k:1.4});LT.ra(a,c.h,{dur:2.4,pose:'lien',ev:z[0][2]},{l:'danh',r:3})}}}
+LT.noi(Z.X,Z);
+/* Dấu ấn riêng của nhân vật gốc: thêm một lớp hiệu ứng nổ ra ở cuối mỗi chiêu (dau-an.js) */
+const DA=DAU_AN.B=DAU_AN(Z),danh=o=>o&&o.l==='danh'?1:0;for(const k in DA)if(S[k]){N[k].forEach((o,i)=>GAN_DAU_AN(Z,DA,k,{ev:o[3][2],dich:danh(o[4])},danh(o[4])?.8:.7));GAN_DAU_AN(Z,DA,k,{ev:S[k][3][2],dich:1},1.2);if(TK[k])GAN_DAU_AN(Z,DA,k,{ev:TK[k][3][2],dich:1},1.6)}
+const dauR4=R=>{for(const k in DA)if(R[k])GAN_DAU_AN(Z,DA,k,{ev:R[k][3][0][2],dich:danh(R[k][3][1])},1);return R};
+/* Kỹ năng 4 riêng từng người (chieu-rieng.js) */
+const MAU4=['#ff6a5a','#ffb04a','#ffd86a','#7ad06a','#4ac8b0','#5ab0ff','#7a7aff','#b88aff','#ff8ac0','#c8d0e0'],R4=ds=>dauR4(CHIEU_RIENG(Z,ds,(k,h)=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[2]||MAU4[h%10],k=>{let g=0,n=0;for(const i of[0,1]){const o=N[k]&&N[k][i];if(o&&o[4].l==='danh'){n++;g+=o[4].r}}return n&&g/n<4.7?1:0},k=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[0]||''));
+return{N,V,S,TK,DC,R4,Z}};
