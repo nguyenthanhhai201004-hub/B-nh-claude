@@ -157,6 +157,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:1px
 <script src="nhan-vat.js"></script>
 <script src="hieu-ung.js"></script>
 <script src="thu-hinh.js"></script>
+<script src="quan-co.js"></script>
 <script src="linh-thu.js"></script>
 <script src="linh-bang.js"></script>
 <script src="khuon-moi.js"></script>
@@ -348,7 +349,7 @@ oo.forEach((b,i)=>b.onclick=()=>{o2=i;veP()});h.querySelectorAll('[data-dk]').fo
 h.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')dongP()});h.addEventListener('keyup',e=>e.stopPropagation());$('cpx').onclick=dongP;$('b-cap').onclick=()=>moCap(C2[0]?'':S.sel);$('dkhac').onclick=()=>h.hidden?moCap(''):dongP();
 $('cpr').onclick=()=>{const K=L.filter(x=>!C2.includes(x.v));chonP(K[Math.floor(Math.random()*K.length)].v)};$('cpv').onclick=()=>{const m=O.dau.cap(C2[0],C2[1],dk);if(m)tin(m,4500);else dongP()}}
 /* Bảng xem kỹ năng 4 (chiêu riêng) và chọn kỹ năng 5: tìm theo tên nhân vật, tên truyện hoặc tên chiêu */
-{const h=$('tuchon'),q=$('tco'),l=$('tcl');let ai='',oo=3,L2=null;const kho2=()=>O.khoChieu().map(({k,l})=>{const g=truyen[k]||GOC[k]||'',x={k,l,t:nameOf(k),p:g,u:0};x.n=bo(x.t);x.w=x.n.split(' ');x.h=bo([g,TAT[g]||'',...l].join(' '));x.hw=x.h.split(' ');return x});
+{const h=$('tuchon'),q=$('tco'),l=$('tcl');let ai='',oo=3,L2=null;const kho2=()=>O.khoChieu().filter(x=>!x.cam).map(({k,l})=>{const g=truyen[k]||GOC[k]||'',x={k,l,t:nameOf(k),p:g,u:0};x.n=bo(x.t);x.w=x.n.split(' ');x.h=bo([g,TAT[g]||'',...l].join(' '));x.hw=x.h.split(' ');return x});
 const dongT=()=>{h.hidden=true;q.value='';if(h.contains(document.activeElement))document.activeElement.blur()},dau=()=>{const c=O.chieuCua(ai);h.querySelectorAll('header [data-o]').forEach(b=>{const o=+b.dataset.o,m=document.createElement('small');m.textContent='Kỹ năng '+(o+1)+(o===3?', chiêu riêng':O.docQuyen(ai)?', độc quyền':'');b.replaceChildren(m,c[o].n);b.setAttribute('aria-pressed',o===oo)})};
 const lay=(k,i)=>{O.chepDat(ai,k,i,oo);const t=O.chieuCua(ai)[oo].n;if(S.sel===ai)chieuUI();dongT();tin(`Kỹ năng ${oo+1} của ${by[ai].n}: ${t}. Trong trận bấm phím ${oo+1}.`,4200)};
 const khoa=()=>oo===3||O.docQuyen(ai),veT=()=>{q.disabled=$('tcr').disabled=!!khoa();if(khoa()){const c=O.chieuCua(ai)[oo],e=document.createElement('p'),n=document.createElement('b');n.textContent=c.n;e.append(n,document.createElement('br'),c.d,document.createElement('br'),(oo===3?'Đây là chiêu riêng của ':'Đây là chiêu độc quyền của ')+by[ai].n+', không đổi được và không ai sao chép được.');l.replaceChildren(e);return}const s=bo(q.value),Q=s.split(' '),tim=sai=>L2.map(x=>[diem(x,s,Q,sai),x]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);let K=s?tim(false):L2;if(!K.length)K=tim(true);const[ck,ci]=O.chep(ai,oo);l.replaceChildren(...K.slice(0,30).map(x=>{const g=document.createElement('section'),b=document.createElement('b'),m=document.createElement('small'),d=document.createElement('div');b.textContent=x.t;m.textContent=x.p;x.l.forEach((n,i)=>{const e=document.createElement('button');e.type='button';e.textContent=n;e.setAttribute('aria-pressed',x.k===ck&&i===ci);e.onclick=()=>lay(x.k,i);d.append(e)});g.append(b,m,d);return g}));if(!K.length)l.textContent='Không thấy ai hay chiêu nào tên này.';l.scrollTop=0};

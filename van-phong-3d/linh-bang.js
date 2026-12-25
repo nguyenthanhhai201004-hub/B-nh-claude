@@ -34,3 +34,9 @@ Object.assign(LT.STAND,{
 'ong-dung':{h:'bd-ong-dung',n:'Ông Đùng',c:['#7af0c8','#c8d86a'],k:1.85,p:.45,manh:1.08,don:Z=>[Z.dat('#7af0c8',14,{R:3.8,ch:.7}),Z.gai('#8a8f86',13,{c2:'#6f756c',cao:1.8,r:.3,n:8}),Z.roi((b,i)=>{b.add(Z.X.U.mid,'#8a8f86',0,.3,0,.42,.36,.4);b.add(Z.X.U.mid,'#6a9a58',0,.58,0,.3,.12,.3)},14,{c:'#7af0c8',cao:6,R:1.9})]}});
 LT.STAND['x-tram-ca']={h:'bd-ganh',n:'Bóng Gánh',c:'#ffb648',k:1.05,y:0,x:.85,z:-.75,day:1.2};
 LT.STAND['x-co-gom']={h:'bd-ban-xoay',n:'Bàn Xoay',c:'#6ac8a8',k:1.02,y:.28,x:.95,z:-.7,day:1.4}}
+/* ---- Quân cờ bóng của Dạ Kỳ: trồi lên từ vũng tối, đứng sau lưng chủ rồi tự lao vào đánh. Hình thú: quan-co.js, hình Sĩ: hinh-19.js ---- */
+{const c=['#ff3c28','#ffb27a'];Object.assign(LT.QUAI,{
+'qc-si':{h:'bd-si-co',n:'Bóng Sĩ',c,k:1.12,bong:1,p:.8,don:Z=>[Z.chem('#ff3c28',10,{n:2,R:2.7,c2:'#ffd8a8',ho:3,tien:1.3}),Z.lao('#ff5a34',11,{xa:4.4,day:8}),Z.chem('#ff3c28',11,{n:3,R:2.4,c2:'#e8d6ae',ho:1,tien:1})]},
+'qc-ma':{thu:'qc-ma',n:'Bóng Mã',c,k:.98,bong:1,p:1.1,don:['huc','vo','huc']},
+'qc-tuong':{thu:'qc-tuong',n:'Bóng Tượng',c,k:.98,bong:1,p:.5,manh:1.05,don:['dap','quet','dap']},
+'qc-xe':{thu:'qc-xe',n:'Bóng Xe',c,k:.98,bong:1,p:.65,don:['huc','quet','huc']}})}
