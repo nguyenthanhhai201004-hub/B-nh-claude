@@ -84,16 +84,16 @@ const buocQuai=(e,dt,t)=>{const o=e.chu,a=e.a,d=o.D,M=C.DD.M;e.tt+=dt;if(!d&&!e.
  return true};
 const buoc=(dt,t)=>{for(let i=DS.length;i--;){const e=DS[i];let con=false;try{con=e.loai==='stand'?buocStand(e,dt,t):buocQuai(e,dt,t)}catch(x){console.error(x);cat(e)}if(!con){DS.splice(DS.indexOf(e),1)}}};
 /* Vào trận: dựng sẵn Stand và quái để lúc gọi không bị khựng */
-const HANG=[];const chuanBi=a=>{const k=nha(a);if(a.D&&a.D.kit==='x-da-ky')HANG.push(...(QUAN_DOAN.chuanBi()||[]));if(k)HANG.push(()=>{if(a.D)lay(a,k)});for(const o of a.D.k)for(const m of o.ai.lc||[]){const q=QUAI[m];if(q)HANG.push(()=>{const n=q.thu||q.h;if((KHO.get(n)||[]).length)return;const b=q.thu?taoThu(q.thu):taoNguoi(n);cat({a:b})});else if(m!==k)HANG.push(()=>{if((KHO.get(m)||[]).length)return;cat({a:taoNguoi(m)})})}};
-const nhip=(dt,t)=>{if(!C)return;if(HANG.length&&(nhip.c=(nhip.c||0)-dt)<=0){nhip.c=.12;HANG.shift()()}if(DS.length)buoc(dt,t);QUAN_DOAN.nhip(dt,t);for(const a of C.P)if(a.kh&&a.kh.thu&&a.g.visible)thanDong(a,dt,t)};
-const tat=()=>{HANG.length=0;QUAN_DOAN.tat();for(const e of DS){if(e.loai==='goi')e.het=1;else e.bo=1}};
+const HANG=[];const chuanBi=a=>{const k=nha(a);if(k)HANG.push(()=>{if(a.D)lay(a,k)});for(const o of a.D.k)for(const m of o.ai.lc||[]){const q=QUAI[m];if(q)HANG.push(()=>{const n=q.thu||q.h;if((KHO.get(n)||[]).length)return;const b=q.thu?taoThu(q.thu):taoNguoi(n);cat({a:b})});else if(m!==k)HANG.push(()=>{if((KHO.get(m)||[]).length)return;cat({a:taoNguoi(m)})})}};
+const nhip=(dt,t)=>{if(!C)return;if(HANG.length&&(nhip.c=(nhip.c||0)-dt)<=0){nhip.c=.12;HANG.shift()()}if(DS.length)buoc(dt,t);for(const a of C.P)if(a.kh&&a.kh.thu&&a.g.visible)thanDong(a,dt,t)};
+const tat=()=>{HANG.length=0;for(const e of DS){if(e.loai==='goi')e.het=1;else e.bo=1}};
 /* ---- Thú làm thân cho một dạng: giấu thân người, gắn thân thú, lái theo trạng thái trận đấu ---- */
 const thanThu=(a,ma,c)=>{const k=a.kh,v=k.vien.material,o=LINH.dung(ma,k.mat,v);for(const m of[...k.muc,k.vien]){C.sc.remove(m)}const cu=[...k.muc,k.vien];cu.forEach(m=>m.geometry.dispose());k.xg.dispose();a.g.add(o.g);C.sc.add(o.than,o.vien);Object.assign(k,{thu:o,muc:[o.than,o.than,o.than],vien:o.vien,xg:o.xg,L:o.L,nd:o.nd,mom:o.mom,lod:-1,th:undefined});a.anh.o.visible=false;a.H=o.H;return o};
 const thanDong=(a,dt,t)=>{const o=a.kh.thu,s=o.s,d=a.D,ch=a.ch,S={v:d?hypot(d.wx||0,d.wz||0)+(d.lt>0?3:0):a.st==='di'?a.v:0,mo:0,vuon:0,dam:0,dap:0,quet:0,vo:a.canhMo?.5:.1,bay:a.canhMo?1:0,nga:0};if(d){if(d.s==='danh'&&d.x){const u=kep(d.tt/max(.1,d.x.t||.4));S[d.x.k==='da'?'quet':'dam']=sin(PI*kep(u*1.15));S.vuon=.7*sin(PI*u);S.mo=.6*sin(PI*u)}else if(d.s==='nga'||d.s==='thua')S.nga=d.s==='thua'?1:kep(abs(d.goc||0)/1.5);else if(d.s==='trung'||d.s==='choang'){S.vuon=-.35;S.mo=.4}else if(d.s==='do')S.dap=.6;else if(d.s==='thang'){S.mo=.8+.2*sin(t*6);S.vo=.7}else if(d.s==='ne')S.v=4}
  if(ch){const u=kep(ch.t/ch.d.dur),p=ch.d.pose;if(['dam','dam2','chem','xoc','lien','song','da2'].includes(p)){S.dam=abs(sin(u*PI*(p==='lien'||p==='song'?5:1.4)));S.vuon=.7*sin(PI*u);S.mo=.6}else if(['bai','bo','dap','chap'].includes(p)){S.dap=u<.35?-.5*sin(PI*u/.35):sin(PI*kep((u-.35)/.4));S.mo=.8*sin(PI*u)}else{S.mo=kep(u*6)*kep((.9-u)*8);S.vuon=.55*sin(PI*u)}S.vo=.55}
  const f=1-exp(-dt*13);for(const n in S)s[n]=(s[n]||0)+(S[n]-(s[n]||0))*f;s.tq=t;o.g.position.y=d?d.y||0:0;o.dong(dt,t)};
-return{STAND,QUAI,DS,set C(v){C=v},get C(){return C},get X(){return X},noi(x,z){X=x;Z=z;QUAN_DOAN.noi(x,z);for(const k in QUAI){const q=QUAI[k];if(typeof q.don==='function')q.don=q.don(z)}},ra,trieu,lay,nhip,chuanBi,tat,thanThu,nha,vienM,labai,luong,
- cao:()=>{let h=QUAN_DOAN.cao();for(const e of DS)if(e.loai==='goi'&&e.a&&!e.tan)h=max(h,e.a.H*e.k*.92+(e.cf.y||0)*.7);return h},
+return{STAND,QUAI,DS,set C(v){C=v},get C(){return C},get X(){return X},noi(x,z){X=x;Z=z;for(const k in QUAI){const q=QUAI[k];if(typeof q.don==='function')q.don=q.don(z)}},ra,trieu,lay,nhip,chuanBi,tat,thanThu,nha,vienM,labai,luong,
+ cao:()=>{let h=0;for(const e of DS)if(e.loai==='goi'&&e.a&&!e.tan)h=max(h,e.a.H*e.k*.92+(e.cf.y||0)*.7);return h},
  rong:()=>{let w=0;for(const e of DS)if(e.loai==='goi'&&e.a&&!e.tan)w=max(w,e.a.H*e.k*.8);return w},
  _:{KHO,taoNguoi,taoThu,cat}}})();
 /* Hai khuôn chiêu mới cho them-chieu.js */

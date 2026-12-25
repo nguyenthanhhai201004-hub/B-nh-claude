@@ -20,7 +20,7 @@ const loft=(R,{n=20,e=2.3,open=0}={})=>{const P=[],I=[],k=open?n+1:n;R.forEach((
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();if(open){} else {const N=g.attributes.normal;for(let i=0;i<R.length;i++){}}
   // nếu pháp tuyến quay vào trong thì đảo
   {const p=g.attributes.position,N=g.attributes.normal,i=Math.floor(R.length/2)*k+Math.floor(n/4),r=R[Math.floor(R.length/2)];if(N.getX(i)*(p.getX(i)-(r[5]||0))+N.getZ(i)*(p.getZ(i)-(r[4]||0))<0){for(let q=0;q<I.length;q+=3){const t=I[q+1];I[q+1]=I[q+2];I[q+2]=t}g.setIndex(I);g.computeVertexNormals()}}
-  if(open)g.computeVertexNormals();return g};
+  if(open)g.computeVertexNormals();g.userData.loft=[R,{n,e,open}];return g};
 const el=(b,c,x,y,z,a,h,d,rx=0,ry=0,rz=0,c2)=>b.add(U.mid,c,x,y,z,a,h,d,rx,ry,rz,c2);
 /* ---- Đầu: hàm vuông, gờ mày, mũi khối ---- */
 const HX=.212,HY=.29,HZ=.238,ex2=(v,m,s)=>Math.exp(-((v-m)**2)/s);
@@ -65,7 +65,7 @@ const armU=(F,c)=>loft(F?[[.03,.03,.03],[0,.05,.052],[-.09,.043,.046],[-.2,.034,
 const armF=F=>loft(F?[[.02,.032,.034],[-.06,.036,.038],[-.16,.028,.028],[-.24,.021,.022]]:[[.03,.046,.05],[-.05,.062,.062],[-.11,.06,.056],[-.19,.044,.042],[-.27,.034,.032]],{n:14,e:2.1});
 const pantU=(w=0,F)=>loft(F?[[.05,.07,.08],[-.05,.094,.1],[-.2,.08,.086],[-.36,.06,.064],[-.46,.054,.058]]:[[.06,.08,.09],[-.03,.112+w,.115+w,.125+w],[-.14,.11+w,.115+w,.118+w],[-.26,.095+w,.104+w],[-.36,.08+w,.086+w],[-.4,.086+w,.092+w],[-.43,.077+w,.084+w],[-.47,.082+w,.088+w]],{n:16,e:2.2});
 const pantL=(w=0,F)=>loft(F?[[.03,.054,.056],[-.09,.052,.05,.064],[-.24,.038,.04,.046],[-.4,.028,.03]]:[[.04,.08+w,.086+w],[-.03,.074+w,.078+w],[-.1,.074+w,.07+w,.086+w],[-.22,.064+w,.064+w,.072+w],[-.3,.06+w,.062+w],[-.33,.068+w,.07+w],[-.36,.058+w,.06+w],[-.385,.068+w,.072+w],[-.41,.06+w,.064+w]],{n:16,e:2.2});
-const hand=(b,c,s,F,glove)=>{const k=F?1.25:1.85,y=F?-.262:-.3;b.add(U.pil,c,0,y,.004,.028*k,.036*k,.0165*k);el(b,c,s*-.022*k,y+.01,.012*k,.014*k,.022*k,.014*k);for(let i=0;i<4;i++){const f=limb(.0098*k,.0086*k,(.032+(i%3?.007:0))*k,6,2);b.add(f,glove||c,(-.0205+i*.0137)*k,y-.03*k,.004*k,1,1,1,-.42)}b.add(limb(.0115*k,.0092*k,.03*k,6,2),glove||c,-s*.029*k,y+.006,.016*k,1,1,1,-.55,0,-s*.55)};
+const hand=(b,c,s,F,glove)=>{const k=F?1.25:1.7,y=F?-.262:-.3;b.add(U.pil,c,0,y,.004,.028*k,.036*k,.0165*k);el(b,c,s*-.022*k,y+.01,.012*k,.014*k,.022*k,.014*k);for(let i=0;i<4;i++){const f=limb(.0098*k,.0086*k,(.032+(i%3?.007:0))*k,6,2);b.add(f,glove||c,(-.0205+i*.0137)*k,y-.03*k,.004*k,1,1,1,-.42)}b.add(limb(.0115*k,.0092*k,.03*k,6,2),glove||c,-s*.029*k,y+.006,.016*k,1,1,1,-.55,0,-s*.55)};
 const shoe=(b,c,sole='#2a2022',k=1)=>{b.add(loft([[-.075,.05,.19,.08,.01],[-.045,.052,.19,.082,.01],[-.02,.05,.14,.078,.0],[.03,.046,.07,.066,-.005],[.08,.048,.055,.058,-.004]],{n:16,e:2.5}),c,0,0,0,k,1,k);b.add(loft([[-.08,.055,.2,.086,.01],[-.062,.055,.2,.086,.01]],{n:16,e:2.5}),sole,0,0,0,k,1,k)};
 const beltP=(t,R,y,h,c,dot,buckle)=>{t.add(loft([[y,...R(y)],[y+h,...R(y+h)]].map(r=>[r[0],r[1],r[2],r[3]]),{n:22}),c);if(dot){const[x,f,b]=R(y);for(let i=0;i<16;i++){const a=i/16*6.283,s=Math.sin(a),q=Math.cos(a);if(q<.05)continue;t.add(U.box,dot[i%dot.length],(x+.002)*sp(s,.87),y+h*.18,(q>0?f:b)*sp(q,.87)*1.01,.022,h*.62,.012,0,a,i%2?.7:0)}}if(buckle)t.add(U.pil,buckle,0,y+h/2,R(y)[1]+.008,.03,h*.62,.012)};
 const near=(R,k)=>y=>{const r=cut(R,y-.001,y+.001)[0];return[r[1]+k,r[2]+k,r[3]+k]};

@@ -4,14 +4,14 @@ KHU.moi=[
 {k:'truc',ten:'Rừng Trúc Đền Cổ',o:[-146,53,-80,100],c:'#6fae4b',nhom:['Demon Slayer']},
 {k:'bien',ten:'Bãi Biển Hải Tặc',o:[77,-14,140,45],c:'#f0d890',nhom:['One Piece']},
 {k:'tien',ten:'Trấn Cổ Tu Tiên',o:[77,53,140,100],c:'#c98ad0',nhom:['Đấu Phá Thương Khung','Mục Thần Ký','Tây Du Ký','Huyền huyễn (chờ bạn cho tên)']},
-{k:'samac',ten:'Sa Mạc Cổ Thành',o:[-146,109,-80,157],c:'#e8c070',nhom:['Dragon Ball','Hội Nhật Thực (tự sáng tác)']},
+{k:'samac',ten:'Sa Mạc Cổ Thành',o:[-146,109,-80,157],c:'#e8c070',nhom:['Dragon Ball']},
 {k:'pho',ten:'Thành Phố Lớn',o:[-72,109,-8,157],c:'#8a98b0',nhom:['Chainsaw Man','Death Note']},
 {k:'truong',ten:'Trường Học',o:[0,109,68,157],c:'#e0806a',nhom:['Jujutsu Kaisen','Jujutsu Kaisen Modulo (đoán)','JoJo (theo tấm poster)']},
 {k:'phep',ten:'Lâu Đài Phép Thuật',o:[77,109,140,157],c:'#a88ae0',nhom:['Frieren','Phản diện']},
 {k:'rung',ten:'Rừng Đại Ngàn',o:[-146,165,-80,216],c:'#3f8a4a',nhom:['Hunter x Hunter','Attack on Titan']},
 {k:'sen',ten:'Hồ Sen',o:[-72,165,-8,216],c:'#6fc4e0',nhom:['Spy x Family','Dandadan']},
-{k:'van',ten:'Sân Vận Động',o:[0,165,68,216],c:'#d9604c',nhom:['Haikyuu!!','Liên Minh Bình Minh (tự sáng tác)']},
-{k:'vutru',ten:'Căn Cứ Vũ Trụ',o:[77,165,140,216],c:'#9ab0c8',nhom:['Thôn Phệ Tinh Không','Evangelion','Kaiju No. 8','Biệt Đội Sao Khuê (tự sáng tác)']}];
+{k:'van',ten:'Sân Vận Động',o:[0,165,68,216],c:'#d9604c',nhom:['Haikyuu!!']},
+{k:'vutru',ten:'Căn Cứ Vũ Trụ',o:[77,165,140,216],c:'#9ab0c8',nhom:['Thôn Phệ Tinh Không','Evangelion','Kaiju No. 8']}];
 KHU.znMoi=[[-149,-17,-74,103],[69,-17,143,103],[-149,98,143,219]];
 KHU.zn.push(...KHU.znMoi);
 /* Đường mới: đại lộ ngang, dọc nối các vùng với phố cũ */
