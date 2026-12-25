@@ -103,4 +103,6 @@ const man=(a,x,z,q,c,y)=>{const{add,hat,setT,slash,smoke,ring,am,shake,floorY}=L
  if(K===1){setT(d*.13,can);setT(d*.55,()=>cao(0));setT(d*.7,()=>cao(1))}else if(K===2){setT(.08,()=>cao(0));setT(.24,()=>cao(1));setT(.42,()=>cao(0))}else if(K===3)setT(.3,()=>{am('no',{x,z},.8);ring(x,y0+.04,z,g,2.6*k,.6);shake(.6)});else{setT(d*.18,can);setT(d*.5,can)}};
 /* Lúc đang lao tới (Z.goi): gần đối thủ thì nhún người, há miệng, chồm lên */
 const san=(o,a,b,dt,k,y)=>{o.yd=y;const s=o.s,p=o.position,K=KIEU[o.loai]||1;let n=0;if(b){const D=hypot(b.g.position.x-p.x,b.g.position.z-p.z);n=kep((2.6+k*.5-D)/1.7)}s.vuon+=(n-s.vuon)*min(1,dt*12);s.mo+=((n>.25?1:K===4||K===5?.3:0)-s.mo)*min(1,dt*14);s.nhay=n;p.y=y+(K===1?sin(n*PI*.6)*.45*k:0);if(LT.X&&random()<dt*26)LT.X.hat(p.x+(random()-.5)*.5*k,y+(K===1?.08:.5*k),p.z+(random()-.5)*.5*k,(random()-.5),.5+random(),(random()-.5),random()<.4?o.opt.g:'#d8ccb4',{o:random()<.4?4:2,s:.12*k,s2:.4*k,d:.4,k:2,op:.7})};
-return{m,tao,san,LOAI,KIEU,toi}})();
+/* Thú thân dài bò theo đường F(u, t, s): s=1 là đầu, s=0 là chót đuôi, cùng kiểu đường với X.voi nên thay thẳng vào chiêu cũ */
+const duong=(X,loai,mau,opt,d,F,{k=1,mo=.45,re=.86}={})=>{const o=m(loai,mau,opt)(null,0),N=(o.opt.n||22),S={u:0,t:0};o.tay=1;o.L.F=(x,i)=>F(S.u,S.t,Math.max(0,Math.min(1,1-Math.max(0,i)/N)));o.L.kR=.001;return X.add(o,d,(o,u,dt,t)=>{S.u=u;S.t=t;o.s.mo=u>.2&&u<.75?1:mo;o.L.kR=Math.max(.001,k*Math.min(1,u*8)*(u>re?(1-u)/(1-re):1))})};
+return{m,tao,san,duong,LOAI,KIEU,toi}})();
