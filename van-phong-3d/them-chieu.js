@@ -51,4 +51,4 @@ Object.assign(Z,{
  dan:(c,c2='#fff0c0',k=1)=>()=>obj(b=>{b.ball(c,0,0,0,.05*k,.05*k,.17*k);b.ball(c2,0,0,.09*k,.03*k,.03*k,.07*k)}),
  toe:c=>a=>{const[x,y,z]=goc(a);no(x,y,z,c,.7,8);smoke(x,y,z,'#d8d8dc',4,.4);shake(.2)},
  lap:(n,nhip,f)=>a=>{for(let i=0;i<n;i++)setT(i*nhip,()=>f(a,i))}});
-Object.assign(Z,{bung,dich});return{...Z,...LT_KHUON(Z,X),...KHUON_MOI(Z,X),X}};
+Object.assign(Z,{bung,dich});return{...Z,...LT_KHUON(Z,X),...KHUON_MOI(Z,X),...KHUON_BA(Z,X),X}};

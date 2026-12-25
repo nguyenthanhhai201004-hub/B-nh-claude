@@ -61,6 +61,6 @@ LOP_RIENG.them({
 });
 }
 /* Gắn vào sổ chiêu: N, S, TK, DC, R4 là các bảng trong chieu.js */
-LOP_RIENG.gan=(X,Z,{N,S,TK,DC,R4})=>{const L=LOP(X);LOP_RIENG.L=L;Z.L=L;for(const k in LOP_RIENG.B){const R=LOP_RIENG.B[k](X,L,Z),dich=(a,l)=>l?Z.dich(a,7):[a.x,a.fy,a.z],go=(ev,i,m,l)=>{if(!ev)return;const t=Math.max(...Object.keys(ev).map(Number).filter(v=>v<.99));if(R.dau){let q=.0312;while(ev[q.toFixed(4)])q+=.0007;ev[q.toFixed(4)]=a=>R.dau(a,m*.85,i)}if(R.cuoi)ev[Math.min(.965,t+.0131).toFixed(4)]=a=>{const p=dich(a,l);R.cuoi(a,p[0],p[1],p[2],m,i)}};
+LOP_RIENG.gan=(X,Z,{N,S,TK,DC,R4})=>{const L=LOP(X);LOP_RIENG.L=L;LOP_RIENG.Z=Z;Z.L=L;for(const k in LOP_RIENG.B){const R=LOP_RIENG.B[k](X,L,Z),dich=(a,l)=>l?Z.dich(a,7):[a.x,a.fy,a.z],go=(ev,i,m,l)=>{if(!ev)return;const t=Math.max(...Object.keys(ev).map(Number).filter(v=>v<.99));if(R.dau){let q=.0312;while(ev[q.toFixed(4)])q+=.0007;ev[q.toFixed(4)]=a=>R.dau(a,m*.85,i)}if(R.cuoi)ev[Math.min(.965,t+.0131).toFixed(4)]=a=>{const p=dich(a,l);R.cuoi(a,p[0],p[1],p[2],m,i)}};
  const D=DC[k];if(D&&D.goc){for(let i=0;i<3;i++)if(D[i]&&typeof D[i]!=='string')go(D[i][3][0][2],i,i<2?.85:1.2,1);continue}
  if(N[k])N[k].forEach((o,i)=>go(o[3][2],i,.8,o[4]&&o[4].l==='danh'?1:0));if(S[k])go(S[k][3][2],2,1.05,1);if(TK[k])go(TK[k][3][2],3,1.35,1);if(R4[k]&&R4[k][3])go(R4[k][3][0][2],4,.95,R4[k][3][1].l==='danh'?1:0)}};

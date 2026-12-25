@@ -3,3 +3,5 @@ const CANSUC={"cham-soc-khach":0.6,"cong-no":1.028,"dang-bai-live":1.178,"don-ha
 
 /* Nhân vật gốc: chỉnh theo 168 trận đấu thử giữa họ với nhau */
 Object.assign(CANSUC,{'x-da-ky':.74,'x-moc-tinh':.85,'x-tram-ca':.78,'x-con-thoi':1.06,'x-vuc-tham':1.05,'x-co-gom':1.02,'x-bach-lac':1.5,'x-chua-rong':1.07,'x-kinh-lam':1.05});
+/* Bạch Dực, Liên Minh Bình Minh, Hội Nhật Thực: chỉnh theo 368 trận đấu thử, thắng khoảng 55% */
+Object.assign(CANSUC,{'x-bach-duc':1.22,'x-chieu-duong':1.1,'x-te-te':1.19,'x-phi-van':1.15,'x-hai-trieu':1.07,'x-an-nguyet':1.2,'x-hoa-quang':1.28,'x-sam':1.13,'x-hai-dang':1.27,'x-thach-no':1.13,'x-hac-nhat':1.26,'x-tu-phong':1.25,'x-he-tuong':1.22,'x-mac-quai':1.23,'x-mau-so-khong':1.19});
