@@ -50,7 +50,7 @@ const thuaCo=(cam,net)=>{for(const n of CO){const s=n.geometry.boundingSphere,D=
 /* ---- Chọn mức hình theo sức máy: đo một lần lúc mở, sau đó chỉ giảm nếu máy đuối, không dò lên dò xuống ---- */
 /* Mức người dùng tự chọn: [mức cảnh, độ nét khung ra, độ nét khung trong, mẫu khử răng cưa]; d: điểm ảnh thật của màn hình, k: đủ 4K */
 const CHAT={thap:[4,(d,k)=>Math.min(1,d),(d,k)=>.75,2],tb:[2,(d,k)=>d,(d,k)=>Math.min(1.25,d),4],cao:[1,(d,k)=>k,(d,k)=>Math.min(k,Math.max(1.5,d)),4],sieu:[0,(d,k)=>k,(d,k)=>k,4]},HZ=[60,72,75,90,100,120,144,165,180,240];
-const chinhNet=(R,lite,datMuc,SR)=>{const goc=lite?'tu':'4k';let che=goc,nhipDat=0,duoi=0;try{const v=JSON.parse(localStorage.getItem('vp3d-do-hoa'))||{};if(CHAT[v.c])che=v.c;if([30,60,120].includes(v.f))nhipDat=v.f}catch(e){}const dpr=()=>self.devicePixelRatio||1,tran=()=>Math.min(3,Math.max(dpr(),lite?1:1.5));
+const chinhNet=(R,lite,datMuc,SR)=>{const goc=lite?'tu':'4k';let che=goc,nhipDat=0,duoi=0;try{const v=JSON.parse(localStorage.getItem('vp3d-do-hoa'))||{};if(CHAT[v.c])che=v.c;if([30,60,120].includes(v.f))nhipDat=v.f}catch(e){}const dpr=()=>self.devicePixelRatio||1,tran=()=>Math.min(lite?2:3,Math.max(dpr(),lite?1:1.5));
  let hz=60,pr=0,muc=0,chia=1,js=2,ve=0,phanMem=false,fps=0,t=0,xau=0,nghi=6,thu=null,khoa=0,goi=0;const HG=new Set(),PM=/swiftshader|llvmpipe|basic render|software/i,ten=()=>{try{const c=R.getContext(),e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e?e.UNMASKED_RENDERER_WEBGL:c.RENDERER)||''}catch(e){return''}};const F=new Float32Array(600),kho=[];let i=0,n=0;const dat=v=>{v=Math.round(v*20)/20;if(Math.abs(v-pr)<.04)return;pr=v;SR.on?SR.dat(v,CHAT[che]?CHAT[che][3]:muc<2?4:2):(R.setPixelRatio(v),SR.cham())},ngoai=()=>{const b=che!=='tu';SR.bat(b);if(b)SR.datRa(SR.ra4k());pr=0},mucDat=m=>{muc=m;datMuc(m)},
  /* Nhịp chọn tay: chia nhịp màn hình cho gần số đã chọn nhất */
  cacNhip=()=>nhipDat?[Math.max(1,Math.round(hz/nhipDat))].map(c=>[c,hz/c]):[1,2,3].map(c=>[c,hz/c]).filter(([c,r])=>r>=48&&r<=170);
@@ -64,7 +64,7 @@ const chinhNet=(R,lite,datMuc,SR)=>{const goc=lite?'tu':'4k';let che=goc,nhipDat
     const o4=SR.ra4k(),d1=Math.min(o4,Math.max(1,dpr())),RA=o4-d1>.2?[o4,d1]:[o4],N=cacNhip();
     for(const[c,r]of N)for(const o of RA){SR.datRa(o);K.length=0;for(let m=0;m<4;m++){if(m===3&&o!==RA[RA.length-1])break;const k=lay(m),con=1000/r*.8-Math.min(4,js),p=Math.sqrt(Math.max(0,(con-k.a)/k.b));if(k.a>con*.8&&m===0&&o!==RA[RA.length-1])break;if(p>=[.6,.55,.5,.6][m]*Math.max(o,1.2)||m===3&&c===N[N.length-1][0]){chia=c;mucDat(m);pr=0;dat(Math.max(.65,Math.min(o,p)));ve=k.a+k.b*pr*pr;return}}}
     return}
-   const d0=0,x=lay(d0);if(x.cham){phanMem=x.a>150;mucDat(3);chia=1;pr=0;dat(.6);ve=x.a;return}
+   const d0=lite?1:0,x=lay(d0);if(x.cham){phanMem=x.a>150;mucDat(3);chia=1;pr=0;dat(.6);ve=x.a;return}
    const nhip=cacNhip();for(const[c,r]of nhip)for(let m=d0;m<3;m++){const k=lay(m),con=1000/r*.76-Math.min(5,js),p=Math.sqrt(Math.max(0,(con-k.a)/k.b)),can=Math.min(dpr(),1.4)*(c===1?.86:.95);if(p>=can){chia=c;mucDat(m);pr=0;dat(Math.min(tran(),p));ve=k.a+k.b*pr*pr;return}}
    const k=lay(3),[c,r]=nhip[nhip.length-1]||[1,hz];chia=c;mucDat(3);pr=0;dat(Math.max(.65,Math.min(tran(),Math.sqrt(Math.max(0,(1000/r*.76-Math.min(5,js)-k.a)/k.b)))));ve=k.a+k.b*pr*pr},
   /* Nhịp chuẩn theo màn hình: làm tròn để chuyển động không rung */
