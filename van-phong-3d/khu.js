@@ -1,24 +1,26 @@
 /* Khu nhà ở, trung tâm mua sắm, công viên. Toạ độ khai báo trước để cỏ cây tránh ra. */
-const KHU={nha:i=>[-69+(i%8)*5.1,[-12.5,-4,8,16.5][Math.floor(i/8)]],mall:[32,-9,62,19],san:[-26,32,-4,45],choi:[3,32,27,45],vo:[39,29,55,41],voY:.3};
-KHU.fl=[...A.map((a,i)=>{const[x,z]=KHU.nha(i);return[x-2.1,z-2.1,x+2.1,z+2.1]}),[KHU.mall[0]-.25,KHU.mall[1]-.25,KHU.mall[2]+.25,KHU.mall[3]+.25]];
+/* DAO: hai mươi nhân vật chính đi lại quanh bản đồ, ở chung hai người một nhà. Người khác trong đội vắng mặt, có việc hoặc có trận mới ra. */
+const KHU={DAO:['truong','kiem-soat','ngan-hang','hoa-don-sao-ke','hoa-don','tien-quy','cong-no','kho-gia-thanh','luong-bhxh','hach-toan','truong-ban-hang','kiem-duyet','thi-truong','gia-lai-lo','viet-noi-dung','don-hang','cham-soc-khach','dang-bai-live','xu-huong','phap-ly'],nha:i=>[-67+(i%5)*8.4,[-4,8][Math.floor(i/5)]],loi:[],mall:[32,-9,62,19],san:[-26,32,-4,45],choi:[3,32,27,45],vo:[39,29,55,41],voY:.3};
+KHU.DS=KHU.DAO.map(id=>A.find(a=>a.id===id)).filter(Boolean);KHU.HO=Array.from({length:10},(_,i)=>KHU.DS.slice(i*2,i*2+2));
+KHU.fl=[...KHU.HO.map((a,i)=>{const[x,z]=KHU.nha(i);return[x-2.1,z-2.1,x+2.1,z+2.1]}),[KHU.mall[0]-.25,KHU.mall[1]-.25,KHU.mall[2]+.25,KHU.mall[3]+.25]];
 const xayKhu=C=>{const{T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,pull,wall,win,shelf,pot,sofa,bench,floor,plank,tile,sign,base,rug,block,anim,tree,books,SH,DH,X,mat,lit,wd,wd2,wl,rnd,spots}=C;
 /* ================= KHU NHÀ ================= */
-const HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5','#d98a4a','#4f9ab0','#b05a4a'];
-{const cv=document.createElement('canvas');cv.width=1280;cv.height=640;const g=cv.getContext('2d');const veBien=()=>A.forEach((a,i)=>{const x=i%4*320,y=Math.floor(i/4)*80;g.clearRect(x,y,320,80);g.fillStyle=HC[i%10];g.beginPath();g.roundRect?g.roundRect(x+4,y+4,312,72,20):g.rect(x+4,y+4,312,72);g.fill();g.fillStyle='#fff';g.font='700 34px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';let s=a.n;while(g.measureText(s).width>286)s=s.slice(0,-2);g.fillText(s===a.n?s:s+'…',x+160,y+42)});
+const k8=(x,z)=>['#ff9ac0','#ffd35c','#c9a5ee','#ffffff'][Math.abs(Math.round(x+z))%4],HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5','#d98a4a','#4f9ab0','#b05a4a'];
+{const cv=document.createElement('canvas');cv.width=1280;cv.height=640;const g=cv.getContext('2d');const veBien=()=>KHU.HO.forEach((h,i)=>{const x=i%4*320,y=Math.floor(i/4)*80;g.clearRect(x,y,320,80);g.fillStyle=HC[i%10];g.beginPath();g.roundRect?g.roundRect(x+4,y+4,312,72,20):g.rect(x+4,y+4,312,72);g.fill();g.fillStyle='#fff';g.font='700 34px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';let s=h.map(a=>a.n).join(', ');let co=34;while(co>19&&g.measureText(s).width>286)g.font=`700 ${--co}px "Be Vietnam Pro",sans-serif`;const s0=s;while(g.measureText(s).width>286)s=s.slice(0,-2);g.fillText(s===s0?s:s+'…',x+160,y+42)});
  const t=new T.CanvasTexture(cv);t.encoding=T.sRGBEncoding;t.anisotropy=8;KHU.bien=()=>{veBien();t.needsUpdate=true};KHU.bien();const P=[],V=[],I=[];
- A.forEach((a,i)=>{const[x,z]=KHU.nha(i),c=HC[i%10];rf.box('#d8cdbb',x,-.35,z,4.3,.35,4.3);b.box(i%2?'#dcb68a':'#c99f72',x,-.05,z,4,.054,4);
+ KHU.HO.forEach((h,i)=>{const[x,z]=KHU.nha(i),c=HC[i%10];rf.box('#d8cdbb',x,-.35,z,4.3,.35,4.3);b.box(i%2?'#dcb68a':'#c99f72',x,-.05,z,4,.054,4);
   const w=(x1,z1,x2,z2,h)=>{const v=x1===x2,L=v?Math.abs(z2-z1):Math.abs(x2-x1);b.box(i%3?'#fbf3e6':'#f3e6d6',(x1+x2)/2,0,(z1+z2)/2,v?.12:L,h,v?L:.12);b.box(wd2,(x1+x2)/2,h,(z1+z2)/2,v?.18:L+.06,.06,v?L+.06:.18);block((x1+x2)/2,(z1+z2)/2,v?.14:L,v?L:.14,.16)};
   w(x-2,z-2,x+2,z-2,2.2);w(x-2,z-2,x-2,z+.2,2.2);w(x+2,z-2,x+2,z+.2,2.2);w(x-2,z+.2,x-2,z+2,.75);w(x+2,z+.2,x+2,z+2,.75);w(x-2,z+2,x-.62,z+2,.5);w(x+.62,z+2,x+2,z+2,.5);
   for(let k=0;k<8;k++)rf.add(U.box,k%2?c:'#f6efe2',x-1.98+k*.565,2.28,z-1.35,.56,.07,1.9,.42,0,0);rf.box('#a5806a',x+1.3,2.2,z-2,.4,1.1,.4);b.box(wd2,x+.9,.85,z-1.94,1.2,.9,.05);glow.box('#ffd98a',x+.9,.92,z-1.91,1.06,.76,.03);b.box(wd2,x+.9,.92,z-1.89,.05,.76,.03);
   // giường, đèn ngủ, bàn, tủ, thảm
-  const bx=x-1.35,bz=z-.78;b.box(wd,bx,0,bz,.98,.2,2);b.box(wd,bx,0,bz-1,1.02,.75,.08);b.pil('#fffaf2',bx,.27,bz,.94,.16,1.93);b.pil('#ffffff',bx,.39,bz-.7,.6,.14,.34);b.pil(c,bx,.31,bz+.42,.99,.14,1.08);block(bx,bz,.98,2,.06);seat({t:'nha',own:a.id,k:'giuong',x:bx,z:bz-.1,r:0,h:.35,side:1});
+  h.forEach((a,q)=>{const s=q?1:-1,bx=x+s*1.35,bz=z-.78;b.box(wd,bx,0,bz,.98,.2,2);b.box(wd,bx,0,bz-1,1.02,.75,.08);b.pil('#fffaf2',bx,.27,bz,.94,.16,1.93);b.pil('#ffffff',bx,.39,bz-.7,.6,.14,.34);b.pil(c,bx,.31,bz+.42,.99,.14,1.08);block(bx,bz,.98,2,.06);seat({t:'nha',own:a.id,k:'giuong',x:bx,z:bz-.1,r:0,h:.35,side:-s})});
   b.box(wd2,x-.55,0,z-1.72,.42,.44,.36);b.cyl('#caa44b',x-.55,.44,z-1.72,.016,.2);lamp.add(U.cone,'#ffdf9c',x-.55,.6,z-1.72,.13,.16,.13);block(x-.55,z-1.72,.42,.36,.06);
-  b.box(wd,x+1.45,0,z-.6,.72,DH,1.2);b.box('#f3e2c8',x+1.45,DH,z-.6,.76,.04,1.24);b.box('#dfe4e8',x+1.5,DH+.04,z-.75,.3,.22,.03,-.9);b.cyl('#d9835f',x+1.5,DH+.04,z-.2,.055,.09);b.ball('#79b854',x+1.5,DH+.2,z-.2,.09,.1,.09);block(x+1.45,z-.6,.72,1.2,.08);
   b.box(wd2,x+1.62,0,z+1.3,.5,.62,.9);for(let k=0;k<5;k++)b.box(['#d9604c','#2f8587','#f0c05a','#f6efe2','#6d76ad'][k],x+1.6,.64,z+1+k*.09,.22,.26,.07);block(x+1.62,z+1.3,.5,.9,.06);b.pil(c,x+.1,.012,z+.55,1.5,.03,1.1);
   land.box('#7a5638',x-1.1,-.1,z+2.55,.06,.75,.06);land.box(c,x-1.1,.62,z+2.55,.34,.24,.22);land.pil('#d9d2c2',x,-.07,z+2.5,.85,.07,.5);
   const u=i%4/4,v=1-Math.floor(i/4)/8,n=P.length/3,yy=2.55,zz=z-.42;P.push(x-1.15,yy-.29,zz,x+1.15,yy-.29,zz,x+1.15,yy+.29,zz-.06,x-1.15,yy+.29,zz-.06);V.push(u,v-.125,u+.25,v-.125,u+.25,v,u,v);I.push(n,n+1,n+2,n,n+2,n+3)});
  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('uv',new T.Float32BufferAttribute(V,2));G.setIndex(I);sc.add(new T.Mesh(G,new T.MeshBasicMaterial({map:t,transparent:true})));
- for(let i=29;i<32;i++){const[x,z]=KHU.nha(i);tree(x,z,1.3,i%2?'anh':'tan');block(x,z,.6,.6)}
+ for(let i=0;i<11;i++)for(const z of[-13.4,17.6]){const x=-71+i*3.9+(z>0?1.6:0),q=z+Math.sin(i*2.3)*1.5;tree(x,q,.95+(i*7%5)*.1,['tan','anh','vang'][(i+(z>0?1:0))%3]);block(x,q,.5,.5)}
+ for(const x of[-62.8,-54.4,-46,-37.6])for(const z of[-4,8]){for(let k=0;k<6;k++)lf(U.leaf[k%3],'bui',x+Math.sin(k*1.05)*1.1,.1,z-.6+Math.cos(k*1.05)*1.1,.42,.4,.42,k);land.cyl('#d9d2c2',x,-.1,z-.6,.7,.5);land.ball(k8(x,z),x,.55,z-.6,.42,.42,.42);block(x,z-.6,2.4,2.4)}
  for(let k=0;k<8;k++)[-8.4,12.3].forEach(z=>{const x=-66.4+k*5.1;if(k%2)tree(x,z+(z<0?0:.0),.75,k%4===1?'vang':'tan');else{land.cyl('#4d5058',x,-.1,z,.05,2.3);lamp.ball('#ffe2a0',x,2.3,z,.15)}if(k%2)block(x,z,.35,.35)});
  bench(-52,1.2,0);bench(-41.8,1.2,0);bench(-62.2,1.2,0)}
 /* ================= TRUNG TÂM MUA SẮM ================= */

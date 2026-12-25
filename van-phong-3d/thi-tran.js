@@ -4,8 +4,8 @@ KHU.zn=[[-75,23,-27,48],[-75,46,70,101]];
 KHU.fl.push([KHU.st[0]-.25,KHU.st[1]-.25,KHU.st[2]+.25,KHU.st[3]+.25]);
 /* Đường nhựa: [x1,z1,x2,z2]; dài theo cạnh lớn hơn */
 KHU.duong=[[-73,47.6,68,50.4],[-27.8,26,-25,99],[22.4,47.6,25.2,99],[-73,96.4,68,99],[-73,69.4,-25,71.6]];
-/* 34 căn nhà mới: 6 cột, 6 hàng, chừa hai ô làm sân chơi */
-KHU.pho=[];[31,41,57,64.6,78,88.5].forEach((z,r)=>{for(let c=0;c<6;c++)if(!(r===4&&(c===2||c===3)))KHU.pho.push([-69.4+c*7.6,z,r*6+c])});
+/* Một dãy sáu căn nhà phố; chỗ còn lại là hồ sen, vườn cây và sân chơi */
+KHU.pho=[0,1,2,3,4,5].map(c=>[-69.4+c*7.6,41,c+6]);KHU.loi.push([-68,53,-33,68.6],[-51.4,51.5,-49.4,70]);
 const xayTran=C=>{const{T,U,Bag,tex,sc,b,land,rf,gl,lamp,glow,lf,seat,wall,win,pot,bench,floor,tile,sign,base,block,anim,tree,mat,wd,wd2,wl,SH}=C,L8=(()=>{const g=new T.CylinderGeometry(1,1,1,7);g.translate(0,.5,0);return g})(),QN=new T.IcosahedronGeometry(1,1),qua=(b,c,x,y,z,r,h=r,d=r)=>b.add(QN,c,x,y,z,r,h,d),HC=['#d9604c','#3f8a86','#e0a94f','#6d86b8','#c9708f','#6f9a52','#8a6fb5','#d98a4a'];
 /* ---- Đường, vạch kẻ, đèn đường ---- */
 KHU.duong.slice(0,5).forEach(([x1,z1,x2,z2],k)=>{const w=x2-x1,d=z2-z1,ng=w>d;land.box('#d5cfc4',(x1+x2)/2,-.12,(z1+z2)/2,w+(ng?0:1),.03+k*.001,d+(ng?1:0));b.box('#747883',(x1+x2)/2,-.1,(z1+z2)/2,w,.024+k*.002,d);const L=ng?w:d;for(let i=2;i<L-1;i+=3)b.box('#f4f0e4',ng?x1+i:(x1+x2)/2,-.066,ng?(z1+z2)/2:z1+i,ng?1.3:.1,.006,ng?.1:1.3)});
@@ -27,6 +27,16 @@ KHU.pho.forEach(([x,z,i])=>{const c=HC[i%8],kieu=(i*7+(i>>2))%4,w=['#fbf3e6','#f
  if(i%3===0){tree(x-2.3,z+2.7,.62,i%2?'anh':'tan');block(x-2.3,z+2.7,.4,.4)}else if(i%3===1){for(let q=0;q<4;q++)lf(U.leaf[q%3],'bui',x+1.5+q*.42,.12,z+3.3,.3,.28,.26,q)}else{land.box('#a9713f',x-2,.26,z+2.6,1.4,.06,.42);[-.55,.55].forEach(k=>land.box('#4d4a4a',x-2+k,-.1,z+2.6,.06,.36,.38));block(x-2,z+2.6,1.4,.45,.05);if(i%2)seat({t:'ghe',k:'sofa',x:x-2,z:z+2.6,r:0,h:SH-.1})}});
 /* Sân chơi giữa phố */
 {const x=-50.4,z=78;land.cyl('#e8cf90',x,-.1,z,3.4,.03);land.cyl('#d9604c',x,-.1,z,.12,1.6);land.add(U.cone,'#f0b83a',x,1.5,z,1.9,.8,1.9);block(x,z,.4,.4);[[-3.4,0,Math.PI/2],[3.4,0,-Math.PI/2],[0,-3.4,0],[0,3.4,Math.PI]].forEach(([p,q,r])=>bench(x+p,z+q,r));[[-6,2.4],[6,2.4],[-6,-2.4],[6,-2.4]].forEach(([p,q],i)=>{tree(x+p,z+q,1,i%2?'anh':'vang');block(x+p,z+q,.5,.5)})}
+/* Hồ sen, cầu gỗ và vọng lâu */
+{const x=-50.4,z=60.8,rx=16.5,rz=6.6,tr=(c,a,y,q,r,h)=>land.add(L8,c,a,y,q,r,h,r);land.add(U.cyl,'#cfc6b0',x,-.1,z,rx+.8,.05,rz+.8);b.add(U.cyl,'#5fb7d4',x,-.08,z,rx,.055,rz);
+ for(let i=0;i<8;i++){const u=(i+.5)/8,h=rz*2/8,w=rx*Math.sqrt(1-(2*u-1)**2),Z=z-rz+u*rz*2;[-1,1].forEach(s=>block(x+s*(w/2+.7),Z,Math.max(.2,w-1.4),h+.02,.1))}
+ b.box('#b0703f',x,-.05,z,2,.16,rz*2+2.4);for(let i=0;i<8;i++){const q=z-rz-.6+i*(rz*2+1.2)/7;[-.95,.95].forEach(s=>tr('#c9402e',x+s,0,q,.06,.85))}[-.95,.95].forEach(s=>land.box('#c9402e',x+s,.78,z,.08,.08,rz*2+1.4));
+ for(let i=0;i<64;i++){const a=i*1.93,r=.3+.62*((i*.618)%1),p=x+Math.sin(a)*r*rx,q=z+Math.cos(a)*r*rz;if(Math.abs(p-x)<1.7)continue;b.add(L8,i%2?'#5a9a4a':'#6fb05a',p,-.03,q,.5,.02,.5);if(i%4===0)for(let k=0;k<7;k++)land.add(QN,k%2?'#ff9ac0':'#ffc8dc',p+Math.sin(k*.9)*.15,.15,q+Math.cos(k*.9)*.15,.09,.2,.09)}
+ [[-69,54],[-69,67.6],[-31.6,54],[-31.6,67.6],[-62,53.6],[-39,68],[-61,68],[-40,53.6]].forEach(([p,q],i)=>{tree(p,q,1.15,['tan','anh','vang'][i%3]);block(p,q,.5,.5)});[[-57,52.6,0],[-44,52.6,0],[-57,69,Math.PI],[-44,69,Math.PI]].forEach(([p,q,r])=>bench(p,q,r))}
+/* Vườn cây phía bắc phố và rừng nhỏ phía nam, có lối đi quang */
+{for(let i=0;i<16;i++){const p=-71+(i%8)*5.9+Math.sin(i*3)*.7,q=27.6+Math.floor(i/8)*5.4+Math.cos(i*2)*.6;tree(p,q,.85+(i*5%4)*.12,['anh','tan','vang','anh'][i%4]);block(p,q,.45,.45)}
+ for(let i=0;i<34;i++){const p=-71+((i*7.31)%43),q=74.5+((i*4.77)%20.5);if(Math.abs(p+50.4)<8.5&&Math.abs(q-78)<6||Math.abs(p+50)<1.8)continue;tree(p,q,.95+(i*5%5)*.13,['tan','tan','vang','anh'][i%4]);block(p,q,.5,.5)}
+ [[-64,86],[-38,88],[-58,92],[-34,79]].forEach(([p,q],i)=>{for(let k=0;k<4;k++)qua(land,'#9a958c',p+Math.sin(k*1.7)*.8,.05,q+Math.cos(k*1.7)*.7,.7-k*.1,.5+k*.12,.6);block(p,q,2,1.8)});[[-60,84.6],[-41,86],[-46,94]].forEach(([p,q])=>bench(p,q,0))}
 /* ================= SIÊU THỊ LỚN ================= */
 {const[x0,z0,x1,z1]=KHU.st,cx=(x0+x1)/2;base(cx,(z0+z1)/2,x1-x0,z1-z0);floor(tile('#fbfaf6','#eef2ee','#dfe4de'),x0,x1,z0,z1,2.4);
  wall(x0,z0,x1,z0,3.4,'#f4f1ea');for(const x of[x0,x1]){b.box(wl,x,0,z0+7,.16,.5,14);win(x,z0,x,z0+14,.5,3);wall(x,z0+14,x,z1,.7)}wall(x0,z1,-6.4,z1,.6);wall(2.4,z1,x1,z1,.6);
