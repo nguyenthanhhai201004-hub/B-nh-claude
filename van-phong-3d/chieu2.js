@@ -109,4 +109,4 @@ const DA=DAU_AN.B=DAU_AN(Z),danh=o=>o&&o.l==='danh'?1:0;for(const k in DA)if(S[k
 const dauR4=R=>{for(const k in DA)if(R[k])GAN_DAU_AN(Z,DA,k,{ev:R[k][3][0][2],dich:danh(R[k][3][1])},1);return R};
 /* Kỹ năng 4 riêng từng người (chieu-rieng.js) */
 const MAU4=['#ff6a5a','#ffb04a','#ffd86a','#7ad06a','#4ac8b0','#5ab0ff','#7a7aff','#b88aff','#ff8ac0','#c8d0e0'],R4=ds=>dauR4(CHIEU_RIENG(Z,ds,(k,h)=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[2]||MAU4[h%10],k=>{let g=0,n=0;for(const i of[0,1]){const o=N[k]&&N[k][i];if(o&&o[4].l==='danh'){n++;g+=o[4].r}}return n&&g/n<4.7?1:0},k=>typeof NV!=='undefined'&&NV[k]&&NV[k].k&&NV[k].k[0]||''));
-return{N,V,S,TK,DC,R4}};
+return{N,V,S,TK,DC,R4,Z}};
