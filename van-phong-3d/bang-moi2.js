@@ -18,7 +18,7 @@ Object.assign(TUYET_KY.B,{
 'x-mau-so-khong':V=>['Phép Chia Cho Không','Tính một phép toán không có đáp số, không gian quanh đối thủ báo lỗi rồi sập.','cau','lucgiac',['#ffb82a','#6a4ad8','#ffffff'],'Chia cho không.',{k:1.35,o:13,ch:1.2,nen:'#1c1238'}]
 });
 Object.assign(KET_LIEU.B,{
-'x-bach-duc':V=>['Lệnh Cuối: Hạ Thành','hoitho','hoa',{dai:2.2,mau:['#8ae8f8','#fff0b8','#ffffff'],dau:V.dauRong('#7adcf0','#ffffff','#fff0b8'),k:2.5,o:4,chu:'LỆNH CUỐI'}],
+'x-bach-duc':V=>['Lệnh Cuối: Hạ Thành','goiQuan','mayre',{o:11,nen:['#2f7fa4','#8ae8f8','#fff0b8'],p:'lenh',p2:'xoc',phun:1,R:.46,quan:[['luu-ly-lon',{k:1.12,f:-1.5,s:-1.5,y:.5,len:'troi',xoay:.42}]],truoc:(L,Q)=>{L(.62,()=>{const q=Q(-1.5,5,-1.5);B.congTroi(LOP_RIENG.Z,q[0],q[1],q[2],2.2,2)});L(1.25,()=>{const q=Q(.4,0,0);LOP_RIENG.L.dia(5,['#8ae8f8','#2f7f9c','#ffffff'],q[0],q[1],q[2],2.4,2,{})});L(1.7,()=>{const q=Q(3.4,0,0);B.thanhTri(LOP_RIENG.Z,q[0],q[1],q[2],1.7,6,1.1,.9)})},cuoi:p=>{const l=LOP_RIENG.L,C=['#8ae8f8','#fff0b8','#ffffff'];for(let j=0;j<10;j++){const g=j*.628;l.khoi(4,C,'tinhthe',p[0]+Math.cos(g)*1.3,p[1]+.4,p[2]+Math.sin(g)*1.3,[.26,1.5+.4*(j%3),.26],1.2,{ro:[Math.sin(g)*.5,g,-Math.cos(g)*.5]})}},chu:'LỆNH CUỐI'}],
 'x-chieu-duong':V=>['Bình Minh Trên Nắm Đấm','quyen','mattroi',{k:14,o:3,chu:'TRỜI SÁNG RỒI!'}],
 'x-te-te':V=>['Tắt Đèn, Phá Án','iai','pho',{o:4,n:13,chu:'PHÁ ÁN'}],
 'x-phi-van':V=>['Bưu Phẩm Hỏa Tốc','mua','mayre',{vat:(b,i)=>B.thu(i)(b,V.U),k:2,n:32,o:10,chu:'ĐÃ GIAO HÀNG'}],

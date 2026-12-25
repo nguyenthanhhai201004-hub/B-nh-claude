@@ -34,12 +34,13 @@ Object.assign(LT.STAND,{
 'ong-dung':{h:'bd-ong-dung',n:'Ông Đùng',c:['#7af0c8','#c8d86a'],k:1.85,p:.45,manh:1.08,don:Z=>[Z.dat('#7af0c8',14,{R:3.8,ch:.7}),Z.gai('#8a8f86',13,{c2:'#6f756c',cao:1.8,r:.3,n:8}),Z.roi((b,i)=>{b.add(Z.X.U.mid,'#8a8f86',0,.3,0,.42,.36,.4);b.add(Z.X.U.mid,'#6a9a58',0,.58,0,.3,.12,.3)},14,{c:'#7af0c8',cao:6,R:1.9})]}});
 LT.STAND['x-tram-ca']={h:'bd-ganh',n:'Bóng Gánh',c:'#ffb648',k:1.05,y:0,x:.85,z:-.75,day:1.2};
 LT.STAND['x-co-gom']={h:'bd-ban-xoay',n:'Bàn Xoay',c:'#6ac8a8',k:1.02,y:.28,x:.95,z:-.7,day:1.4}}
-/* ---- Quân cờ bóng của Dạ Kỳ: trồi lên từ vũng tối, đứng sau lưng chủ rồi tự lao vào đánh. Hình thú: quan-co.js, hình Sĩ: hinh-19.js ---- */
-{const c=['#ff3c28','#ffb27a'];Object.assign(LT.QUAI,{
-'qc-si':{h:'bd-si-co',n:'Bóng Sĩ',c,k:1.12,bong:1,p:.8,don:Z=>[Z.chem('#ff3c28',10,{n:2,R:2.7,c2:'#ffd8a8',ho:3,tien:1.3}),Z.lao('#ff5a34',11,{xa:4.4,day:8}),Z.chem('#ff3c28',11,{n:3,R:2.4,c2:'#e8d6ae',ho:1,tien:1})]},
-'qc-ma':{thu:'qc-ma',n:'Bóng Mã',c,k:.98,bong:1,p:1.1,don:['huc','vo','huc']},
-'qc-tuong':{thu:'qc-tuong',n:'Bóng Tượng',c,k:.98,bong:1,p:.5,manh:1.05,don:['dap','quet','dap']},
-'qc-xe':{thu:'qc-xe',n:'Bóng Xe',c,k:.98,bong:1,p:.65,don:['huc','quet','huc']}})}
+/* ---- Âm binh trống đồng của Lạc Dạ: trồi lên từ vũng tối, đứng sau lưng chủ rồi tự lao vào đánh. Hình thú: quan-co.js, tướng rìu và đại tướng: hinh-19.js ---- */
+{const c=['#1fe6bc','#c4ffee'];Object.assign(LT.QUAI,{
+'qc-si':{h:'bd-si-co',n:'Tướng Rìu',c,k:1.5,bong:1,p:.7,don:Z=>[Z.chem('#1fe6bc',10,{n:2,R:3.2,c2:'#e4fff8',ho:3,tien:1.3}),Z.lao('#35ffd0',11,{xa:4.4,day:8}),Z.chem('#1fe6bc',11,{n:3,R:2.9,c2:'#d8bd84',ho:1,tien:1})]},
+'qc-ma':{thu:'qc-ma',n:'Kỵ Tướng',c,k:1.22,bong:1,p:1,don:['huc','vo','huc']},
+'qc-tuong':{thu:'qc-tuong',n:'Tượng Binh',c,k:1.25,bong:1,p:.45,manh:1.05,don:['dap','quet','dap']},
+'qc-xe':{thu:'qc-xe',n:'Chiến Xa',c,k:1.25,bong:1,p:.6,don:['huc','quet','huc']},
+'qc-dai-tuong':{h:'bd-dai-tuong',n:'Đại Tướng Trống Đồng',c,k:2.15,bong:1,p:.4,manh:1.12,nhip:2.2,don:Z=>[Z.dat('#1fe6bc',14,{R:4.2,ch:.8}),Z.chem('#1fe6bc',13,{n:2,R:4.2,c2:'#e4fff8',ho:3,tien:1.2}),Z.dat('#d8bd84',14,{R:4.4,ch:.8})]}})}
 /* ---- Thú của Lăng Tiêu, Hải Triều, An Nguyệt. Hình: thu-luu-ly.js ---- */
 {const c=['#8ae8f8','#fff0b8'];Object.assign(LT.QUAI,{
 'luu-ly-vuot':{thu:'luu-ly',n:'Lưu Ly Long (khúc ngắn)',c,k:.72,y:.35,p:.95,don:['vo','quet','vo']},

@@ -2,7 +2,7 @@
    RIENG4: viết tay cho nhân vật gốc. Người khác được hệ thống ghép từ khuôn vũ trụ (khuon-moi.js) theo màu và thế đánh,
    mỗi cặp khái niệm + sắc màu chỉ giao cho một người nên không trùng tên, không trùng chiêu. */
 const RIENG4={
-'x-da-ky':Z=>['Xuất Xe','Một bóng chiến xa bánh gai lăn tới, húc văng mọi thứ trên đường.','Chỉ giỏi chạy đường thẳng',Z.trieuB([['qc-xe',[-3.1,-2],66]],{lau:11,nhip:1.8,hoi:17,noi:'Xe, phá trận!',c:['#ff3c28','#ffb27a']})],
+'x-da-ky':Z=>['Hồi Trống Bốn: Chiến Xa','Trống thúc dồn dập, chiến xa bánh gai đầu gắn mặt trống lăn tới, húc văng mọi thứ trên đường.','Chỉ giỏi chạy đường thẳng',Z.cong(Z.trieuB([['qc-xe',[-3.3,-2.2],66]],{lau:11,nhip:1.7,hoi:17,noi:'Chiến xa, phá trận!',c:['#1fe6bc','#d8bd84']}),{.1:a=>TRONG.hoi(Z,a,4)})],
 'x-tram-ca':Z=>['Rút Bóng Khỏi Người','Bứt cái bóng của chính đối thủ ra khỏi gót chân rồi trả lại thật mạnh.','Trời tối om thì không có bóng để rút',Z.trongLuc('#ffb648',19,{c2:'#fff0c0',loi:'#0a2224',R:2.4,noi:'Mượn cái bóng nhé!'})],
 'x-bach-lac':Z=>['Tráo Bài','Rút một lá trống, nhốt đối thủ vào tranh trong lá bài.','Lá trống chỉ có một',Z.luuDay('#2aa88a',24,{c2:'#f0b868',nen:'#0c2a26',sao:['#f0b868','#ffffff'],hanh:2,R:1.6,noi:'Vào tranh nào!'})],
 'x-moc-tinh':Z=>['Lực Hút Hành Tinh','Kéo mọi thứ về phía mình rồi đấm một cú đón đầu.','Kéo luôn cả đồ nặng',Z.trongLuc('#ff8a3a',19,{c2:'#ffe0a0',loi:'#2c1408',R:2.6,noi:'Lại đây!'})],

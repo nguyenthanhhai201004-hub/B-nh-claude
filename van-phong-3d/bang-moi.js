@@ -31,7 +31,7 @@ Object.assign(KET_LIEU.B,{
 Object.assign(KET_LIEU.RACH,{'x-okuyasu':{kinh:1},'x-giorno':{},'x-johnny':{tron:1}});
 /* ---- Nhân vật gốc: Biệt Đội Sao Khuê (tự sáng tác) ---- */
 Object.assign(TUYET_KY.B,{
-'x-da-ky':V=>['Toàn Quân Qua Sông','Bàn cờ khổng lồ trải khắp sân, cả đạo quân bóng trồi lên sau lưng rồi từng đợt tràn qua sông.','quan','banco',['#ff3c28','#e8d6ae','#ffb27a'],'Toàn quân, qua sông!',{nen:'#1c0a0e',o:3,dm:66,hoi2:20,dur:3}],
+'x-da-ky':V=>['Trống Đồng Dậy Âm Binh','Mặt trống đồng khổng lồ sáng rực khắp sân, đại tướng bóng bốn tay đứng dậy, rồi cả trăm âm binh trồi lên và tràn qua từng đợt.','quan','trong',['#1fe6bc','#d8bd84','#c4ffee'],'Toàn quân, nghe trống!',{nen:'#04201c',o:3,dm:66,hoi2:20,dur:3}],
 'x-tram-ca':V=>['Đêm Hội Trăm Đèn','Trăm ngọn đèn cùng sáng, bóng của cả khu phố bước ra múa quanh đối thủ.','vung','trang',['#ffb648','#2b8a84','#fff0c0'],'Thắp hết đèn lên!',{nen:'#0a2224',o:3,ch:1.2}],
 'x-bach-lac':V=>['Mặt Trống Đồng Mở Ra','Mặt trống khổng lồ hiện trên trời, chim, sóng và núi cùng giáng xuống.','mua','mattroi',['#f0b868','#2aa88a','#ffffff'],'Mở cả bộ bài!',{o:7,ch:1.1}],
 'x-moc-tinh':V=>['Va Chạm Hành Tinh','Cú đấm mang sức nặng của cả một hành tinh có vành đai.','dam','ngoisao',['#ff8a3a','#ffd08a','#2c3a6a'],'Va chạm hành tinh!',{k:5,o:3,ch:1}],
@@ -45,7 +45,7 @@ Object.assign(TUYET_KY.B,{
 'x-chua-rong':V=>['Cánh Cửa Không Có Bên Kia','Mở cánh cửa dẫn tới nơi chưa từng tồn tại, rồi khép lại.','bien','vongxoay',['#ff6a9a','#f0e8d8','#4a1a3a'],'Mời bước qua!',{o:14,ch:1.5}]
 });
 Object.assign(KET_LIEU.B,{
-'x-da-ky':V=>['Chiếu Tướng','linhvuc','trangdem',{vat:(b,i)=>{CHU_CO.quan(THREE,V.U,b,['xe','ma','tuong','si','phao','tot'][i%6],0,1.15,0,1,{day:.3,hai:1,than:i%2?'#3a282e':'#e8d6ae',muc:i%2?'#ffb27a':'#ff3c28'});b.add(V.U.cyl,'#3a282e',0,0,0,.7,.16,.4)},vn:12,vr:4.8,vk:1.15,p:'gio',o:3,chu:'HẾT CỜ'}],
+'x-da-ky':V=>['Hồi Trống Cuối Cùng','goiQuan','trangdem',{o:3,nen:['#1fe6bc','#0a4a40','#c4ffee'],p:'lenh',p2:'bo',va:2.95,quan:[['qc-dai-tuong',{k:1.85,f:-1.7,s:-1.5,t0:.7,lao:.62,p:'bo',xoay:.85}],['qc-si',{k:1.25,f:-3,s:-.2,t0:.95,lao:.7,tre:-.12,p:'chem',xoay:.7}],['qc-ma',{k:1.05,f:-.1,s:-2.9,t0:1.1,lao:.75,tre:-.2,don:'dam',xoay:.35}]],truoc:(L,Q,P)=>{L(.55,()=>{const q=Q(1.7,0,-.4);TRONG.mat(LOP_RIENG.Z.X,q[0],q[1]+.03,q[2],5.4,3.4,0,.8)});for(let i=0;i<4;i++)L(.75+i*.42,()=>{const q=Q(0,0,0),X=LOP_RIENG.Z.X;X.am('gam',{x:q[0],z:q[2]},1,{p:.6-.06*i});X.ring(q[0],q[1]+.08,q[2],i%2?'#d8bd84':'#1fe6bc',5.2,.6);X.shake(.4)});for(let i=0;i<9;i++)L(.8+i*.09,()=>{const q=Q(-2.6+.75*i,0,-3.1+.5*Math.abs(i-4)*.4);TRONG.lua(LOP_RIENG.Z.X,q[0],q[1],q[2],1.5+.4*(i%3),2.2)});L(1.75,()=>{const q=P(0,0,0);QUAN_DOAN.vay(q[0],q[1],q[2],{n:26,R:2.6,c:'#1fe6bc',lau:1.5})})},cuoi:p=>{const X=LOP_RIENG.Z.X;TRONG.mat(X,p[0],p[1]+.05,p[2],3.4,1.4);for(let i=0;i<10;i++){const g=i*.628;TRONG.lua(X,p[0]+Math.cos(g)*1.7,p[1],p[2]+Math.sin(g)*1.7,1.7,1.2)}},chu:'HẾT HỒI TRỐNG'}],
 'x-tram-ca':V=>['Tắt Đèn, Hết Truyện','linhvuc','trangdem',{chu:'HẾT ĐÈN',o:3}],
 'x-bach-lac':V=>['Lá Bài Cuối','mua','hoa',{o:7,n:22,k:1.5,vat:(b,i)=>{b.box('#f6f2e4',0,0,0,.34,.02,.52);for(const s of[-1,1]){b.box(['#2aa88a','#c8783a'][i%2],0,s*.012,0,.27,.012,.44);b.add(V.U.oct||V.U.box,'#ffd89a',0,s*.02,0,.07,.012,.11)}},lon:1,chu:'LÁ CUỐI'}],
 'x-moc-tinh':V=>['Sao Rơi Giữa Trưa','quyen','mayre',{k:12,o:3,chu:'SAO RƠI'}],
